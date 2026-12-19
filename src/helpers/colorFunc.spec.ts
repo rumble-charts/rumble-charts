@@ -1,8 +1,8 @@
 import {scaleOrdinal} from 'd3-scale';
 import {schemeCategory10} from 'd3-scale-chromatic';
 
-import {colorFunc, defaultScheme} from './colorFunc';
-import {range} from './range';
+import {colorFunc, defaultScheme} from './colorFunc.js';
+import {range} from './range.js';
 
 describe('Helper colorFunc', () => {
     it('should return function as is', () => {

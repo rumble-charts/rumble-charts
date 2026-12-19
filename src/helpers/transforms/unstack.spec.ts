@@ -1,8 +1,8 @@
-import {generateRandomSeries} from '../generateRandomSeries';
-import {normalizeSeries} from '../normalizeSeries';
+import {generateRandomSeries} from '../generateRandomSeries.js';
+import {normalizeSeries} from '../normalizeSeries.js';
 
-import {stack} from './stack';
-import {unstack} from './unstack';
+import {stack} from './stack.js';
+import {unstack} from './unstack.js';
 
 const seriesObject = generateRandomSeries(10, 5, {type: 'object'});
 

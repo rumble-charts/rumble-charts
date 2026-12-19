@@ -1,9 +1,9 @@
 import type {Meta, StoryFn} from '@storybook/react';
-import type {HandlersProps} from './Handlers';
+import type {HandlersProps} from './Handlers.js';
 
 import React, {useRef} from 'react';
 
-import {Chart, Layer, Handlers, Lines, Dots} from './index';
+import {Chart, Layer, Handlers, Lines, Dots} from './index.js';
 
 type Hovered = {
     circle: SVGCircleElement;

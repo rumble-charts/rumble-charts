@@ -1,6 +1,6 @@
-import {normalizeSeries} from '../normalizeSeries';
-import {stackNormalized} from './stackNormalized';
-import {stack} from './stack';
+import {normalizeSeries} from '../normalizeSeries.js';
+import {stackNormalized} from './stackNormalized.js';
+import {stack} from './stack.js';
 
 const series = [{data: [1, 2, 3, 4]}, {data: [2, 3, 4, 1]}, {data: [4, 3, 2, 1]}];
 

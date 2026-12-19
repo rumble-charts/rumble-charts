@@ -1,11 +1,11 @@
 import React from 'react';
-import {create} from './specs/renderer';
+import {create} from './specs/renderer.js';
 
-import {Chart} from './Chart';
-import {Lines} from './Lines';
-import {Transform} from './Transform';
-import {generateRandomSeries} from './helpers';
-import {testSelector} from './specs';
+import {Chart} from './Chart.js';
+import {Lines} from './Lines.js';
+import {Transform} from './Transform.js';
+import {generateRandomSeries} from './helpers/index.js';
+import {testSelector} from './specs/index.js';
 
 const series1 = generateRandomSeries(3, 5, {type: 'object'});
 const seriesNumber = generateRandomSeries(3, 5, {type: 'number'});

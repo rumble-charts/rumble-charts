@@ -1,4 +1,4 @@
-import {rotate} from './rotate';
+import {rotate} from './rotate.js';
 
 describe('Transform rotate', () => {
     it('should swap x and y scales', () => {

@@ -1,4 +1,4 @@
-import type {NormalizedSeriesProps} from '../../types';
+import type {NormalizedSeriesProps} from '../../types.js';
 
 export function rotate(props: NormalizedSeriesProps): NormalizedSeriesProps {
     const {series, seriesNormalized, minX, maxX, maxY, minY} = props;

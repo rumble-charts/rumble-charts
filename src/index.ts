@@ -1,21 +1,21 @@
-export * from './types';
+export * from './types.js';
 
 // Documented in the README as `import {helpers} from 'rumble-charts'`.
-export * as helpers from './helpers';
+export * as helpers from './helpers/index.js';
 
-export * from './Animate';
-export * from './Bars';
-export * from './Chart';
-export * from './Cloud';
-export * from './Dots';
-export * from './DropShadow';
-export * from './Gradient';
-export * from './Handlers';
-export * from './Layer';
-export * from './Labels';
-export * from './Lines';
-export * from './Pies';
-export * from './RadialLines';
-export * from './Ticks';
-export * from './Title';
-export * from './Transform';
+export * from './Animate.js';
+export * from './Bars.js';
+export * from './Chart.js';
+export * from './Cloud.js';
+export * from './Dots.js';
+export * from './DropShadow.js';
+export * from './Gradient.js';
+export * from './Handlers.js';
+export * from './Layer.js';
+export * from './Labels.js';
+export * from './Lines.js';
+export * from './Pies.js';
+export * from './RadialLines.js';
+export * from './Ticks.js';
+export * from './Title.js';
+export * from './Transform.js';

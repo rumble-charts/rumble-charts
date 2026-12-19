@@ -1,14 +1,14 @@
-import type {CommonProps, SeriesProps} from '../types';
+import type {CommonProps, SeriesProps} from '../types.js';
 
 import React, {type ReactElement, type ReactNode} from 'react';
 
-import {isFunction} from './isFunction';
-import {isNumber} from './isNumber';
-import {isPlainObject} from './isPlainObject';
-import {isUndefined} from './isUndefined';
-import {normalizeSeries} from './normalizeSeries';
-import {omitBy} from './omitBy';
-import {pick} from './pick';
+import {isFunction} from './isFunction.js';
+import {isNumber} from './isNumber.js';
+import {isPlainObject} from './isPlainObject.js';
+import {isUndefined} from './isUndefined.js';
+import {normalizeSeries} from './normalizeSeries.js';
+import {omitBy} from './omitBy.js';
+import {pick} from './pick.js';
 
 const limitsPropNames: Array<keyof SeriesProps> = ['maxX', 'maxY', 'minX', 'minY'];
 

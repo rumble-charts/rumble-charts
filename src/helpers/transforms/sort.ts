@@ -1,7 +1,7 @@
-import type {NormalizedSeries, NormalizedSeriesProps} from '../../types';
+import type {NormalizedSeries, NormalizedSeriesProps} from '../../types.js';
 
-import {isString} from '../isString';
-import {sortBy} from '../sortBy';
+import {isString} from '../isString.js';
+import {sortBy} from '../sortBy.js';
 
 type Options = {
     direction?: 'asc' | 'desc';

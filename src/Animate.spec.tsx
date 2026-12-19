@@ -1,10 +1,10 @@
-import type {Point} from './types';
+import type {Point} from './types.js';
 
 import React, {StrictMode} from 'react';
-import {create, act} from './specs/renderer';
+import {create, act} from './specs/renderer.js';
 
-import {Animate} from './Animate';
-import {eases, normalizeSeries, generateRandomSeries} from './helpers';
+import {Animate} from './Animate.js';
+import {eases, normalizeSeries, generateRandomSeries} from './helpers/index.js';
 
 const series1 = generateRandomSeries(3, 5, {type: 'object'});
 const series2 = generateRandomSeries(3, 5, {type: 'object'});

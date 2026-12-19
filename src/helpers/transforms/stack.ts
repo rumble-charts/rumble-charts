@@ -1,6 +1,6 @@
-import type {NormalizedSeriesProps} from '../../types';
+import type {NormalizedSeriesProps} from '../../types.js';
 
-import {isUndefined} from '../isUndefined';
+import {isUndefined} from '../isUndefined.js';
 
 type Options = {
     normalize?: boolean;

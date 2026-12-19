@@ -1,8 +1,8 @@
 import type {ReactElement} from 'react';
-import type {DotsProps} from './Dots';
+import type {DotsProps} from './Dots.js';
 
 import React from 'react';
-import {Dots} from './Dots';
+import {Dots} from './Dots.js';
 
 export type LabelsProps = Omit<DotsProps, 'dotType'>;
 

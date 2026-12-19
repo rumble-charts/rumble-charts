@@ -1,13 +1,13 @@
 import React from 'react';
-import {create} from './specs/renderer';
+import {create} from './specs/renderer.js';
 import {arc as d3Arc} from 'd3-shape';
 import {scaleLinear} from 'd3-scale';
 
-import {Pies} from './Pies';
-import {Chart} from './Chart';
-import {Transform} from './Transform';
+import {Pies} from './Pies.js';
+import {Chart} from './Chart.js';
+import {Transform} from './Transform.js';
 
-import {graphicsComponent, testSelector} from './specs';
+import {graphicsComponent, testSelector} from './specs/index.js';
 
 const series = [
     {

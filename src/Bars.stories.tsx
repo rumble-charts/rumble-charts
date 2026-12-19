@@ -1,11 +1,11 @@
 import type {StoryFn, Meta} from '@storybook/react';
-import type {BarsProps} from './Bars';
+import type {BarsProps} from './Bars.js';
 
 import React from 'react';
 
-import {Chart} from './Chart';
-import {Bars} from './Bars';
-import {Transform} from './Transform';
+import {Chart} from './Chart.js';
+import {Bars} from './Bars.js';
+import {Transform} from './Transform.js';
 
 export default {
     title: 'Components/Graphics/Bars',

@@ -1,15 +1,15 @@
-import type * as transformsNs from './transforms';
-import type {NormalizedSeriesProps, TransformMethod} from '../types';
-import {isString} from './isString';
-import {isFunction} from './isFunction';
-import {isObject} from './isObject';
-import {reverse} from './transforms/reverse';
-import {rotate} from './transforms/rotate';
-import {sort} from './transforms/sort';
-import {stack} from './transforms/stack';
-import {stackNormalized} from './transforms/stackNormalized';
-import {transpose} from './transforms/transpose';
-import {unstack} from './transforms/unstack';
+import type * as transformsNs from './transforms/index.js';
+import type {NormalizedSeriesProps, TransformMethod} from '../types.js';
+import {isString} from './isString.js';
+import {isFunction} from './isFunction.js';
+import {isObject} from './isObject.js';
+import {reverse} from './transforms/reverse.js';
+import {rotate} from './transforms/rotate.js';
+import {sort} from './transforms/sort.js';
+import {stack} from './transforms/stack.js';
+import {stackNormalized} from './transforms/stackNormalized.js';
+import {transpose} from './transforms/transpose.js';
+import {unstack} from './transforms/unstack.js';
 
 type TransformFunc = (props: NormalizedSeriesProps, options?: any) => NormalizedSeriesProps;
 

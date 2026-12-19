@@ -1,11 +1,11 @@
-import type {TransformProps} from './Transform';
+import type {TransformProps} from './Transform.js';
 
 import React from 'react';
 import type {StoryFn, Meta} from '@storybook/react';
 
-import {Chart} from './Chart';
-import {Bars} from './Bars';
-import {Transform} from './Transform';
+import {Chart} from './Chart.js';
+import {Bars} from './Bars.js';
+import {Transform} from './Transform.js';
 
 export default {
     title: 'Components/Wrappers/Transform',

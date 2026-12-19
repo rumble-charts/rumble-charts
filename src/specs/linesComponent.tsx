@@ -1,11 +1,11 @@
-import type {CommonProps} from '../types';
+import type {CommonProps} from '../types.js';
 
 import React from 'react';
-import {create} from './renderer';
+import {create} from './renderer.js';
 
-import {Chart} from '../Chart';
-import {generateRandomSeries} from '../helpers';
-import {testSelector} from './testSelector';
+import {Chart} from '../Chart.js';
+import {generateRandomSeries} from '../helpers/index.js';
+import {testSelector} from './testSelector.js';
 
 type Options = Partial<{
     lineWidth: boolean;

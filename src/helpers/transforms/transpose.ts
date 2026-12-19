@@ -1,4 +1,4 @@
-import type {NormalizedSeries, NormalizedSeriesProps} from '../../types';
+import type {NormalizedSeries, NormalizedSeriesProps} from '../../types.js';
 
 export function transpose(props: NormalizedSeriesProps): NormalizedSeriesProps {
     const {series, seriesNormalized, minX, maxY, minY} = props;

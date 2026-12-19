@@ -1,8 +1,8 @@
 import type {ReactElement, ReactNode} from 'react';
-import type {Position, CommonProps, Size, Style} from './types';
+import type {Position, CommonProps, Size, Style} from './types.js';
 
 import React, {useMemo} from 'react';
-import {getCoords, normalizeNumber, proxyChildren} from './helpers';
+import {getCoords, normalizeNumber, proxyChildren} from './helpers/index.js';
 
 export type LayerProps = CommonProps & {
     className?: string;

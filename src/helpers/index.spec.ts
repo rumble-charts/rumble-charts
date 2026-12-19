@@ -1,4 +1,4 @@
-import * as index from './index';
+import * as index from './index.js';
 import {
     colorFunc,
     curves,
@@ -10,7 +10,7 @@ import {
     transform,
     value,
     transforms
-} from './index';
+} from './index.js';
 
 describe('Helpers index file', () => {
     it('should export all the components in default object', () => {

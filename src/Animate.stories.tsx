@@ -1,10 +1,10 @@
 import type {Meta, StoryFn} from '@storybook/react';
-import type {AnimateProps} from './Animate';
+import type {AnimateProps} from './Animate.js';
 
 import React, {useState} from 'react';
 
-import {Chart, Bars, Layer, Animate, Ticks, Lines, Dots, Labels} from './index';
-import {eases, generateRandomSeries} from './helpers';
+import {Chart, Bars, Layer, Animate, Ticks, Lines, Dots, Labels} from './index.js';
+import {eases, generateRandomSeries} from './helpers/index.js';
 
 export default {
     title: 'Components/Wrappers/Animate',

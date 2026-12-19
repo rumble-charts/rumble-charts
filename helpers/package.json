@@ -1,8 +1,0 @@
-{
-  "//": "Redirect for resolvers that predate the \"exports\" field (TypeScript moduleResolution: node10). Modern resolvers use the \"exports\" map in the root package.json instead.",
-  "name": "rumble-charts-helpers",
-  "private": true,
-  "main": "../cjs/helpers/index.js",
-  "module": "../es/helpers/index.mjs",
-  "types": "../types/helpers/index.d.ts"
-}

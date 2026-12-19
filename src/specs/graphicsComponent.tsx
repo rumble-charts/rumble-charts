@@ -1,16 +1,16 @@
-import type {GraphicProps, Series} from '../types';
+import type {GraphicProps, Series} from '../types.js';
 
 import React from 'react';
 import {scaleOrdinal} from 'd3-scale';
 import {schemeCategory10} from 'd3-scale-chromatic';
-import {create, act} from './renderer';
+import {create, act} from './renderer.js';
 
-import {Chart} from '../Chart';
-import {generateRandomSeries, random, range} from '../helpers';
-import {visibleProps} from './visibleProps';
-import {attributesProps} from './attributesProps';
-import {styleProps} from './styleProps';
-import {testSelector} from './testSelector';
+import {Chart} from '../Chart.js';
+import {generateRandomSeries, random, range} from '../helpers/index.js';
+import {visibleProps} from './visibleProps.js';
+import {attributesProps} from './attributesProps.js';
+import {styleProps} from './styleProps.js';
+import {testSelector} from './testSelector.js';
 
 type Options = Partial<{
     deepestTag: string;

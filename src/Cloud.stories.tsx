@@ -1,11 +1,11 @@
 import type {Meta, StoryFn} from '@storybook/react';
-import type {CloudProps} from './Cloud';
+import type {CloudProps} from './Cloud.js';
 
 import React from 'react';
 
-import {Chart} from './Chart';
-import {Cloud} from './Cloud';
-import {Transform} from './Transform';
+import {Chart} from './Chart.js';
+import {Cloud} from './Cloud.js';
+import {Transform} from './Transform.js';
 
 export default {
     title: 'Components/Graphics/Cloud',

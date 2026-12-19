@@ -1,15 +1,15 @@
 import React from 'react';
-import {create} from './specs/renderer';
+import {create} from './specs/renderer.js';
 
 import {line as d3Line, area as d3Area} from 'd3-shape';
 import {curveCatmullRom} from 'd3-shape';
 
-import {Transform} from './Transform';
-import {Chart} from './Chart';
-import {curves, generateRandomSeries, isNumber, isString, isUndefined} from './helpers';
-import {graphicsComponent, linesComponent, testSelector} from './specs';
+import {Transform} from './Transform.js';
+import {Chart} from './Chart.js';
+import {curves, generateRandomSeries, isNumber, isString, isUndefined} from './helpers/index.js';
+import {graphicsComponent, linesComponent, testSelector} from './specs/index.js';
 
-import {Lines} from './Lines';
+import {Lines} from './Lines.js';
 
 describe('Lines', () => {
     // Lines should be a graphics renderer component

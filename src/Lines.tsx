@@ -1,11 +1,11 @@
 import type {ReactElement} from 'react';
 import type {Area, CurveFactory, Line} from 'd3-shape';
-import type {GraphicProps, Point, Series, Size, Style} from './types';
+import type {GraphicProps, Point, Series, Size, Style} from './types.js';
 
 import React from 'react';
 import {area as d3Area, line as d3Line} from 'd3-shape';
 
-import {colorFunc, curves, defaultSchemeName, isNumber, isString, value} from './helpers';
+import {colorFunc, curves, defaultSchemeName, isNumber, isString, value} from './helpers/index.js';
 
 export type LineSeriesParams = {
     seriesIndex: number;

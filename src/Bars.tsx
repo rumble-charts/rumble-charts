@@ -1,9 +1,9 @@
 import type {ReactElement} from 'react';
-import type {GraphicProps, Point, Series, Size, Style} from './types';
+import type {GraphicProps, Point, Series, Size, Style} from './types.js';
 
 import React, {useMemo} from 'react';
 
-import {colorFunc, defaultSchemeName, normalizeNumber, value} from './helpers';
+import {colorFunc, defaultSchemeName, normalizeNumber, value} from './helpers/index.js';
 
 export type BarParams = {
     seriesIndex: number;

@@ -1,8 +1,8 @@
 import type {ReactNode} from 'react';
 import React from 'react';
-import {create} from './specs/renderer';
+import {create} from './specs/renderer.js';
 
-import {Title} from './Title';
+import {Title} from './Title.js';
 
 describe('Title', () => {
     it('should render a text inside g', () => {

@@ -1,5 +1,5 @@
-module.exports = {
-    components: './es/index.mjs',
+export default {
+    components: './dist/index.js',
     outputPath: './storybook/playroom',
 
     // Static prop hints are derived from the library sources only - the default glob

@@ -1,12 +1,12 @@
-import type {MouseEvent} from './Handlers';
+import type {MouseEvent} from './Handlers.js';
 
 import React from 'react';
-import {create} from './specs/renderer';
+import {create} from './specs/renderer.js';
 
-import {Chart} from './Chart';
-import {Handlers} from './Handlers';
-import {generateRandomSeries} from './helpers';
-import {testSelector} from './specs';
+import {Chart} from './Chart.js';
+import {Handlers} from './Handlers.js';
+import {generateRandomSeries} from './helpers/index.js';
+import {testSelector} from './specs/index.js';
 
 const series = generateRandomSeries(3, 5, {min: 0, max: 100, type: 'object'});
 const seriesNumber = generateRandomSeries(3, 5, {type: 'number'});

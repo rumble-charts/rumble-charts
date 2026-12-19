@@ -1,11 +1,11 @@
 import type {StoryFn, Meta} from '@storybook/react';
-import type {PiesProps} from './Pies';
+import type {PiesProps} from './Pies.js';
 
 import React from 'react';
 
-import {Chart} from './Chart';
-import {Transform} from './Transform';
-import {Pies} from './Pies';
+import {Chart} from './Chart.js';
+import {Transform} from './Transform.js';
+import {Pies} from './Pies.js';
 
 export default {
     title: 'Components/Graphics/Pies',

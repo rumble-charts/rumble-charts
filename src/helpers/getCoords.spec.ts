@@ -1,6 +1,6 @@
-import type {Position} from '../types';
+import type {Position} from '../types.js';
 
-import {getCoords} from './getCoords';
+import {getCoords} from './getCoords.js';
 
 const curriedGetCoords = (position: Position) => getCoords(position, 1000, 1000, 500, 500);
 

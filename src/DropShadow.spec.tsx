@@ -1,8 +1,8 @@
 import React from 'react';
-import {create} from './specs/renderer';
+import {create} from './specs/renderer.js';
 
-import {DropShadow} from './DropShadow';
-import {testSelector} from './specs';
+import {DropShadow} from './DropShadow.js';
+import {testSelector} from './specs/index.js';
 
 describe('DropShadow', () => {
     it('should render svg filter', () => {

@@ -1,7 +1,7 @@
 import type {ReactElement, ReactNode} from 'react';
 import type {ScaleContinuousNumeric} from 'd3-scale';
 import type {SymbolType} from 'd3-shape';
-import type {ColorScale, GraphicProps, Point, Series, Style} from './types';
+import type {ColorScale, GraphicProps, Point, Series, Style} from './types.js';
 
 import React from 'react';
 import {
@@ -15,7 +15,7 @@ import {
     symbolStar
 } from 'd3-shape';
 
-import {colorFunc, defaultSchemeName, isFunction, isString, value} from './helpers';
+import {colorFunc, defaultSchemeName, isFunction, isString, value} from './helpers/index.js';
 
 const symbolsMap = {
     circle: symbolCircle,

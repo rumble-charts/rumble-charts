@@ -1,13 +1,13 @@
-import type {ReactTestInstance} from './specs/renderer';
+import type {ReactTestInstance} from './specs/renderer.js';
 
 import React from 'react';
-import {create} from './specs/renderer';
+import {create} from './specs/renderer.js';
 
-import {Chart} from './Chart';
-import {Ticks} from './Ticks';
-import {Transform} from './Transform';
-import {generateRandomSeries} from './helpers';
-import {testSelector} from './specs';
+import {Chart} from './Chart.js';
+import {Ticks} from './Ticks.js';
+import {Transform} from './Transform.js';
+import {generateRandomSeries} from './helpers/index.js';
+import {testSelector} from './specs/index.js';
 
 function checkVASProperties(propertyName, tag, {chartWidth, chartHeight, series, className = 'ticks'}) {
     const selector = `${tag}.${className}-${propertyName}`;

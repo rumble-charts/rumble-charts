@@ -1,10 +1,10 @@
 import React from 'react';
-import {create} from './specs/renderer';
+import {create} from './specs/renderer.js';
 
-import {Chart} from './Chart';
-import {Layer} from './Layer';
-import {generateRandomSeries} from './helpers';
-import {testSelector} from './specs';
+import {Chart} from './Chart.js';
+import {Layer} from './Layer.js';
+import {generateRandomSeries} from './helpers/index.js';
+import {testSelector} from './specs/index.js';
 
 const series = generateRandomSeries(3, 5, {type: 'object'});
 

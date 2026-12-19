@@ -1,4 +1,4 @@
-import {value} from './value';
+import {value} from './value.js';
 
 describe('Helper value', () => {
     it('should leave simple value as is', () => {

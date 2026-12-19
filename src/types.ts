@@ -1,7 +1,7 @@
 import type {ScaleContinuousNumeric} from 'd3-scale';
 
-import type * as transforms from './helpers/transforms';
-import type {schemeMap} from './helpers';
+import type * as transforms from './helpers/transforms/index.js';
+import type {schemeMap} from './helpers/index.js';
 
 export type Coords = {
     x: number;

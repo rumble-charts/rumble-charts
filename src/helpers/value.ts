@@ -1,6 +1,6 @@
-import {isFunction} from './isFunction';
-import {isObject} from './isObject';
-import {isUndefined} from './isUndefined';
+import {isFunction} from './isFunction.js';
+import {isObject} from './isObject.js';
+import {isUndefined} from './isUndefined.js';
 
 type Attr<T, R> = R | ((args?: T) => R);
 

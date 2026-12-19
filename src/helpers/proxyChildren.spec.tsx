@@ -1,6 +1,6 @@
 import React from 'react';
-import {generateRandomSeries} from './generateRandomSeries';
-import {proxyChildren} from './proxyChildren';
+import {generateRandomSeries} from './generateRandomSeries.js';
+import {proxyChildren} from './proxyChildren.js';
 
 const seriesObject = generateRandomSeries(3, 5, {type: 'object'});
 

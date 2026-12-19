@@ -1,12 +1,9 @@
 .idea/
-cjs/
 coverage/
-es/
+dist/
 node_modules/
 storybook/
 .storybook/storybook.lock
-types/
-umd/
 
 .DS_Store
 *.log

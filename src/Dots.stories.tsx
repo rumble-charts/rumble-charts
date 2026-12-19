@@ -1,9 +1,9 @@
 import React from 'react';
 import type {StoryFn, Meta} from '@storybook/react';
 
-import {Chart} from './Chart';
-import {Layer} from './Layer';
-import {Dots} from './Dots';
+import {Chart} from './Chart.js';
+import {Layer} from './Layer.js';
+import {Dots} from './Dots.js';
 
 export default {
     title: 'Components/Graphics/Dots',

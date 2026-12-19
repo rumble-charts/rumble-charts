@@ -1,9 +1,9 @@
 import type {ReactElement, ReactNode} from 'react';
 import type {ScaleContinuousNumeric} from 'd3-scale';
-import type {GraphicProps, Size, Style} from './types';
+import type {GraphicProps, Size, Style} from './types.js';
 
 import React from 'react';
-import {isNumber, isString, isUndefined, normalizeNumber, value} from './helpers';
+import {isNumber, isString, isUndefined, normalizeNumber, value} from './helpers/index.js';
 
 export type TicksDefinition = {
     maxTicks?: number;

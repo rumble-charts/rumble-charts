@@ -1,9 +1,9 @@
 import type {ReactElement, ReactNode} from 'react';
-import type {Position, Series} from './types';
+import type {Position, Series} from './types.js';
 
 import React from 'react';
-import {getCoords, isFunction, isString} from './helpers';
-import type {Style} from './types';
+import {getCoords, isFunction, isString} from './helpers/index.js';
+import type {Style} from './types.js';
 
 export type TitleProps = {
     children: ReactNode | ((props: TitleProps) => ReactNode);

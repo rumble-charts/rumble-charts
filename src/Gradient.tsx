@@ -1,8 +1,8 @@
 import type {ReactElement, ReactNode} from 'react';
-import type {Size} from './types';
+import type {Size} from './types.js';
 
 import React, {useMemo} from 'react';
-import {isUndefined} from './helpers';
+import {isUndefined} from './helpers/index.js';
 
 export type GradientProps = {
     id?: string;

@@ -1,12 +1,12 @@
-import type {TicksProps} from './Ticks';
+import type {TicksProps} from './Ticks.js';
 
 import React from 'react';
 import type {StoryFn, Meta} from '@storybook/react';
 
-import {Chart} from './Chart';
-import {Bars} from './Bars';
-import {Layer} from './Layer';
-import {Ticks} from './Ticks';
+import {Chart} from './Chart.js';
+import {Bars} from './Bars.js';
+import {Layer} from './Layer.js';
+import {Ticks} from './Ticks.js';
 
 export default {
     title: 'Components/Graphics/Ticks',

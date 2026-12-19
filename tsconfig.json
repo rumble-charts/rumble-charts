@@ -16,5 +16,5 @@
     "noEmit": true
   },
   "include": ["src"],
-  "exclude": ["cjs", "es", "node_modules", "storybook", "types", "umd"]
+  "exclude": ["dist", "node_modules", "storybook"]
 }

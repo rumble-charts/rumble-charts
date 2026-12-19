@@ -1,12 +1,12 @@
 import React from 'react';
-import {create, type ReactTestInstance} from './specs/renderer';
+import {create, type ReactTestInstance} from './specs/renderer.js';
 
-import {generateRandomSeries} from './helpers';
-import {graphicsComponent, testSelector} from './specs';
+import {generateRandomSeries} from './helpers/index.js';
+import {graphicsComponent, testSelector} from './specs/index.js';
 
-import {Chart} from './Chart';
-import {Bars} from './Bars';
-import {Transform} from './Transform';
+import {Chart} from './Chart.js';
+import {Bars} from './Bars.js';
+import {Transform} from './Transform.js';
 
 const seriesObjects3x5 = generateRandomSeries(3, 5, {type: 'object'});
 

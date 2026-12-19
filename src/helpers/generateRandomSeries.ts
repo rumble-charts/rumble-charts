@@ -1,8 +1,8 @@
-import type {Point, Series} from '../types';
+import type {Point, Series} from '../types.js';
 
-import {isFunction} from './isFunction';
-import {random} from './random';
-import {range} from './range';
+import {isFunction} from './isFunction.js';
+import {random} from './random.js';
+import {range} from './range.js';
 
 type RandomParams = {
     seriesIndex: number;

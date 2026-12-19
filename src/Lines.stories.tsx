@@ -1,13 +1,13 @@
 import type {StoryFn, Meta} from '@storybook/react';
-import type {LinesProps} from './Lines';
+import type {LinesProps} from './Lines.js';
 
 import React from 'react';
 
-import {Chart} from './Chart';
-import {Transform} from './Transform';
-import {Ticks} from './Ticks';
-import {Layer} from './Layer';
-import {Lines} from './Lines';
+import {Chart} from './Chart.js';
+import {Transform} from './Transform.js';
+import {Ticks} from './Ticks.js';
+import {Layer} from './Layer.js';
+import {Lines} from './Lines.js';
 
 export default {
     title: 'Components/Graphics/Lines',

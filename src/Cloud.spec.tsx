@@ -1,5 +1,5 @@
 import React from 'react';
-import {create, act} from './specs/renderer';
+import {create, act} from './specs/renderer.js';
 
 vi.mock('d3-cloud', () => {
     // Vitest needs the module shape; `Cloud.tsx` uses a default import.
@@ -62,11 +62,11 @@ vi.mock('d3-cloud', () => {
     };
 });
 
-import {Cloud} from './Cloud';
-import {Chart} from './Chart';
+import {Cloud} from './Cloud.js';
+import {Chart} from './Chart.js';
 
-import {generateRandomSeries} from './helpers';
-import {graphicsComponent} from './specs';
+import {generateRandomSeries} from './helpers/index.js';
+import {graphicsComponent} from './specs/index.js';
 
 describe('Cloud', () => {
     const WIDTH = 1000;

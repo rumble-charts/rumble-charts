@@ -1,5 +1,5 @@
-import {reverse} from './reverse';
-import {normalizeSeries} from '../normalizeSeries';
+import {reverse} from './reverse.js';
+import {normalizeSeries} from '../normalizeSeries.js';
 
 describe('Transform reverse', () => {
     it('should reverse series order', () => {

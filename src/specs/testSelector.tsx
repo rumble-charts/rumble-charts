@@ -1,4 +1,4 @@
-import type {ReactTestInstance} from './renderer';
+import type {ReactTestInstance} from './renderer.js';
 
 export function testSelector(selector = ''): (instance: ReactTestInstance) => boolean {
     const [type, ...classNames] = selector.split('.');

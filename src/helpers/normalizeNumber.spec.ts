@@ -1,4 +1,4 @@
-import {normalizeNumber} from './normalizeNumber';
+import {normalizeNumber} from './normalizeNumber.js';
 
 describe('Helper normalizeNumber', () => {
     it('should convert percents', () => {

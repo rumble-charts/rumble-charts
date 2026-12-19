@@ -1,9 +1,9 @@
-import type {Coords, Position} from '../types';
+import type {Coords, Position} from '../types.js';
 
-import {isString} from './isString';
-import {isUndefined} from './isUndefined';
-import {normalizeNumber} from './normalizeNumber';
-import {isNumber} from './isNumber';
+import {isString} from './isString.js';
+import {isUndefined} from './isUndefined.js';
+import {normalizeNumber} from './normalizeNumber.js';
+import {isNumber} from './isNumber.js';
 
 const TOP = 'top';
 const BOTTOM = 'bottom';

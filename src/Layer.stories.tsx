@@ -1,13 +1,13 @@
 import type {Meta, StoryFn} from '@storybook/react';
-import type {LayerProps} from './Layer';
+import type {LayerProps} from './Layer.js';
 
 import React from 'react';
 
-import {Chart} from './Chart';
-import {Layer} from './Layer';
-import {Transform} from './Transform';
-import {Pies} from './Pies';
-import {Bars} from './Bars';
+import {Chart} from './Chart.js';
+import {Layer} from './Layer.js';
+import {Transform} from './Transform.js';
+import {Pies} from './Pies.js';
+import {Bars} from './Bars.js';
 
 export default {
     title: 'Components/Wrappers/Layer',

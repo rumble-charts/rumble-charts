@@ -1,8 +1,8 @@
-import type {NormalizedSeriesProps, Point, SeriesProps} from '../types';
+import type {NormalizedSeriesProps, Point, SeriesProps} from '../types.js';
 
-import {isNumber} from './isNumber';
-import {isUndefined} from './isUndefined';
-import {omitBy} from './omitBy';
+import {isNumber} from './isNumber.js';
+import {isUndefined} from './isUndefined.js';
+import {omitBy} from './omitBy.js';
 
 const isInvalidLimit = (value: any): boolean => {
     return isUndefined(value) || value === Infinity || value === -Infinity;

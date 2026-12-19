@@ -1,14 +1,14 @@
 import React from 'react';
-import {create} from './specs/renderer';
+import {create} from './specs/renderer.js';
 import {areaRadial, lineRadial, curveNatural} from 'd3-shape';
 import {scaleLinear} from 'd3-scale';
 
-import {curves, generateRandomSeries, isNumber, isString, isUndefined, normalizeNumber} from './helpers';
-import {graphicsComponent, linesComponent, testSelector} from './specs';
-import {Chart} from './Chart';
-import {Transform} from './Transform';
-import {RadialLines} from './RadialLines';
-import type {Point} from './types';
+import {curves, generateRandomSeries, isNumber, isString, isUndefined, normalizeNumber} from './helpers/index.js';
+import {graphicsComponent, linesComponent, testSelector} from './specs/index.js';
+import {Chart} from './Chart.js';
+import {Transform} from './Transform.js';
+import {RadialLines} from './RadialLines.js';
+import type {Point} from './types.js';
 
 describe('RadialLines', () => {
     // RadialLines should be a graphics renderer component

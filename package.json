@@ -2,49 +2,31 @@
   "name": "rumble-charts",
   "version": "6.0.0",
   "description": "Truly declarative React charts components",
-  "type": "commonjs",
-  "main": "cjs/index.js",
-  "module": "es/index.mjs",
-  "types": "types/index.d.ts",
-  "typings": "types/index.d.ts",
-  "browser": "umd/rumble-charts.js",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "sideEffects": false,
   "exports": {
     ".": {
-      "import": {
-        "types": "./types/index.d.mts",
-        "default": "./es/index.mjs"
-      },
-      "require": {
-        "types": "./types/index.d.ts",
-        "default": "./cjs/index.js"
-      },
-      "default": "./cjs/index.js"
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
     },
     "./helpers": {
-      "import": {
-        "types": "./types/helpers/index.d.mts",
-        "default": "./es/helpers/index.mjs"
-      },
-      "require": {
-        "types": "./types/helpers/index.d.ts",
-        "default": "./cjs/helpers/index.js"
-      },
-      "default": "./cjs/helpers/index.js"
+      "types": "./dist/helpers/index.d.ts",
+      "default": "./dist/helpers/index.js"
     },
-    "./umd/rumble-charts.js": "./umd/rumble-charts.js",
-    "./umd/rumble-charts.min.js": "./umd/rumble-charts.min.js",
     "./package.json": "./package.json"
   },
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "all": "npm run lint && npm run typecheck && npm test && npm run build && npm run docs",
+    "all": "npm run lint && npm run typecheck && npm test && npm run build && npm run check:exports && npm run docs",
     "build": "npm run build:clear && npm run build:dist && npm run build:types",
-    "build:clear": "rimraf ./cjs ./es ./types ./umd",
-    "build:dist": "vite build && vite build --mode umd",
-    "build:types": "tsc -p tsconfig.build.json && node scripts/build-esm-types.mjs",
+    "build:clear": "rimraf ./dist",
+    "build:dist": "vite build",
+    "build:types": "tsc -p tsconfig.build.json",
+    "check:exports": "attw --pack . --profile esm-only --format table --no-summary",
     "deploy:docs": "npm run build && npm run docs && gh-pages -d storybook -r git@github.com:rumble-charts/rumble-charts.github.io.git -b master",
     "docs": "npm run docs:clear && npm run docs:storybook && npm run docs:playroom && npm run docs:types",
     "docs:clear": "rimraf ./storybook",
@@ -52,6 +34,7 @@
     "docs:storybook": "storybook build -o storybook",
     "docs:types": "node scripts/run-with-legacy-typescript.mjs typedoc",
     "lint": "biome check",
+    "lint:fix": "biome check --write",
     "prepare": "husky",
     "release:major": "npm run all && npm version major && npm publish",
     "release:minor": "npm run all && npm version minor && npm publish",
@@ -60,21 +43,21 @@
     "start:playroom": "node scripts/run-with-legacy-typescript.mjs playroom start",
     "start:storybook": "storybook dev -p 6006",
     "test": "vitest run",
-    "version": "conventional-changelog -p angular -i CHANGELOG.md && git add CHANGELOG.md",
-    "lint:fix": "biome check --write",
     "test:watch": "vitest",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "version": "conventional-changelog -p angular -i CHANGELOG.md && git add CHANGELOG.md"
   },
   "repository": {
     "type": "git",
     "url": "git+ssh://git@github.com/rumble-charts/rumble-charts.git"
   },
   "files": [
-    "cjs",
-    "es",
-    "helpers",
-    "types",
-    "umd"
+    "dist",
+    "src",
+    "!src/**/*.spec.ts",
+    "!src/**/*.spec.tsx",
+    "!src/**/*.stories.tsx",
+    "!src/specs"
   ],
   "keywords": [
     "react",
@@ -98,10 +81,10 @@
   },
   "homepage": "https://rumble-charts.github.io/",
   "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.6",
     "@biomejs/biome": "^2.6.11",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
-    "@rollup/plugin-terser": "^1.1.0",
     "@storybook/addon-docs": "^11.0.7",
     "@storybook/addon-links": "^11.0.7",
     "@storybook/react-vite": "^11.0.7",

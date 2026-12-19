@@ -1,12 +1,21 @@
 import type {ReactElement} from 'react';
 import type {CurveFactory} from 'd3-shape';
-import type {GraphicProps, Point, Position, Series, Size, Style} from './types';
+import type {GraphicProps, Point, Position, Series, Size, Style} from './types.js';
 
 import React from 'react';
 import {scaleLinear} from 'd3-scale';
 import {areaRadial, lineRadial} from 'd3-shape';
 
-import {colorFunc, curves, defaultSchemeName, getCoords, isNumber, isString, normalizeNumber, value} from './helpers';
+import {
+    colorFunc,
+    curves,
+    defaultSchemeName,
+    getCoords,
+    isNumber,
+    isString,
+    normalizeNumber,
+    value
+} from './helpers/index.js';
 
 type RadialLineParams = {
     seriesIndex: number;

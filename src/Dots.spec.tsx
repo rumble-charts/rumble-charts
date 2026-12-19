@@ -1,13 +1,13 @@
 import React from 'react';
-import {create} from './specs/renderer';
+import {create} from './specs/renderer.js';
 import {symbolStar} from 'd3-shape';
 
-import {Chart} from './Chart';
-import {Transform} from './Transform';
-import {Dots} from './Dots';
+import {Chart} from './Chart.js';
+import {Transform} from './Transform.js';
+import {Dots} from './Dots.js';
 
-import {graphicsComponent, testSelector} from './specs';
-import {generateRandomSeries} from './helpers';
+import {graphicsComponent, testSelector} from './specs/index.js';
+import {generateRandomSeries} from './helpers/index.js';
 
 describe('Dots', () => {
     const series = generateRandomSeries(3, 5);

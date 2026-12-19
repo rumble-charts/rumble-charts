@@ -1,8 +1,8 @@
 import type {ReactElement, ReactNode} from 'react';
-import type {CommonProps, NormalizedSeriesProps, TransformMethod} from './types';
+import type {CommonProps, NormalizedSeriesProps, TransformMethod} from './types.js';
 
 import React from 'react';
-import {isUndefined, proxyChildren, transform} from './helpers';
+import {isUndefined, proxyChildren, transform} from './helpers/index.js';
 
 export type TransformProps = {
     className?: string;

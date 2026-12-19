@@ -1,7 +1,7 @@
 import React from 'react';
-import {create} from './specs/renderer';
+import {create} from './specs/renderer.js';
 
-import {Gradient} from './Gradient';
+import {Gradient} from './Gradient.js';
 
 describe('Gradient', () => {
     describe('should render linear gradient', () => {

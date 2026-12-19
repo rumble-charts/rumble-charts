@@ -1,11 +1,11 @@
 import type {StoryFn, Meta} from '@storybook/react';
-import type {RadialLinesProps} from './RadialLines';
+import type {RadialLinesProps} from './RadialLines.js';
 
 import React from 'react';
 
-import {Chart} from './Chart';
-import {Transform} from './Transform';
-import {RadialLines} from './RadialLines';
+import {Chart} from './Chart.js';
+import {Transform} from './Transform.js';
+import {RadialLines} from './RadialLines.js';
 
 export default {
     title: 'Components/Graphics/RadialLines',

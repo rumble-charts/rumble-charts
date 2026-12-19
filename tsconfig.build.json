@@ -3,8 +3,9 @@
   "compilerOptions": {
     "noEmit": false,
     "declaration": true,
+    "declarationMap": true,
     "emitDeclarationOnly": true,
-    "outDir": "types",
+    "outDir": "dist",
     "types": ["node"]
   },
   "include": ["src"],

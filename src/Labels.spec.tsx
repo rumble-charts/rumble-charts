@@ -1,6 +1,6 @@
-import {graphicsComponent} from './specs';
+import {graphicsComponent} from './specs/index.js';
 
-import {Labels} from './Labels';
+import {Labels} from './Labels.js';
 
 describe('Labels', () => {
     // TODO:

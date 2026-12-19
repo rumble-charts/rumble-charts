@@ -1,6 +1,6 @@
-import type {Size} from '../types';
+import type {Size} from '../types.js';
 
-import {isString} from './isString';
+import {isString} from './isString.js';
 
 let showedDeprecationWarning = false;
 

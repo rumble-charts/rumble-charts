@@ -51,16 +51,33 @@ All examples are live editable on "Playroom" tab.
 npm install --save rumble-charts
 ```
 
+`rumble-charts` is an ESM-only package and needs Node 22 or newer. CommonJS consumers on
+Node 22.12+ can still `require()` it, and any bundler handles it directly.
+
 ### CDN
 
-The UMD bundle is self-contained apart from React, which must be loaded first:
+React 19 no longer publishes a UMD build, so the browser entry point is a module. `esm.sh`
+resolves React and the `d3-*` dependencies for you:
 
 ```html
-<script src='https://unpkg.com/react@19/umd/react.production.min.js'></script>
-<script src='https://unpkg.com/rumble-charts/umd/rumble-charts.min.js'></script>
+<script type='module'>
+  import {Chart, Bars} from 'https://esm.sh/rumble-charts';
+</script>
 ```
 
-Everything is exposed on the `RumbleCharts` global.
+To keep a single React copy across every import, pin it with an import map:
+
+```html
+<script type='importmap'>
+  {
+    "imports": {
+      "react": "https://esm.sh/react@19",
+      "react-dom": "https://esm.sh/react-dom@19",
+      "rumble-charts": "https://esm.sh/rumble-charts?external=react,react-dom"
+    }
+  }
+</script>
+```
 
 ## Usage
 
@@ -115,7 +132,7 @@ npm ci          # install
 npm test        # vitest + coverage
 npm run lint    # biome (lint + format check + React Compiler rules)
 npm run typecheck
-npm run build   # es/ cjs/ umd/ types/
+npm run build   # dist/ (ESM + declarations)
 npm start       # storybook + playroom
 ```
 

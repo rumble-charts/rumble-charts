@@ -1,11 +1,11 @@
 import type {ReactElement} from 'react';
-import type {GraphicProps, Point, Series, Style} from './types';
+import type {GraphicProps, Point, Series, Style} from './types.js';
 
 import React, {useEffect, useState} from 'react';
 import {scaleLinear} from 'd3-scale';
 import cloud from 'd3-cloud';
 
-import {colorFunc, defaultSchemeName, isUndefined, value} from './helpers';
+import {colorFunc, defaultSchemeName, isUndefined, value} from './helpers/index.js';
 
 export type FontStyle = 'normal' | 'italic' | 'oblique' | 'inherit';
 export type FontWeight =

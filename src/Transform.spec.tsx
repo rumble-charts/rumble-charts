@@ -1,11 +1,11 @@
-import type {NormalizedSeriesProps, TransformMethod} from './types';
+import type {NormalizedSeriesProps, TransformMethod} from './types.js';
 
 import React from 'react';
-import {create} from './specs/renderer';
+import {create} from './specs/renderer.js';
 
-import {Chart} from './Chart';
-import {Transform} from './Transform';
-import {generateRandomSeries, normalizeSeries, transform} from './helpers';
+import {Chart} from './Chart.js';
+import {Transform} from './Transform.js';
+import {generateRandomSeries, normalizeSeries, transform} from './helpers/index.js';
 
 const series = generateRandomSeries(3, 5, {type: 'object'});
 

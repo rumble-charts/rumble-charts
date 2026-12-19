@@ -1,4 +1,4 @@
-import type {Colors, ColorScale} from '../types';
+import type {Colors, ColorScale} from '../types.js';
 
 import {scaleOrdinal} from 'd3-scale';
 import {
@@ -14,8 +14,8 @@ import {
     schemeTableau10
 } from 'd3-scale-chromatic';
 
-import {isFunction} from './isFunction';
-import {isString} from './isString';
+import {isFunction} from './isFunction.js';
+import {isString} from './isString.js';
 
 export const schemeMap: Record<string, readonly string[]> = {
     category10: schemeCategory10,

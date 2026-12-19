@@ -2,9 +2,9 @@ import React, {useRef} from 'react';
 import type {Meta, StoryFn} from '@storybook/react';
 import Filters from '../docs/examples/filters';
 
-import type {MouseEvent} from './index';
+import type {MouseEvent} from './index.js';
 
-import {Chart, Bars, Lines, Layer, Handlers, Dots, Ticks, type ChartProps} from './index';
+import {Chart, Bars, Lines, Layer, Handlers, Dots, Ticks, type ChartProps} from './index.js';
 
 const series2 = [
     {

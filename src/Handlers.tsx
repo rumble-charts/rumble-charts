@@ -1,9 +1,9 @@
 import type {ReactElement, ReactNode} from 'react';
 import type {ScaleContinuousNumeric} from 'd3-scale';
-import type {Point, CommonProps} from './types';
+import type {Point, CommonProps} from './types.js';
 
 import React, {useRef} from 'react';
-import {proxyChildren, sortBy} from './helpers';
+import {proxyChildren, sortBy} from './helpers/index.js';
 
 export type MouseEvent = {
     clientX: number;

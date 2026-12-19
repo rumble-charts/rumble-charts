@@ -1,9 +1,9 @@
-import type {NormalizedSeries} from '../../types';
+import type {NormalizedSeries} from '../../types.js';
 
-import {generateRandomSeries} from '../generateRandomSeries';
-import {normalizeSeries} from '../normalizeSeries';
+import {generateRandomSeries} from '../generateRandomSeries.js';
+import {normalizeSeries} from '../normalizeSeries.js';
 
-import {transpose} from './transpose';
+import {transpose} from './transpose.js';
 
 const seriesObject = generateRandomSeries(10, 5, {type: 'object'}) as NormalizedSeries[];
 

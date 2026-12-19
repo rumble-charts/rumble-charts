@@ -1,5 +1,5 @@
-import {normalizeSeries} from './normalizeSeries';
-import {generateRandomSeries} from './generateRandomSeries';
+import {normalizeSeries} from './normalizeSeries.js';
+import {generateRandomSeries} from './generateRandomSeries.js';
 
 const seriesObject = generateRandomSeries(3, 5, {type: 'object'});
 const seriesNumber = generateRandomSeries(3, 5, {type: 'number'});

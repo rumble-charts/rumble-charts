@@ -1,12 +1,12 @@
 import type {StoryFn, Meta} from '@storybook/react';
-import type {LabelsProps} from './Labels';
+import type {LabelsProps} from './Labels.js';
 
 import React from 'react';
 
-import {Chart} from './Chart';
-import {Dots} from './Dots';
-import {Layer} from './Layer';
-import {Labels} from './Labels';
+import {Chart} from './Chart.js';
+import {Dots} from './Dots.js';
+import {Layer} from './Layer.js';
+import {Labels} from './Labels.js';
 
 export default {
     title: 'Components/Graphics/Labels',

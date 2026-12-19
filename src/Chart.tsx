@@ -1,10 +1,10 @@
 import type {ReactElement, ReactNode} from 'react';
-import type {CommonProps, ScaleX, ScaleY, Size} from './types';
+import type {CommonProps, ScaleX, ScaleY, Size} from './types.js';
 
 import React from 'react';
 import {scaleLinear} from 'd3-scale';
 
-import {isNumber, isUndefined, normalizeNumber, omitBy, proxyChildren} from './helpers';
+import {isNumber, isUndefined, normalizeNumber, omitBy, proxyChildren} from './helpers/index.js';
 
 export type ChartProps = {
     /**

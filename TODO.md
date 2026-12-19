@@ -27,8 +27,9 @@
   and point `docs:types` / `docs:playroom` / `start:playroom` back at the `typedoc` and `playroom`
   binaries.
 
-- **`d3-cloud` is pinned to 1.x.** 2.x is ESM-only (`"type": "module"`, no `require` condition),
-  which would break CommonJS consumers of the `cjs/` build.
+- **`d3-cloud` is still on 1.x.** It was pinned because 2.x is ESM-only and that would have broken
+  CommonJS consumers of the old `cjs/` build. That build is gone, so the pin no longer has a reason -
+  the upgrade is just untried.
 
 - **The React Compiler rules come from a Biome nursery rule.** `useReactCompiler` runs the compiler
   over `src/`, which is what `eslint-plugin-react-hooks` v7 used to do here - it replaced that

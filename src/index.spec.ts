@@ -15,8 +15,8 @@ import {
     Ticks,
     Title,
     Transform
-} from './index';
-import * as index from './index';
+} from './index.js';
+import * as index from './index.js';
 
 describe('Main index file', () => {
     it('should export all the components in default object', () => {

@@ -1,6 +1,6 @@
-import type {NormalizedSeries, NormalizedSeriesProps, Point} from '../../types';
+import type {NormalizedSeries, NormalizedSeriesProps, Point} from '../../types.js';
 
-import {omit} from '../omit';
+import {omit} from '../omit.js';
 
 export function unstack(props: NormalizedSeriesProps): NormalizedSeriesProps {
     const {series, seriesNormalized, maxX, maxY, minX, minY} = props;

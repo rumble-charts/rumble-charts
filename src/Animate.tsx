@@ -1,12 +1,22 @@
 import type {ReactElement, ReactNode} from 'react';
 import type {Timer} from 'd3-timer';
-import type {CommonProps} from './types';
+import type {CommonProps} from './types.js';
 
 import React, {useEffect, useRef, useState} from 'react';
 import {timer} from 'd3-timer';
 import {interpolate as d3Interpolate} from 'd3-interpolate';
 
-import {eases, isFunction, isString, isUndefined, normalizeSeries, omit, omitBy, pick, proxyChildren} from './helpers';
+import {
+    eases,
+    isFunction,
+    isString,
+    isUndefined,
+    normalizeSeries,
+    omit,
+    omitBy,
+    pick,
+    proxyChildren
+} from './helpers/index.js';
 
 export type AnimateProps = {
     interpolateProps?: Array<keyof CommonProps>;

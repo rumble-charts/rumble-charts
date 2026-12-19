@@ -1,11 +1,11 @@
-import type {CommonProps, Series} from '../types';
+import type {CommonProps, Series} from '../types.js';
 
 import React from 'react';
-import {create, act} from './renderer';
+import {create, act} from './renderer.js';
 
-import {Chart} from '../Chart';
-import {generateRandomSeries, isUndefined} from '../helpers';
-import {testSelector} from './testSelector';
+import {Chart} from '../Chart.js';
+import {generateRandomSeries, isUndefined} from '../helpers/index.js';
+import {testSelector} from './testSelector.js';
 
 type Options = Partial<{
     chartWidth: number;

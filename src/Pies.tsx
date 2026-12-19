@@ -1,13 +1,13 @@
 import type {ReactElement, ReactNode} from 'react';
 import type {Arc} from 'd3-shape';
-import type {ColorScale, GraphicProps, Point, Position, Series, Size, Style} from './types';
+import type {ColorScale, GraphicProps, Point, Position, Series, Size, Style} from './types.js';
 
 import React from 'react';
 import {scaleLinear} from 'd3-scale';
 import {arc as d3Arc} from 'd3-shape';
 import {interpolate} from 'd3-interpolate';
 
-import {colorFunc, defaultSchemeName, getCoords, normalizeNumber, value} from './helpers';
+import {colorFunc, defaultSchemeName, getCoords, normalizeNumber, value} from './helpers/index.js';
 
 const maxAngle = 2 * Math.PI;
 

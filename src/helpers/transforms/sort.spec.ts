@@ -1,5 +1,5 @@
-import {normalizeSeries} from '../normalizeSeries';
-import {sort} from './sort';
+import {normalizeSeries} from '../normalizeSeries.js';
+import {sort} from './sort.js';
 
 const initSeries = [
     {
