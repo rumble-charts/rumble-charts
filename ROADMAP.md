@@ -12,19 +12,16 @@
 - [x] Update to React 17
 - [x] Refactor, move to Typescript and functional components
 - [x] Update to React 19 and modernise the toolchain (Vite, Vitest, Biome, TypeScript 7, Storybook 11)
+- [x] Replace the deprecated `react-test-renderer` with `@testing-library/react`
 
 ## Known issues / deferred
 
-- [ ] **Replace `react-test-renderer`.** It is deprecated as of React 19 but still published and
-  working. The 32 spec files use `findByType(Component)` in ~78 places, which asks "which rendered
-  node came from this component" — a question the DOM cannot answer, so there is no mechanical port
-  to Testing Library. Needs a deliberate rewrite of the spec helpers in `src/specs/`.
 - [ ] **TypeScript 7 broke every tool that uses the legacy compiler API.** The `typescript` package
   now exports only `{version, versionMajorMinor}`; `ts.SyntaxKind`, `ts.createProgram` and friends
   moved to a new `typescript/ast` surface. Consequences:
   - `npm run docs:types` runs TypeDoc through `npx` against a pinned TypeScript 6.
-  - Playroom cannot derive static prop hints (`typeScriptFiles` is disabled in
-    `playroom.config.js`); it logs "Error parsing static types" and builds anyway.
+  - Playroom's `react-docgen-typescript` runs against the copy of TypeScript 6 that npm keeps
+    under `node_modules/playroom`, through the resolve hook in `scripts/playroom.mjs`.
 
     Both can be reverted once TypeDoc and `react-docgen-typescript` support TypeScript 7.
 - [ ] **Adopt the React Compiler lint rules.** `eslint-plugin-react-hooks` v7 ships them and the

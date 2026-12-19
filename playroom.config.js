@@ -2,11 +2,11 @@ module.exports = {
     components: './es/index.mjs',
     outputPath: './storybook/playroom',
 
-    // NOTE: `typeScriptFiles` is unset because static prop hints cannot work under
-    // TypeScript 7 anyway - Playroom's docgen (react-docgen-typescript) uses the legacy
-    // TypeScript compiler API, which TypeScript 7 no longer ships. Playroom logs
-    // "Error parsing static types" regardless of this option and then builds normally.
-    // See ROADMAP.md.
+    // Static prop hints are derived from the library sources only - the default glob
+    // would also pick up the spec and story files and offer their local stubs as
+    // components. `npm run docs:playroom` goes through `scripts/playroom.mjs`, which is
+    // what makes the docgen work at all under TypeScript 7.
+    typeScriptFiles: ['src/**/*.{ts,tsx}', '!src/**/*.spec.{ts,tsx}', '!src/**/*.stories.tsx', '!src/specs/**'],
 
     title: 'Rumble Charts Playroom',
     openBrowser: false,
