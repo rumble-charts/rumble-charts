@@ -1,6 +1,6 @@
 import React, {useRef} from 'react';
 import type {Meta, StoryFn} from '@storybook/react';
-import Filters from '../docs/examples/filters';
+import Filters from '../docs/examples/filters.jsx';
 
 import type {MouseEvent} from './index.js';
 
