@@ -4,6 +4,7 @@ coverage/
 es/
 node_modules/
 storybook/
+.storybook/storybook.lock
 types/
 umd/
 

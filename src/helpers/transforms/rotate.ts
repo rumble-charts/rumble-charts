@@ -26,5 +26,4 @@ export function rotate(props: NormalizedSeriesProps): NormalizedSeriesProps {
         scaleX,
         scaleY
     };
-
 }

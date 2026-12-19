@@ -1,7 +1,4 @@
 engines:
-  eslint:
-    enabled: true
-    channel: "eslint-6"
   duplication:
     enabled: true
     config:

@@ -1,29 +1,35 @@
 import React from 'react';
-import {ComponentMeta, Story} from '@storybook/react';
+import type {Meta, StoryFn} from '@storybook/react';
 import Filters from '../docs/examples/filters';
 
 import type {MouseEvent} from './index';
 
-import {Chart, Bars, Lines, Layer, Handlers, Dots, Ticks, ChartProps} from './index';
+import {Chart, Bars, Lines, Layer, Handlers, Dots, Ticks, type ChartProps} from './index';
 
-const series2 = [{
-    data: [1, 2, 3]
-}, {
-    data: [5, 7, 11]
-}, {
-    data: [13, 17, 19]
-}];
+const series2 = [
+    {
+        data: [1, 2, 3]
+    },
+    {
+        data: [5, 7, 11]
+    },
+    {
+        data: [13, 17, 19]
+    }
+];
 
-const series3 = [{
-    data: [10, 11, 12, 13, 12, 12, 15, 16, 15, 17, 18, 20]
-}];
+const series3 = [
+    {
+        data: [10, 11, 12, 13, 12, 12, 15, 16, 15, 17, 18, 20]
+    }
+];
 
 export default {
     title: 'Components/Chart',
     component: Chart
-} as ComponentMeta<typeof Chart>;
+} as Meta<typeof Chart>;
 
-export const General: Story<ChartProps> = (args) => (
+export const General: StoryFn<ChartProps> = args => (
     <Chart {...args}>
         <Bars />
     </Chart>
@@ -45,7 +51,7 @@ General.parameters = {
     }
 };
 
-export const Story2: Story<ChartProps> = (args) => (
+export const Story2: StoryFn<ChartProps> = args => (
     <Chart {...args}>
         <Lines />
     </Chart>
@@ -60,7 +66,7 @@ Story2.args = {
     scaleY: {paddingTop: 10}
 };
 
-export const Story3: Story<ChartProps> = (args) => {
+export const Story3: StoryFn<ChartProps> = args => {
     let hovered = null;
 
     function hideHovered() {
@@ -124,11 +130,7 @@ export const Story3: Story<ChartProps> = (args) => {
                             strokeWidth: 5
                         }}
                     />
-                    <Dots
-                        className='dots'
-                        colors={['#007696']}
-                        dotStyle={{transition: 'all 250ms', fillOpacity: 0}}
-                    />
+                    <Dots className='dots' colors={['#007696']} dotStyle={{transition: 'all 250ms', fillOpacity: 0}} />
                     <Ticks
                         axis='x'
                         ticks={months.map((label, x) => ({x, label}))}
@@ -154,9 +156,7 @@ Story3.args = {
     series: series3
 };
 
-export const Story4: Story<ChartProps> = (args) => (
-    <Filters args={args} />
-);
+export const Story4: StoryFn<ChartProps> = args => <Filters args={args} />;
 Story4.storyName = 'filters';
 Story4.args = {
     width: 600,

@@ -1,4 +1,4 @@
-import type {ComponentStory, ComponentMeta} from '@storybook/react';
+import type {StoryFn, Meta} from '@storybook/react';
 import type {BarsProps} from './Bars';
 
 import React from 'react';
@@ -10,31 +10,43 @@ import {Transform} from './Transform';
 export default {
     title: 'Components/Graphics/Bars',
     component: Bars
-} as ComponentMeta<typeof Bars>;
+} as Meta<typeof Bars>;
 
-const series1 = [{
-    data: [1, 2, 4]
-}];
+const series1 = [
+    {
+        data: [1, 2, 4]
+    }
+];
 
-const series2 = [{
-    data: [1, 2, 3]
-}, {
-    data: [5, 7, 11]
-}, {
-    data: [13, 17, 19]
-}];
+const series2 = [
+    {
+        data: [1, 2, 3]
+    },
+    {
+        data: [5, 7, 11]
+    },
+    {
+        data: [13, 17, 19]
+    }
+];
 
-const series3 = [{
-    data: [1, 2, 3]
-}, {
-    data: [5, {y: 7, color: 'violet'}, 11]
-}, {
-    data: [13, 17, 19]
-}];
+const series3 = [
+    {
+        data: [1, 2, 3]
+    },
+    {
+        data: [5, {y: 7, color: 'violet'}, 11]
+    },
+    {
+        data: [13, 17, 19]
+    }
+];
 
-const Template: ComponentStory<typeof Bars> = (args) => <Chart width={600} height={300}>
-    <Bars {...args} />
-</Chart>;
+const Template: StoryFn<typeof Bars> = args => (
+    <Chart width={600} height={300}>
+        <Bars {...args} />
+    </Chart>
+);
 
 export const Story1 = Template.bind({});
 Story1.storyName = 'default';
@@ -64,8 +76,8 @@ Story4.args = {
     groupPadding: '3%',
     innerPadding: '0.5%',
     barAttributes: {
-        onMouseMove: e => e.target.style.fillOpacity = 1,
-        onMouseLeave: e => e.target.style.fillOpacity = 0.25
+        onMouseMove: e => (e.target.style.fillOpacity = 1),
+        onMouseLeave: e => (e.target.style.fillOpacity = 0.25)
     },
     barStyle: {
         fillOpacity: 0.25,
@@ -108,7 +120,7 @@ Story5.args = {
     groupPadding: '3%'
 };
 
-export const Story6: ComponentStory<typeof Bars> = ({series, ...args}: BarsProps) => (
+export const Story6: StoryFn<typeof Bars> = ({series, ...args}: BarsProps) => (
     <Chart width={600} height={300} series={series}>
         <Transform method='stack'>
             <Bars {...args} />
@@ -122,7 +134,7 @@ Story6.args = {
     innerPadding: '2%'
 };
 
-export const Story7: ComponentStory<typeof Bars> = ({series, ...args}: BarsProps) => (
+export const Story7: StoryFn<typeof Bars> = ({series, ...args}: BarsProps) => (
     <Chart width={600} height={300} series={series}>
         <Transform method='stack'>
             <Bars {...args} />
@@ -135,7 +147,7 @@ Story7.args = {
     innerPadding: '2%'
 };
 
-export const Story8: ComponentStory<typeof Bars> = ({series, ...args}: BarsProps) => (
+export const Story8: StoryFn<typeof Bars> = ({series, ...args}: BarsProps) => (
     <Chart width={600} height={300} series={series}>
         <Transform method={['stack', 'rotate']}>
             <Bars {...args} />

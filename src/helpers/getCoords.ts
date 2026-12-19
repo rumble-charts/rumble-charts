@@ -16,13 +16,15 @@ const HORIZONTAL = [TOP, BOTTOM, MIDDLE];
 const VERTICAL = [LEFT, RIGHT, CENTER];
 
 export function getCoords(position: Position, layerWidth = 0, layerHeight = 0, width = 0, height = 0): Coords {
-
     if (isString(position)) {
-        position = position.trim().split(' ').map(value => value.trim()) as Position;
+        position = position
+            .trim()
+            .split(' ')
+            .map(value => value.trim()) as Position;
     }
 
     if (Array.isArray(position)) {
-        const cleanPosition = position.map(pos => isString(pos) ? pos.trim().toLowerCase() : pos);
+        const cleanPosition = position.map(pos => (isString(pos) ? pos.trim().toLowerCase() : pos));
         let [_x, _y] = cleanPosition;
         if (isString(cleanPosition[0]) && HORIZONTAL.indexOf(cleanPosition[0]) !== -1) {
             _y = cleanPosition[0];
@@ -67,7 +69,6 @@ export function getCoords(position: Position, layerWidth = 0, layerHeight = 0, w
             result.y = 0;
         }
         return result;
-
     } else {
         return {x: 0, y: 0};
     }

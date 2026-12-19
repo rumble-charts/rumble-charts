@@ -14,7 +14,6 @@ export function sort(props: NormalizedSeriesProps, {direction}: Options = {}): N
     let {series} = props;
 
     series = series?.map(series => {
-
         const newSeries: NormalizedSeries = {data: []};
 
         newSeries.data = sortBy(series.data, 'y');
@@ -30,7 +29,7 @@ export function sort(props: NormalizedSeriesProps, {direction}: Options = {}): N
             };
             return {
                 ...point,
-                ...newPoint,
+                ...newPoint
             };
         });
 
@@ -43,7 +42,11 @@ export function sort(props: NormalizedSeriesProps, {direction}: Options = {}): N
     });
 
     return {
-        series, seriesNormalized,
-        maxX, maxY, minX, minY
+        series,
+        seriesNormalized,
+        maxX,
+        maxY,
+        minX,
+        minY
     };
 }

@@ -11,7 +11,5 @@ export type LabelsProps = Omit<DotsProps, 'dotType'>;
  * with `dotType="circle"`.
  */
 export function Labels(props: LabelsProps): ReactElement {
-    return (
-        <Dots {...props} dotType='labels' />
-    );
+    return <Dots {...props} dotType='labels' />;
 }

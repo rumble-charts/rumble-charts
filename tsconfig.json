@@ -1,21 +1,20 @@
 {
-  "exclude": [
-    "dist",
-    "es",
-    "node_modules",
-    "umd"
-  ],
   "compilerOptions": {
-    "rootDir": "src",
-    "allowSyntheticDefaultImports": true,
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
     "jsx": "react",
+    "rootDir": "src",
+    "types": ["node", "vitest/globals"],
+    "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
-    "isolatedModules": false
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "strict": false,
+    "forceConsistentCasingInFileNames": true,
+    "noEmit": true
   },
-  "typedocOptions": {
-    "entryPoints": [
-      "src/index.ts"
-    ],
-    "out": "storybook/typedoc"
-  }
+  "include": ["src"],
+  "exclude": ["cjs", "es", "node_modules", "storybook", "types", "umd"]
 }

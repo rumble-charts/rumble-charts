@@ -3,7 +3,6 @@ import {graphicsComponent} from './specs';
 import {Labels} from './Labels';
 
 describe('Labels', () => {
-
     // TODO:
     // tests for:
     // - label, labelFormat
@@ -25,7 +24,5 @@ describe('Labels', () => {
             groupStyle: ['g', 'dot'],
             dotStyle: ['text']
         }
-
     });
-
 });

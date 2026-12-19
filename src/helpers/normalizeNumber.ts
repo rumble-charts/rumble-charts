@@ -21,7 +21,9 @@ export function normalizeNumber(number: Size = 0, absolute = 0): number {
     if (number > 0 && number <= 1) {
         if (number > 0 && !showedDeprecationWarning) {
             showedDeprecationWarning = true;
-            console.warn(`DEPRECATION WARNING. Please write "${Math.round(number * 100)}%" instead of ${number}. In the future versions of 'rumble-charts', the latter notation will be removed.`);
+            console.warn(
+                `DEPRECATION WARNING. Please write "${Math.round(number * 100)}%" instead of ${number}. In the future versions of 'rumble-charts', the latter notation will be removed.`
+            );
         }
         number = number * absolute;
     }

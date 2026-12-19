@@ -1,7 +1,6 @@
 import {rotate} from './rotate';
 
 describe('Transform rotate', () => {
-
     it('should swap x and y scales', () => {
         const {scaleX, scaleY} = rotate({
             seriesNormalized: true,
@@ -22,5 +21,4 @@ describe('Transform rotate', () => {
         expect(scaleY.paddingBottom).toEqual(6);
         expect(scaleY.direction).toEqual(-1);
     });
-
 });

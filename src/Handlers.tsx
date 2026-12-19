@@ -14,7 +14,7 @@ export type MouseEvent = {
     y: number;
     closestPoints: Point[];
     originalEvent: React.MouseEvent;
-}
+};
 
 export type HandlersProps = CommonProps & {
     className?: string;
@@ -51,7 +51,7 @@ export function Handlers(props: HandlersProps): ReactElement {
     y.domain(yRange);
     y.range(yDomain);
 
-    const rectRef = useRef<SVGRectElement>();
+    const rectRef = useRef<SVGRectElement | null>(null);
 
     const ratio = Math.abs((y(1) - y(0)) / (x(1) - x(0)));
 
@@ -65,8 +65,8 @@ export function Handlers(props: HandlersProps): ReactElement {
 
         const {clientX, clientY} = event;
         const {series, sensitivity = Infinity, optimized = true, layerWidth, layerHeight} = props;
-        const realX = (clientX - left) * layerWidth / width;
-        const realY = (clientY - top) * layerHeight / height;
+        const realX = ((clientX - left) * layerWidth) / width;
+        const realY = ((clientY - top) * layerHeight) / height;
         const _x = x(realX);
         const _y = y(realY);
 
@@ -74,7 +74,7 @@ export function Handlers(props: HandlersProps): ReactElement {
         let minDistance = sensitivity;
         series?.forEach((series, seriesIndex) => {
             series.data?.forEach((point: Point, pointIndex) => {
-                let distance;
+                let distance: number;
                 switch (props.distance) {
                     case 'x':
                         distance = Math.abs(point.x - _x);
@@ -84,8 +84,7 @@ export function Handlers(props: HandlersProps): ReactElement {
                         break;
                     default:
                         distance = Math.sqrt(
-                            Math.pow(Math.abs(point.x - _x) * (ratio || 1), 2) +
-                            Math.pow(Math.abs(point.y - _y), 2)
+                            (Math.abs(point.x - _x) * (ratio || 1)) ** 2 + Math.abs(point.y - _y) ** 2
                         );
                         break;
                 }
@@ -106,33 +105,39 @@ export function Handlers(props: HandlersProps): ReactElement {
         handler({
             clientX: realX,
             clientY: realY,
-            scaleX, scaleY, x: _x, y: _y,
+            scaleX,
+            scaleY,
+            x: _x,
+            y: _y,
             closestPoints,
             originalEvent: event
         });
     }
 
+    const children = proxyChildren(props.children, props, {
+        layerWidth,
+        layerHeight,
+        scaleX: props.scaleX,
+        scaleY: props.scaleY
+    });
 
-    const children = proxyChildren(
-        props.children,
-        props,
-        {
-            layerWidth,
-            layerHeight,
-            scaleX: props.scaleX,
-            scaleY: props.scaleY,
-        }
+    return (
+        <g
+            className={className}
+            onClick={onClick && handleMouseEvent.bind(null, onClick)}
+            onMouseMove={onMouseMove && handleMouseEvent.bind(null, onMouseMove)}
+            onMouseLeave={onMouseLeave}
+        >
+            <rect
+                ref={rectRef}
+                x={0}
+                y={0}
+                width={layerWidth}
+                height={layerHeight}
+                fill='transparent'
+                stroke='transparent'
+            />
+            {children}
+        </g>
     );
-
-    return <g
-        className={className}
-        onClick={onClick && handleMouseEvent.bind(null, onClick)}
-        onMouseMove={onMouseMove && handleMouseEvent.bind(null, onMouseMove)}
-        onMouseLeave={onMouseLeave}>
-        <rect
-            ref={rectRef}
-            x={0} y={0} width={layerWidth} height={layerHeight}
-            fill='transparent' stroke='transparent' />
-        {children}
-    </g>;
 }

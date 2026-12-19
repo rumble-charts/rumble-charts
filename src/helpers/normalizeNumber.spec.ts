@@ -1,7 +1,6 @@
 import {normalizeNumber} from './normalizeNumber';
 
 describe('Helper normalizeNumber', () => {
-
     it('should convert percents', () => {
         expect(normalizeNumber('50%', 1000)).toEqual(500);
         expect(normalizeNumber('56.5%', 1000)).toEqual(565);
@@ -39,5 +38,4 @@ describe('Helper normalizeNumber', () => {
         expect(normalizeNumber('right')).toEqual(0);
         expect(normalizeNumber('center')).toEqual(0);
     });
-
 });

@@ -9,18 +9,17 @@ import {colorFunc, defaultSchemeName, isUndefined, value} from './helpers';
 
 export type FontStyle = 'normal' | 'italic' | 'oblique' | 'inherit';
 export type FontWeight =
-    'normal' | 'bold' | 'bolder' | 'lighter' |
-    '100' | '200' | '300' | '400' | '500' | '600' | '700' | '800' | '900';
+    'normal' | 'bold' | 'bolder' | 'lighter' | '100' | '200' | '300' | '400' | '500' | '600' | '700' | '800' | '900';
 
 type CloudState = {
-    labels: Record<number, Record<number, CloudLabel>>,
-    series: Series[]
-}
+    labels: Record<number, Record<number, CloudLabel>>;
+    series: Series[];
+};
 
 export type CloudLabel = Point & {
     text: string;
     size: number;
-    seriesIndex: number,
+    seriesIndex: number;
     pointIndex: number;
 };
 
@@ -77,13 +76,17 @@ export function Cloud(props: CloudProps): ReactElement {
 
     const [state, setState] = useState<CloudState>({
         labels: [],
-        series: [],
+        series: []
     });
 
     useEffect(() => {
         const {
-            layerWidth, layerHeight, series,
-            minY, maxY, canvas,
+            layerWidth,
+            layerHeight,
+            series,
+            minY,
+            maxY,
+            canvas,
             font = 'serif',
             minFontSize = 10,
             maxFontSize = 100,
@@ -93,27 +96,26 @@ export function Cloud(props: CloudProps): ReactElement {
             rotate,
             spiral = 'archimedean',
             padding = 1,
-            random,
+            random
         } = props;
 
-        const scale = scaleLinear()
-            .range([minFontSize, maxFontSize])
-            .domain([minY, maxY]);
+        const scale = scaleLinear().range([minFontSize, maxFontSize]).domain([minY, maxY]);
 
-        const words = series?.reduce((words, {data}, seriesIndex) => {
-            data.forEach((point: Point, pointIndex) => {
-                words.push({
-                    ...point,
-                    text: point.label,
-                    size: point.y,
-                    seriesIndex,
-                    pointIndex
+        const words =
+            series?.reduce((words, {data}, seriesIndex) => {
+                data.forEach((point: Point, pointIndex) => {
+                    words.push({
+                        ...point,
+                        text: point.label,
+                        size: point.y,
+                        seriesIndex,
+                        pointIndex
+                    });
                 });
-            });
-            return words;
-        }, [] as CloudLabel[]) || [];
+                return words;
+            }, [] as CloudLabel[]) || [];
 
-        const cl = cloud()
+        const cl = cloud<CloudLabel>()
             .size([layerWidth, layerHeight])
             .words(words)
             .font(font)
@@ -135,93 +137,134 @@ export function Cloud(props: CloudProps): ReactElement {
         }
 
         cl.on('end', (cloudLabels: CloudLabel[]) => {
-            const labels = cloudLabels.reduce((labels, label) => {
-                labels[label.seriesIndex] = labels[label.seriesIndex] || [];
-                labels[label.seriesIndex][label.pointIndex] = label;
-                return labels;
-            }, [] as CloudState['labels']);
+            const labels = cloudLabels.reduce(
+                (labels, label) => {
+                    labels[label.seriesIndex] = labels[label.seriesIndex] || [];
+                    labels[label.seriesIndex][label.pointIndex] = label;
+                    return labels;
+                },
+                [] as CloudState['labels']
+            );
 
             setState({series, labels});
         });
         cl.start();
-
     }, [
-        setState, layerWidth, layerHeight,
-        props.series, props.minY, props.maxY, props.canvas, props.timeInterval,
-        props.font, props.minFontSize, props.maxFontSize, props.fontStyle, props.fontWeight,
-        props.rotate, props.spiral, props.padding, props.random
+        setState,
+        layerWidth,
+        layerHeight,
+        props.series,
+        props.minY,
+        props.maxY,
+        props.canvas,
+        props.timeInterval,
+        props.font,
+        props.minFontSize,
+        props.maxFontSize,
+        props.fontStyle,
+        props.fontWeight,
+        props.rotate,
+        props.spiral,
+        props.padding,
+        props.random
     ]);
 
     const color = colorFunc(colors);
 
-    return <g
-        className={className} style={props.style} opacity={props.opacity}
-        transform={'translate(' + (layerWidth / 2) + ',' + (layerHeight / 2) + ')'}>
-        {state.series?.map((series, seriesIndex) => {
-
-            if ('seriesVisible' in props) {
-                const seriesVisible = value(props.seriesVisible, {seriesIndex, series, props});
-                if (!seriesVisible) {
-                    return;
-                }
-            }
-
-            const seriesAttributes = value<Record<string, unknown>>(props.seriesAttributes, {
-                seriesIndex,
-                series,
-                props
-            });
-            const seriesStyle = value(props.seriesStyle, {seriesIndex, series, props});
-
-            return <g
-                key={seriesIndex}
-                className={className && (className + '-series ' + className + '-series-' + seriesIndex)}
-                style={seriesStyle}
-                opacity={series.opacity}
-                {...seriesAttributes}>
-                {series.data.map((point: Point, pointIndex) => {
-
-                    const label = state.labels?.[seriesIndex]?.[pointIndex];
-                    if (!label) {
+    return (
+        <g
+            className={className}
+            style={props.style}
+            opacity={props.opacity}
+            transform={'translate(' + layerWidth / 2 + ',' + layerHeight / 2 + ')'}
+        >
+            {state.series?.map((series, seriesIndex) => {
+                if ('seriesVisible' in props) {
+                    const seriesVisible = value(props.seriesVisible, {seriesIndex, series, props});
+                    if (!seriesVisible) {
                         return;
                     }
+                }
 
-                    if ('labelVisible' in props) {
-                        const labelVisible = value(props.labelVisible, {
-                            seriesIndex, pointIndex, point, label, series, props
-                        });
-                        if (!labelVisible) {
-                            return;
-                        }
-                    }
+                const seriesAttributes = value<Record<string, unknown>>(props.seriesAttributes, {
+                    seriesIndex,
+                    series,
+                    props
+                });
+                const seriesStyle = value(props.seriesStyle, {seriesIndex, series, props});
 
-                    const labelAttributes = value<Record<string, unknown>>(props.labelAttributes, {
-                        seriesIndex, pointIndex, point, label, series, props
-                    });
-                    const labelStyle = value([point.style, series.style, props.labelStyle],
-                        {seriesIndex, pointIndex, point, label, series, props}
-                    );
+                return (
+                    <g
+                        key={seriesIndex}
+                        className={className && className + '-series ' + className + '-series-' + seriesIndex}
+                        style={seriesStyle}
+                        opacity={series.opacity}
+                        {...seriesAttributes}
+                    >
+                        {series.data.map((point: Point, pointIndex) => {
+                            const label = state.labels?.[seriesIndex]?.[pointIndex];
+                            if (!label) {
+                                return;
+                            }
 
-                    return <g
-                        key={pointIndex}
-                        className={className && (className + '-label ' + className + '-label-' + +pointIndex)}
-                        style={{
-                            fontSize: label.size + 'px',
-                            fontFamily: label.font
-                        }}>
-                        <text
-                            transform={'translate(' + label.x + ',' + label.y + '),rotate(' + label.rotate + ')'}
-                            fill={point.color || series.color || color(seriesIndex)}
-                            fillOpacity={point.opacity}
-                            textAnchor='middle'
-                            style={labelStyle}
-                            {...labelAttributes}>
-                            {label.text}
-                        </text>
-                    </g>;
-                })}
-            </g>;
-        })}
-    </g>;
+                            if ('labelVisible' in props) {
+                                const labelVisible = value(props.labelVisible, {
+                                    seriesIndex,
+                                    pointIndex,
+                                    point,
+                                    label,
+                                    series,
+                                    props
+                                });
+                                if (!labelVisible) {
+                                    return;
+                                }
+                            }
 
+                            const labelAttributes = value<Record<string, unknown>>(props.labelAttributes, {
+                                seriesIndex,
+                                pointIndex,
+                                point,
+                                label,
+                                series,
+                                props
+                            });
+                            const labelStyle = value([point.style, series.style, props.labelStyle], {
+                                seriesIndex,
+                                pointIndex,
+                                point,
+                                label,
+                                series,
+                                props
+                            });
+
+                            return (
+                                <g
+                                    key={pointIndex}
+                                    className={className && className + '-label ' + className + '-label-' + +pointIndex}
+                                    style={{
+                                        fontSize: label.size + 'px',
+                                        fontFamily: label.font
+                                    }}
+                                >
+                                    <text
+                                        transform={
+                                            'translate(' + label.x + ',' + label.y + '),rotate(' + label.rotate + ')'
+                                        }
+                                        fill={point.color || series.color || color(seriesIndex)}
+                                        fillOpacity={point.opacity}
+                                        textAnchor='middle'
+                                        style={labelStyle}
+                                        {...labelAttributes}
+                                    >
+                                        {label.text}
+                                    </text>
+                                </g>
+                            );
+                        })}
+                    </g>
+                );
+            })}
+        </g>
+    );
 }

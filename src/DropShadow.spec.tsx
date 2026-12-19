@@ -1,19 +1,12 @@
 import React from 'react';
-import {create} from 'react-test-renderer';
+import {create} from './specs/renderer';
 
 import {DropShadow} from './DropShadow';
 import {testSelector} from './specs';
 
 describe('DropShadow', () => {
-
     it('should render svg filter', () => {
-        const renderer = create(<DropShadow
-            id='shadow'
-            dx={10}
-            dy={12}
-            blurDeviation={7}
-            blurIn='SourceAlpha'
-        />);
+        const renderer = create(<DropShadow id='shadow' dx={10} dy={12} blurDeviation={7} blurIn='SourceAlpha' />);
         const filter = renderer.root.find(testSelector('filter'));
         expect(filter.props.id).toEqual('shadow');
         expect(filter.find(testSelector('feGaussianBlur')).props.in).toEqual('SourceAlpha');
@@ -24,5 +17,4 @@ describe('DropShadow', () => {
         expect(feMerge.findAll(testSelector('feMergeNode')).length).toEqual(2);
         expect(feMerge.findAll(testSelector('feMergeNode'))[1].props.in).toEqual('SourceGraphic');
     });
-
 });

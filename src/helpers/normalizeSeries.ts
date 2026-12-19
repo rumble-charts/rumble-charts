@@ -15,9 +15,7 @@ export function normalizeSeries(props: SeriesProps): NormalizedSeriesProps {
         minY = Infinity;
 
     let series = props?.series?.map(series => {
-
         const data = series.data?.map((item, index) => {
-
             let d: Point;
             if (!props.seriesNormalized) {
                 d = {} as Point;
@@ -75,12 +73,15 @@ export function normalizeSeries(props: SeriesProps): NormalizedSeriesProps {
         minY = props.minY;
     }
 
-    return omitBy({
-        seriesNormalized: true,
-        series,
-        maxX,
-        maxY,
-        minX,
-        minY
-    }, isInvalidLimit);
+    return omitBy(
+        {
+            seriesNormalized: true,
+            series,
+            maxX,
+            maxY,
+            minX,
+            minY
+        },
+        isInvalidLimit
+    );
 }

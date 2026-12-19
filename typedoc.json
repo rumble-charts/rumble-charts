@@ -1,0 +1,9 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": ["src/index.ts"],
+  "out": "storybook/typedoc",
+  "skipErrorChecking": true,
+  "highlightLanguages": ["javascript", "jsx", "tsx", "typescript", "json", "bash"],
+  "excludeExternals": true,
+  "name": "rumble-charts"
+}

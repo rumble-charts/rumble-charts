@@ -1,4 +1,4 @@
-import type {ComponentMeta, ComponentStory} from '@storybook/react';
+import type {Meta, StoryFn} from '@storybook/react';
 import type {HandlersProps} from './Handlers';
 
 import React from 'react';
@@ -8,17 +8,21 @@ import {Chart, Layer, Handlers, Lines, Dots} from './index';
 export default {
     title: 'Components/Wrappers/Handlers',
     component: Handlers
-} as ComponentMeta<typeof Handlers>;
+} as Meta<typeof Handlers>;
 
-const series = [{
-    data: [1, 2, 3]
-}, {
-    data: [5, 7, 11]
-}, {
-    data: [13, 17, 19]
-}];
+const series = [
+    {
+        data: [1, 2, 3]
+    },
+    {
+        data: [5, 7, 11]
+    },
+    {
+        data: [13, 17, 19]
+    }
+];
 
-export const Story1: ComponentStory<typeof Handlers> = ({...args}: HandlersProps) => {
+export const Story1: StoryFn<typeof Handlers> = ({...args}: HandlersProps) => {
     let hovered = null;
 
     function hideHovered() {
@@ -68,5 +72,5 @@ export const Story1: ComponentStory<typeof Handlers> = ({...args}: HandlersProps
 };
 Story1.storyName = 'onMouseMove and onMouseLeave';
 Story1.args = {
-    optimized: false,
+    optimized: false
 };

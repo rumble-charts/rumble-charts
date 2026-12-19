@@ -6,20 +6,25 @@ import type {ColorScale, GraphicProps, Point, Series, Style} from './types';
 import React from 'react';
 import {
     symbol,
-    symbolCircle, symbolCross, symbolDiamond, symbolSquare,
-    symbolWye, symbolTriangle, symbolStar,
+    symbolCircle,
+    symbolCross,
+    symbolDiamond,
+    symbolSquare,
+    symbolWye,
+    symbolTriangle,
+    symbolStar
 } from 'd3-shape';
 
 import {colorFunc, defaultSchemeName, isFunction, isString, value} from './helpers';
 
 const symbolsMap = {
-    'circle': symbolCircle,
-    'cross': symbolCross,
-    'diamond': symbolDiamond,
-    'square': symbolSquare,
+    circle: symbolCircle,
+    cross: symbolCross,
+    diamond: symbolDiamond,
+    square: symbolSquare,
     'triangle-down': symbolWye,
     'triangle-up': symbolTriangle,
-    'star': symbolStar
+    star: symbolStar
 };
 
 const methods = {
@@ -54,7 +59,7 @@ export type DotSeriesParams = {
 };
 
 export type DotTypeParams = DotParams & {
-    dotType: DotType | DotType[]
+    dotType: DotType | DotType[];
 };
 
 export type DotRenderProps = {
@@ -117,37 +122,39 @@ export function Dots(props: DotsProps): ReactElement {
     const rotate = scaleX.swap || scaleY.swap;
     const color = colorFunc(colors);
 
-    return <g className={className} style={props.style} opacity={props.opacity}>
-        {props.series?.map((series, index) => {
-
-            if ('seriesVisible' in props) {
-                const seriesVisible = value(props.seriesVisible, {seriesIndex: index, series, props});
-                if (!seriesVisible) {
-                    return;
-                }
-            }
-
-            const seriesAttributes = value(props.seriesAttributes, {seriesIndex: index, series, props});
-            const seriesStyle = value(props.seriesStyle, {seriesIndex: index, series, props});
-
-            return <g
-                key={index}
-                className={className && (className + '-series ' + className + '-series-' + index)}
-                style={seriesStyle}
-                opacity={series.opacity}
-                {...seriesAttributes}>
-
-                {series.data.map((point: Point, pointIndex) => {
-                    if (rotate) {
-                        return renderDot(props, color, y(point.y), x(point.x), index, pointIndex, point);
-                    } else {
-                        return renderDot(props, color, x(point.x), y(point.y), index, pointIndex, point);
+    return (
+        <g className={className} style={props.style} opacity={props.opacity}>
+            {props.series?.map((series, index) => {
+                if ('seriesVisible' in props) {
+                    const seriesVisible = value(props.seriesVisible, {seriesIndex: index, series, props});
+                    if (!seriesVisible) {
+                        return;
                     }
-                })}
+                }
 
-            </g>;
-        })}
-    </g>;
+                const seriesAttributes = value(props.seriesAttributes, {seriesIndex: index, series, props});
+                const seriesStyle = value(props.seriesStyle, {seriesIndex: index, series, props});
+
+                return (
+                    <g
+                        key={index}
+                        className={className && className + '-series ' + className + '-series-' + index}
+                        style={seriesStyle}
+                        opacity={series.opacity}
+                        {...seriesAttributes}
+                    >
+                        {series.data.map((point: Point, pointIndex) => {
+                            if (rotate) {
+                                return renderDot(props, color, y(point.y), x(point.x), index, pointIndex, point);
+                            } else {
+                                return renderDot(props, color, x(point.x), y(point.y), index, pointIndex, point);
+                            }
+                        })}
+                    </g>
+                );
+            })}
+        </g>
+    );
 }
 
 function renderDot(
@@ -201,33 +208,45 @@ function renderDot(
         dot = props.dotRender({seriesIndex, pointIndex, point, dotStyle, dotAttributes, props, color});
     } else {
         if (isString(_dotType)) {
-            dot = methods[_dotType] &&
+            dot =
+                methods[_dotType] &&
                 methods[_dotType]({
-                    seriesIndex, pointIndex, point,
-                    dotStyle, dotAttributes, props, color
+                    seriesIndex,
+                    pointIndex,
+                    point,
+                    dotStyle,
+                    dotAttributes,
+                    props,
+                    color
                 });
-
         } else if (Array.isArray(_dotType)) {
             dot = _dotType.map((_dotType, key) => {
                 return methods[_dotType]({
                     key,
-                    seriesIndex, pointIndex, point,
-                    dotStyle, dotAttributes, props, color
+                    seriesIndex,
+                    pointIndex,
+                    point,
+                    dotStyle,
+                    dotAttributes,
+                    props,
+                    color
                 });
             });
-
         } else {
             dot = null;
         }
     }
 
-    return <g
-        key={pointIndex}
-        className={className && (`${className}-dot ${className}-dot-${pointIndex}`)}
-        transform={`translate(${x} ${y})`}
-        style={groupStyle}>
-        {dot}
-    </g>;
+    return (
+        <g
+            key={pointIndex}
+            className={className && `${className}-dot ${className}-dot-${pointIndex}`}
+            transform={`translate(${x} ${y})`}
+            style={groupStyle}
+        >
+            {dot}
+        </g>
+    );
 }
 
 function renderCircle({key, seriesIndex, pointIndex, point, dotStyle, dotAttributes, props, color}: DotRenderProps) {
@@ -239,16 +258,20 @@ function renderCircle({key, seriesIndex, pointIndex, point, dotStyle, dotAttribu
     const _circleRadius = value(circleRadius, {seriesIndex, pointIndex, point, series, props});
     const circleAttributes = value(props.circleAttributes, {seriesIndex, pointIndex, point, series, props});
 
-    return <circle
-        key={key}
-        className={className && (`${className}-circle ${className}-circle-${seriesIndex}-${pointIndex}`)}
-        cx={0} cy={0} r={_circleRadius}
-        style={dotStyle}
-        fill={point.color || series.color || color(seriesIndex)}
-        fillOpacity={point.opacity}
-        {...dotAttributes}
-        {...circleAttributes}
-    />;
+    return (
+        <circle
+            key={key}
+            className={className && `${className}-circle ${className}-circle-${seriesIndex}-${pointIndex}`}
+            cx={0}
+            cy={0}
+            r={_circleRadius}
+            style={dotStyle}
+            fill={point.color || series.color || color(seriesIndex)}
+            fillOpacity={point.opacity}
+            {...dotAttributes}
+            {...circleAttributes}
+        />
+    );
 }
 
 function renderEllipse({key, seriesIndex, pointIndex, point, dotStyle, dotAttributes, props, color}: DotRenderProps) {
@@ -261,20 +284,21 @@ function renderEllipse({key, seriesIndex, pointIndex, point, dotStyle, dotAttrib
     const _ellipseRadiusY = value(ellipseRadiusY, {seriesIndex, pointIndex, point, series, props});
     const ellipseAttributes = value(props.ellipseAttributes, {seriesIndex, pointIndex, point, series, props});
 
-    return <ellipse
-        key={key}
-        className={className && (className + '-ellipse ' +
-            className + '-ellipse-' + seriesIndex + '-' + pointIndex)}
-        cx={0}
-        cy={0}
-        rx={_ellipseRadiusX}
-        ry={_ellipseRadiusY}
-        style={dotStyle}
-        fill={point.color || series.color || color(seriesIndex)}
-        fillOpacity={point.opacity}
-        {...dotAttributes}
-        {...ellipseAttributes}
-    />;
+    return (
+        <ellipse
+            key={key}
+            className={className && className + '-ellipse ' + className + '-ellipse-' + seriesIndex + '-' + pointIndex}
+            cx={0}
+            cy={0}
+            rx={_ellipseRadiusX}
+            ry={_ellipseRadiusY}
+            style={dotStyle}
+            fill={point.color || series.color || color(seriesIndex)}
+            fillOpacity={point.opacity}
+            {...dotAttributes}
+            {...ellipseAttributes}
+        />
+    );
 }
 
 function renderPath({key, seriesIndex, pointIndex, point, dotStyle, dotAttributes, props, color}: DotRenderProps) {
@@ -284,16 +308,18 @@ function renderPath({key, seriesIndex, pointIndex, point, dotStyle, dotAttribute
     const path = value(props.path, {seriesIndex, pointIndex, point, series, props});
     const pathAttributes = value(props.pathAttributes, {seriesIndex, pointIndex, point, series, props});
 
-    return <path
-        key={key}
-        className={className && (className + '-path ' + className + '-path-' + seriesIndex + '-' + pointIndex)}
-        d={path}
-        style={dotStyle}
-        fill={point.color || series.color || color(seriesIndex)}
-        fillOpacity={point.opacity}
-        {...dotAttributes}
-        {...pathAttributes}
-    />;
+    return (
+        <path
+            key={key}
+            className={className && className + '-path ' + className + '-path-' + seriesIndex + '-' + pointIndex}
+            d={path}
+            style={dotStyle}
+            fill={point.color || series.color || color(seriesIndex)}
+            fillOpacity={point.opacity}
+            {...dotAttributes}
+            {...pathAttributes}
+        />
+    );
 }
 
 function renderSymbol({key, seriesIndex, pointIndex, point, dotStyle, dotAttributes, props, color}: DotRenderProps) {
@@ -305,16 +331,18 @@ function renderSymbol({key, seriesIndex, pointIndex, point, dotStyle, dotAttribu
 
     const type = isString(symbolType) ? symbolsMap[symbolType] : symbolType;
 
-    return <path
-        key={key}
-        className={className && (className + '-symbol ' + className + '-symbol-' + seriesIndex + '-' + pointIndex)}
-        d={symbol().type(type)(point, pointIndex)}
-        style={dotStyle}
-        fill={point.color || series.color || color(seriesIndex)}
-        fillOpacity={point.opacity}
-        {...dotAttributes}
-        {...symbolAttributes}
-    />;
+    return (
+        <path
+            key={key}
+            className={className && className + '-symbol ' + className + '-symbol-' + seriesIndex + '-' + pointIndex}
+            d={symbol().type(type)(point, pointIndex)}
+            style={dotStyle}
+            fill={point.color || series.color || color(seriesIndex)}
+            fillOpacity={point.opacity}
+            {...dotAttributes}
+            {...symbolAttributes}
+        />
+    );
 }
 
 function renderLabel({key, seriesIndex, pointIndex, point, dotStyle, dotAttributes, props, color}: DotRenderProps) {
@@ -324,14 +352,17 @@ function renderLabel({key, seriesIndex, pointIndex, point, dotStyle, dotAttribut
     const label = value(props.label, {seriesIndex, pointIndex, point, series, props});
     const labelAttributes = value(props.labelAttributes, {seriesIndex, pointIndex, point, series, props});
 
-    return <text
-        key={key}
-        className={className && (className + '-label ' + className + '-label-' + seriesIndex + '-' + pointIndex)}
-        style={dotStyle}
-        fill={point.color || series.color || color(seriesIndex)}
-        fillOpacity={point.opacity}
-        {...dotAttributes}
-        {...labelAttributes}>
-        {label}
-    </text>;
+    return (
+        <text
+            key={key}
+            className={className && className + '-label ' + className + '-label-' + seriesIndex + '-' + pointIndex}
+            style={dotStyle}
+            fill={point.color || series.color || color(seriesIndex)}
+            fillOpacity={point.opacity}
+            {...dotAttributes}
+            {...labelAttributes}
+        >
+            {label}
+        </text>
+    );
 }

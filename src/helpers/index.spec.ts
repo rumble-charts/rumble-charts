@@ -1,11 +1,18 @@
 import * as index from './index';
 import {
-    colorFunc, curves, eases, getCoords, normalizeNumber, normalizeSeries,
-    proxyChildren, transform, value, transforms
+    colorFunc,
+    curves,
+    eases,
+    getCoords,
+    normalizeNumber,
+    normalizeSeries,
+    proxyChildren,
+    transform,
+    value,
+    transforms
 } from './index';
 
 describe('Helpers index file', () => {
-
     it('should export all the components in default object', () => {
         expect(index.colorFunc).toBeDefined();
         expect(index.curves).toBeDefined();
@@ -40,5 +47,4 @@ describe('Helpers index file', () => {
 
         expect(index.transforms).toEqual(transforms);
     });
-
 });

@@ -1,7 +1,7 @@
 import type {CommonProps, Point, Series} from '../types';
 
 import React from 'react';
-import {create, act} from 'react-test-renderer';
+import {create, act} from './renderer';
 
 import {Chart} from '../Chart';
 import {generateRandomSeries, isUndefined} from '../helpers';
@@ -12,7 +12,7 @@ type Options = Partial<{
     chartHeight: number;
     props: Record<string, string[]>;
     delay: number;
-    seriesObjects3x5: Series[]
+    seriesObjects3x5: Series[];
 }>;
 
 export function styleProps(Component: React.FC<CommonProps>, options: Options = {}): void {
@@ -24,19 +24,15 @@ export function styleProps(Component: React.FC<CommonProps>, options: Options = 
         },
         ...options
     };
-    const {
-        chartWidth, chartHeight,
-        seriesObjects3x5 = generateRandomSeries(3, 5, {type: 'object'})
-    } = options;
+    const {chartWidth, chartHeight, seriesObjects3x5 = generateRandomSeries(3, 5, {type: 'object'})} = options;
 
     const delay = () => {
         act(() => {
-            jest.advanceTimersByTime(options.delay || 0);
+            vi.advanceTimersByTime(options.delay || 0);
         });
     };
 
     describe('should support "style"-type properties', () => {
-
         Object.keys(options.props).forEach(styleProperty => {
             const [tagName, className] = options.props[styleProperty];
 
@@ -45,40 +41,39 @@ export function styleProps(Component: React.FC<CommonProps>, options: Options = 
                 : testSelector(`${tagName}.chart-${className}`);
 
             describe(`${styleProperty}`, () => {
-
                 it('can be an object', () => {
-                    const renderer = create(<Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
-                        <Component
-                            className='chart'
-                            {...{[styleProperty]: {display: 'none'}}}
-                        />
-                    </Chart>);
+                    const renderer = create(
+                        <Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
+                            <Component className='chart' {...{[styleProperty]: {display: 'none'}}} />
+                        </Chart>
+                    );
                     delay();
                     expect(renderer.root.findAll(selector).length).toBeGreaterThan(0);
-                    expect(renderer.root.findAll(selector).every(instance => instance.props?.style?.display === 'none')).toBe(true);
+                    expect(
+                        renderer.root.findAll(selector).every(instance => instance.props?.style?.display === 'none')
+                    ).toBe(true);
                 });
 
                 it('can be a function', () => {
-                    const renderer = create(<Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
-                        <Component
-                            className='chart'
-                            {...{
-                                [styleProperty]: ({series}) => ({
-                                    display: '1' + series.data[0].y + 'ms'
-                                })
-                            }}
-                        />
-                    </Chart>);
+                    const renderer = create(
+                        <Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
+                            <Component
+                                className='chart'
+                                {...{
+                                    [styleProperty]: ({series}) => ({
+                                        display: '1' + series.data[0].y + 'ms'
+                                    })
+                                }}
+                            />
+                        </Chart>
+                    );
                     delay();
                     const list = renderer.root.findAll(selector);
                     expect(list.length).toBeGreaterThan(0);
                     const {style} = list[list.length - 1].props;
                     expect(style.display).toEqual('1' + (seriesObjects3x5[2].data[0] as Point).y + 'ms');
                 });
-
             });
         });
-
     });
-
 }

@@ -1,4 +1,5 @@
-import { Meta, Canvas, Story, ArgsTable, Description } from '@storybook/addon-docs';
+import { Meta, Canvas, Story, ArgTypes, Description } from '@storybook/addon-docs/blocks';
+import * as ChartStories from '../../src/Chart.stories';
 import { Chart, Layer, Bars, Lines, Dots } from '../../src';
 
 <Meta title="Guides/Getting started/Chart"  />
@@ -41,10 +42,10 @@ export const series = [{
 
 ## `<Chart>` props
 
-<ArgsTable of={Chart} />
+<ArgTypes of={Chart} />
 
 ## Chart example
 
 <Canvas>
-<Story id="components-chart--general" />
+<Story of={ChartStories.General} />
 </Canvas>

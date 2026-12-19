@@ -1,4 +1,4 @@
-import type {ComponentStory, ComponentMeta} from '@storybook/react';
+import type {StoryFn, Meta} from '@storybook/react';
 import type {RadialLinesProps} from './RadialLines';
 
 import React from 'react';
@@ -10,17 +10,21 @@ import {RadialLines} from './RadialLines';
 export default {
     title: 'Components/Graphics/RadialLines',
     component: RadialLines
-} as ComponentMeta<typeof RadialLines>;
+} as Meta<typeof RadialLines>;
 
-const series = [{
-    data: [1, 2, 3]
-}, {
-    data: [5, 7, 11]
-}, {
-    data: [13, 17, 19]
-}];
+const series = [
+    {
+        data: [1, 2, 3]
+    },
+    {
+        data: [5, 7, 11]
+    },
+    {
+        data: [13, 17, 19]
+    }
+];
 
-const Template: ComponentStory<typeof RadialLines> = ({series, minY, ...args}: RadialLinesProps) => (
+const Template: StoryFn<typeof RadialLines> = ({series, minY, ...args}: RadialLinesProps) => (
     <Chart width={600} height={400} series={series} minY={minY}>
         <RadialLines {...args} />
     </Chart>
@@ -43,7 +47,7 @@ Story2.args = {
     interpolation: 'linear-closed'
 };
 
-export const Story3: ComponentStory<typeof RadialLines> = ({series, minY, ...args}: RadialLinesProps) => (
+export const Story3: StoryFn<typeof RadialLines> = ({series, minY, ...args}: RadialLinesProps) => (
     <Chart width={600} height={400} series={series} minY={minY}>
         <Transform method='stack'>
             <RadialLines {...args} />
@@ -56,5 +60,5 @@ Story3.args = {
     minY: 0,
     asAreas: true,
     innerRadius: '20%',
-    interpolation: 'linear-closed',
+    interpolation: 'linear-closed'
 };

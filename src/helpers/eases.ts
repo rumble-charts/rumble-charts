@@ -1,17 +1,17 @@
 import * as ease from 'd3-ease';
 
 export const eases = {
-    'linear': ease.easeLinear,
-    'poly': ease.easePoly,
-    'quad': ease.easeQuad,
-    'cubic': ease.easeCubic,
-    'sin': ease.easeSin,
-    'exp': ease.easeExp,
+    linear: ease.easeLinear,
+    poly: ease.easePoly,
+    quad: ease.easeQuad,
+    cubic: ease.easeCubic,
+    sin: ease.easeSin,
+    exp: ease.easeExp,
 
-    'circle': ease.easeCircle,
-    'bounce': ease.easeBounce,
-    'elastic': ease.easeElastic,
-    'back': ease.easeBack,
+    circle: ease.easeCircle,
+    bounce: ease.easeBounce,
+    elastic: ease.easeElastic,
+    back: ease.easeBack,
 
     'linear-in': ease.easeLinear,
     'poly-in': ease.easePolyIn,
@@ -65,13 +65,9 @@ export const eases = {
 type Functor = (num: number) => number;
 
 function d3_ease_reverse(f: Functor): Functor {
-    return function(t: number): number {
-        return 1 - f(1 - t);
-    };
+    return (t: number): number => 1 - f(1 - t);
 }
 
 function d3_ease_reflect(f: Functor): Functor {
-    return function(t: number): number {
-        return 0.5 * (t < 0.5 ? f(2 * t) : (2 - f(2 - 2 * t)));
-    };
+    return (t: number): number => 0.5 * (t < 0.5 ? f(2 * t) : 2 - f(2 - 2 * t));
 }

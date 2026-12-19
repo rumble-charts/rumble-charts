@@ -1,6 +1,6 @@
 import type {CommonProps, SeriesProps} from '../types';
 
-import React, {ReactElement, ReactNode} from 'react';
+import React, {type ReactElement, type ReactNode} from 'react';
 
 import {isFunction} from './isFunction';
 import {isNumber} from './isNumber';
@@ -20,7 +20,6 @@ export function proxyChildren(
     // Extra props to add to every child (but a child's own props will have higher priority)
     extraProps: ((child: ReactNode) => Record<string, any>) | Record<string, any> = {}
 ): ReactElement<CommonProps>[] {
-
     // 1. Extract defined limits (if any) (minX/maxX/minY/maxY)
     const definedLimits = pick(seriesProps, limitsPropNames);
     // 2. Normalize series
@@ -49,7 +48,7 @@ export function proxyChildren(
                 if (isPlainObject(extraPropValue) && isPlainObject(cloneChildProps[extraPropName])) {
                     cloneChildProps[extraPropName] = {
                         ...extraPropValue,
-                        ...cloneChildProps[extraPropName],
+                        ...cloneChildProps[extraPropName]
                     };
                 }
             } else {
@@ -101,9 +100,6 @@ export function proxyChildren(
         }
         cloneChildProps.seriesNormalized = true;
 
-        return React.cloneElement(
-            child,
-            omitBy(cloneChildProps, isUndefined)
-        );
+        return React.cloneElement(child, omitBy(cloneChildProps, isUndefined));
     });
 }

@@ -1,7 +1,6 @@
 import type {NormalizedSeries, NormalizedSeriesProps} from '../../types';
 
 export function transpose(props: NormalizedSeriesProps): NormalizedSeriesProps {
-
     const {series, seriesNormalized, minX, maxY, minY} = props;
 
     let maxX = 0;
@@ -19,7 +18,11 @@ export function transpose(props: NormalizedSeriesProps): NormalizedSeriesProps {
     });
 
     return {
-        series: newSeries, seriesNormalized,
-        maxX, maxY, minX, minY
+        series: newSeries,
+        seriesNormalized,
+        maxX,
+        maxY,
+        minX,
+        minY
     };
 }

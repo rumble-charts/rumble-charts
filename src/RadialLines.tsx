@@ -6,16 +6,7 @@ import React from 'react';
 import {scaleLinear} from 'd3-scale';
 import {areaRadial, lineRadial} from 'd3-shape';
 
-import {
-    colorFunc,
-    curves,
-    defaultSchemeName,
-    getCoords,
-    isNumber,
-    isString,
-    normalizeNumber,
-    value
-} from './helpers';
+import {colorFunc, curves, defaultSchemeName, getCoords, isNumber, isString, normalizeNumber, value} from './helpers';
 
 type RadialLineParams = {
     seriesIndex: number;
@@ -29,7 +20,7 @@ export type RadialLinesProps = {
     innerRadius?: Size;
     startAngle?: number;
     endAngle?: number;
-    interpolation?: keyof typeof curves | CurveFactory,
+    interpolation?: keyof typeof curves | CurveFactory;
 
     seriesVisible?: boolean | ((params: RadialLineParams) => boolean);
     seriesAttributes?: Record<string, any> | ((params: RadialLineParams) => Record<string, any>);
@@ -47,10 +38,24 @@ export type RadialLinesProps = {
  */
 export function RadialLines(props: RadialLinesProps): ReactElement {
     const {
-        className, style, asAreas, colors = defaultSchemeName, minX, maxX, minY, maxY,
-        position = 'center middle', layerWidth, layerHeight, opacity, series,
-        interpolation = 'cardinal-closed', startAngle = 0, endAngle = 2 * Math.PI,
-        lineWidth = 3, innerRadius = 0
+        className,
+        style,
+        asAreas,
+        colors = defaultSchemeName,
+        minX,
+        maxX,
+        minY,
+        maxY,
+        position = 'center middle',
+        layerWidth,
+        layerHeight,
+        opacity,
+        series,
+        interpolation = 'cardinal-closed',
+        startAngle = 0,
+        endAngle = 2 * Math.PI,
+        lineWidth = 3,
+        innerRadius = 0
     } = props;
 
     const _outerRadius = Math.min(props.layerWidth, props.layerHeight) / 2;
@@ -70,66 +75,71 @@ export function RadialLines(props: RadialLinesProps): ReactElement {
 
     const color = colorFunc(colors);
 
-    return <g
-        className={className}
-        style={style}
-        transform={'translate(' + (coords.x + _outerRadius) + ' ' + (coords.y + _outerRadius) + ')'}
-        opacity={opacity}>
-
-        {series?.map((series, index) => {
-
-            if ('seriesVisible' in props) {
-                const seriesVisible = value(props.seriesVisible, {seriesIndex: index, series, props});
-                if (!seriesVisible) {
-                    return;
+    return (
+        <g
+            className={className}
+            style={style}
+            transform={'translate(' + (coords.x + _outerRadius) + ' ' + (coords.y + _outerRadius) + ')'}
+            opacity={opacity}
+        >
+            {series?.map((series, index) => {
+                if ('seriesVisible' in props) {
+                    const seriesVisible = value(props.seriesVisible, {seriesIndex: index, series, props});
+                    if (!seriesVisible) {
+                        return;
+                    }
                 }
-            }
 
-            const seriesAttributes = value(props.seriesAttributes, {seriesIndex: index, series, props});
-            const seriesStyle = value(props.seriesStyle, {seriesIndex: index, series, props});
+                const seriesAttributes = value(props.seriesAttributes, {seriesIndex: index, series, props});
+                const seriesStyle = value(props.seriesStyle, {seriesIndex: index, series, props});
 
-            let linePath;
-            const lineVisible = !('lineVisible' in props)
-                || value(props.lineVisible, {seriesIndex: index, series, props});
+                let linePath: ReactElement | undefined;
+                const lineVisible =
+                    !('lineVisible' in props) || value(props.lineVisible, {seriesIndex: index, series, props});
 
-            if (lineVisible) {
-                const line = asAreas ?
-                    areaRadial<Point>()
-                        .innerRadius(point => point.y0 ? radialScale(point.y0) : _radius0)
-                        .outerRadius(point => radialScale(point.y)) :
-                    lineRadial<Point>()
-                        .radius(point => radialScale(point.y));
+                if (lineVisible) {
+                    const line = asAreas
+                        ? areaRadial<Point>()
+                              .innerRadius(point => (point.y0 ? radialScale(point.y0) : _radius0))
+                              .outerRadius(point => radialScale(point.y))
+                        : lineRadial<Point>().radius(point => radialScale(point.y));
 
-                const lineColor = series.color || color(index);
+                    const lineColor = series.color || color(index);
 
-                const curve = isString(interpolation) ? curves[interpolation] : interpolation;
+                    const curve = isString(interpolation) ? curves[interpolation] : interpolation;
 
-                line.angle(point => circularScale(point.x))
-                    .defined(point => isNumber(point.y))
-                    .curve(curve);
+                    line.angle(point => circularScale(point.x))
+                        .defined(point => isNumber(point.y))
+                        .curve(curve);
 
-                const lineAttributes = value(props.lineAttributes, {seriesIndex: index, series, props});
-                const lineStyle = value([series.style, props.lineStyle], {seriesIndex: index, series, props});
-                const _lineWidth = value(lineWidth, {seriesIndex: index, series, props});
+                    const lineAttributes = value(props.lineAttributes, {seriesIndex: index, series, props});
+                    const lineStyle = value([series.style, props.lineStyle], {seriesIndex: index, series, props});
+                    const _lineWidth = value(lineWidth, {seriesIndex: index, series, props});
 
-                linePath = <path
-                    style={lineStyle}
-                    fill={asAreas ? lineColor : 'transparent'}
-                    stroke={asAreas ? 'transparent' : lineColor}
-                    strokeWidth={_lineWidth}
-                    d={line(series.data as Point[])}
-                    {...lineAttributes}
-                />;
-            }
+                    linePath = (
+                        <path
+                            style={lineStyle}
+                            fill={asAreas ? lineColor : 'transparent'}
+                            stroke={asAreas ? 'transparent' : lineColor}
+                            strokeWidth={_lineWidth}
+                            d={line(series.data as Point[])}
+                            {...lineAttributes}
+                        />
+                    );
+                }
 
-            return <g
-                key={index}
-                className={className && (`${className}-series ${className}-series-${index}`)}
-                style={seriesStyle}
-                opacity={series.opacity}
-                {...seriesAttributes}>
-                {linePath}
-            </g>;
-        })}
-    </g>;
+                return (
+                    <g
+                        key={index}
+                        className={className && `${className}-series ${className}-series-${index}`}
+                        style={seriesStyle}
+                        opacity={series.opacity}
+                        {...seriesAttributes}
+                    >
+                        {linePath}
+                    </g>
+                );
+            })}
+        </g>
+    );
 }

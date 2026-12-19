@@ -5,11 +5,9 @@ import {normalizeSeries} from '../normalizeSeries';
 
 import {transpose} from './transpose';
 
-
 const seriesObject = generateRandomSeries(10, 5, {type: 'object'}) as NormalizedSeries[];
 
 describe('Transform transpose', () => {
-
     it('should transpose the matrix of points', () => {
         const {series, maxX} = transpose(normalizeSeries({series: seriesObject}));
         expect(series?.[3].data[0]).toEqual({
@@ -24,5 +22,4 @@ describe('Transform transpose', () => {
         });
         expect(maxX).toEqual(9);
     });
-
 });

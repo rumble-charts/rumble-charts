@@ -38,7 +38,11 @@ export function Animate(props: AnimateProps): ReactElement {
         duration = 500,
         ease = 'linear',
         tag = 'g',
-        onStart, onEnd, onCancel, logFPS, ...pickProps
+        onStart,
+        onEnd,
+        onCancel,
+        logFPS,
+        ...pickProps
     } = props;
 
     const [state, setState] = useState(() => ({
@@ -48,18 +52,20 @@ export function Animate(props: AnimateProps): ReactElement {
 
     const prevPropsRef = useRef<AnimateProps>(props);
 
-    const newPropsRef = useRef<CommonProps>();
-    newPropsRef.current = useMemo(() => {
-
-        const newProps = Object.keys(pickProps).reduce((newProps, propName) => {
-            if (pickProps[propName] !== prevPropsRef.current?.[propName]) {
-                newProps[propName] = pickProps[propName];
-            }
-            return newProps;
-        }, {} as Record<string, any>);
-        return Object.keys(newProps).length > 0 ? newProps : null;
-
-    }, [props !== prevPropsRef.current]) || newPropsRef.current;
+    const newPropsRef = useRef<CommonProps | undefined>(undefined);
+    newPropsRef.current =
+        useMemo(() => {
+            const newProps = Object.keys(pickProps).reduce(
+                (newProps, propName) => {
+                    if (pickProps[propName] !== prevPropsRef.current?.[propName]) {
+                        newProps[propName] = pickProps[propName];
+                    }
+                    return newProps;
+                },
+                {} as Record<string, any>
+            );
+            return Object.keys(newProps).length > 0 ? newProps : null;
+        }, [props !== prevPropsRef.current]) || newPropsRef.current;
 
     prevPropsRef.current = props;
 
@@ -74,15 +80,13 @@ export function Animate(props: AnimateProps): ReactElement {
             pick(
                 {
                     ...newProps,
-                    ...normalizeSeries(newProps),
+                    ...normalizeSeries(newProps)
                 },
                 interpolateProps
             )
         );
 
-        const easeFunc = isString(ease) ?
-            eases[ease] :
-            (isFunction(ease) ? ease : eases['linear']);
+        const easeFunc = isString(ease) ? eases[ease] : isFunction(ease) ? ease : eases['linear'];
 
         onStart && onStart();
 
@@ -113,21 +117,16 @@ export function Animate(props: AnimateProps): ReactElement {
             onCancel && onCancel();
             _timer.stop();
         };
-
     }, [newPropsRef.current]);
 
     return React.createElement(
         tag,
         {className: pickProps.className},
-        proxyChildren(
-            pickProps.children,
-            omitBy(state, isUndefined),
-            {
-                layerWidth: state.layerWidth,
-                layerHeight: state.layerHeight,
-                scaleX: pickProps.scaleX,
-                scaleY: pickProps.scaleY
-            }
-        )
+        proxyChildren(pickProps.children, omitBy(state, isUndefined), {
+            layerWidth: state.layerWidth,
+            layerHeight: state.layerHeight,
+            scaleX: pickProps.scaleX,
+            scaleY: pickProps.scaleY
+        })
     );
 }

@@ -15,7 +15,7 @@ type Options = {
     min?: number;
     max?: number;
     float?: boolean;
-    point?: Point | ((params: RandomParams) => Point)
+    point?: Point | ((params: RandomParams) => Point);
 };
 
 export function generateRandomSeries(seriesCount: number, pointsCount: number, options: Options = {}): Series[] {
@@ -24,7 +24,7 @@ export function generateRandomSeries(seriesCount: number, pointsCount: number, o
         min: 1,
         max: 100,
         float: false,
-        ...options,
+        ...options
     };
     const type = options.type ? options.type.toLowerCase() : 'number';
 
@@ -51,5 +51,4 @@ export function generateRandomSeries(seriesCount: number, pointsCount: number, o
             })
         };
     });
-
 }

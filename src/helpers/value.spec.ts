@@ -1,7 +1,6 @@
 import {value} from './value';
 
 describe('Helper value', () => {
-
     it('should leave simple value as is', () => {
         expect(value(5)).toEqual(5);
         expect(value('string')).toEqual('string');
@@ -24,5 +23,4 @@ describe('Helper value', () => {
         expect(value(['5', 4, 15])).toEqual('5');
         expect(value<string | number>([() => '5', () => 4, () => 15])).toEqual('5');
     });
-
 });

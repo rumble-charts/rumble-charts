@@ -2,13 +2,8 @@ import {reverse} from './reverse';
 import {normalizeSeries} from '../normalizeSeries';
 
 describe('Transform reverse', () => {
-
     it('should reverse series order', () => {
-        const initSeries = [
-            {data: [1, 2, 3, 4]},
-            {data: [2, 3, 4, 1]},
-            {data: [4, 3, 2, 1]}
-        ];
+        const initSeries = [{data: [1, 2, 3, 4]}, {data: [2, 3, 4, 1]}, {data: [4, 3, 2, 1]}];
         const props = normalizeSeries({series: initSeries});
 
         const {series = []} = reverse(props);
@@ -22,5 +17,4 @@ describe('Transform reverse', () => {
         const {series} = reverse({series: {hello: 'world'}});
         expect(series).toEqual({hello: 'world'});
     });
-
 });

@@ -5,7 +5,6 @@ import {colorFunc, defaultScheme} from './colorFunc';
 import {range} from './range';
 
 describe('Helper colorFunc', () => {
-
     it('should return function as is', () => {
         const colors = () => '#333';
         expect(colorFunc(colors)).toEqual(colors);

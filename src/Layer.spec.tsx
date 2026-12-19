@@ -1,5 +1,5 @@
 import React from 'react';
-import {create} from 'react-test-renderer';
+import {create} from './specs/renderer';
 
 import {Chart} from './Chart';
 import {Layer} from './Layer';
@@ -14,15 +14,14 @@ const chartHeight = 1000;
 const Graphics = (props: any) => <span {...props} />;
 
 describe('Layer', () => {
-
     it('should render g element', () => {
-        const renderer = create(<Chart
-            width={chartWidth} height={chartHeight}
-            series={series}>
-            <Layer className='layer'>
-                <Graphics />
-            </Layer>
-        </Chart>);
+        const renderer = create(
+            <Chart width={chartWidth} height={chartHeight} series={series}>
+                <Layer className='layer'>
+                    <Graphics />
+                </Layer>
+            </Chart>
+        );
 
         const layer = renderer.root.findAll(testSelector('g.layer'));
         expect(layer.length).toEqual(1);
@@ -30,13 +29,13 @@ describe('Layer', () => {
     });
 
     it('should support className and style', () => {
-        const renderer = create(<Chart
-            width={chartWidth} height={chartHeight}
-            series={series}>
-            <Layer className='layer' style={{visibility: 'hidden'}}>
-                <Graphics />
-            </Layer>
-        </Chart>);
+        const renderer = create(
+            <Chart width={chartWidth} height={chartHeight} series={series}>
+                <Layer className='layer' style={{visibility: 'hidden'}}>
+                    <Graphics />
+                </Layer>
+            </Chart>
+        );
 
         const layer = renderer.root.findByType(Layer);
         expect(layer.props.className).toEqual('layer');
@@ -44,13 +43,13 @@ describe('Layer', () => {
     });
 
     it('should change layerWidth and layerHeight for all children elements', () => {
-        const renderer = create(<Chart
-            width={chartWidth} height={chartHeight}
-            series={series}>
-            <Layer width='50%' height='50%'>
-                <Graphics />
-            </Layer>
-        </Chart>);
+        const renderer = create(
+            <Chart width={chartWidth} height={chartHeight} series={series}>
+                <Layer width='50%' height='50%'>
+                    <Graphics />
+                </Layer>
+            </Chart>
+        );
 
         const layer = renderer.root.findByType(Layer);
         const graphics = renderer.root.findByType(Graphics);
@@ -59,16 +58,15 @@ describe('Layer', () => {
     });
 
     it('should change position of children', () => {
-        const renderer = create(<Chart
-            width={chartWidth} height={chartHeight}
-            series={series}>
-            <Layer width='50%' height='50%' position='center middle' className='layer'>
-                <Graphics />
-            </Layer>
-        </Chart>);
+        const renderer = create(
+            <Chart width={chartWidth} height={chartHeight} series={series}>
+                <Layer width='50%' height='50%' position='center middle' className='layer'>
+                    <Graphics />
+                </Layer>
+            </Chart>
+        );
 
         const layer = renderer.root.find(testSelector('g.layer'));
         expect(layer.props.transform).toEqual(`translate(${chartWidth * 0.25} ${chartHeight * 0.25})`);
     });
-
 });

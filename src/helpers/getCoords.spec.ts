@@ -5,7 +5,6 @@ import {getCoords} from './getCoords';
 const curriedGetCoords = (position: Position) => getCoords(position, 1000, 1000, 500, 500);
 
 describe('Helper getCoords', () => {
-
     it('should support keywords', () => {
         expect(curriedGetCoords('left top')).toEqual({x: 0, y: 0});
         expect(curriedGetCoords('left top')).toEqual(curriedGetCoords('TOP left'));
@@ -53,7 +52,7 @@ describe('Helper getCoords', () => {
     });
 
     it('should support combined types', () => {
-        const consoleWrap = jest.spyOn(console, 'warn').mockReturnValue();
+        const consoleWrap = vi.spyOn(console, 'warn').mockReturnValue();
         expect(curriedGetCoords('45% bottom')).toEqual({x: 450, y: 500});
         expect(curriedGetCoords('45% 0.3')).toEqual({x: 450, y: 300});
         expect(curriedGetCoords('45% 150')).toEqual({x: 450, y: 150});
@@ -65,5 +64,4 @@ describe('Helper getCoords', () => {
         expect(curriedGetCoords('center 100')).toEqual({x: 250, y: 100});
         consoleWrap.mockRestore();
     });
-
 });

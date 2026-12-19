@@ -3,8 +3,8 @@ import type {NormalizedSeriesProps} from '../../types';
 import {isUndefined} from '../isUndefined';
 
 type Options = {
-    normalize?: boolean
-}
+    normalize?: boolean;
+};
 
 export function stack(props: NormalizedSeriesProps, options: Options = {}): NormalizedSeriesProps {
     const {normalize} = options || {};
@@ -16,7 +16,6 @@ export function stack(props: NormalizedSeriesProps, options: Options = {}): Norm
         lowestY: number[] = [];
 
     series = series?.map(series => {
-
         const newSeries = {
             data: series.data?.map((point, pointIndex) => {
                 stackedY[pointIndex] = stackedY[pointIndex] || 0;
@@ -38,7 +37,7 @@ export function stack(props: NormalizedSeriesProps, options: Options = {}): Norm
 
         return {
             ...series,
-            ...newSeries,
+            ...newSeries
         };
     });
 
@@ -47,7 +46,6 @@ export function stack(props: NormalizedSeriesProps, options: Options = {}): Norm
     maxY = Math.max(stackedMaxY, maxY || 0);
 
     if (normalize) {
-
         const ratios = stackedY.map(y => stackedMaxY / y);
         series = series?.map(series => {
             const newSeries = {
@@ -68,7 +66,6 @@ export function stack(props: NormalizedSeriesProps, options: Options = {}): Norm
                 ...newSeries
             };
         });
-
     }
 
     return {

@@ -1,12 +1,24 @@
 import {
-    Animate, Bars, Chart, Cloud, Dots, DropShadow,
-    Gradient, Handlers, Labels, Layer, Lines, Pies, RadialLines,
-    Ticks, Title, Transform,
+    Animate,
+    Bars,
+    Chart,
+    Cloud,
+    Dots,
+    DropShadow,
+    Gradient,
+    Handlers,
+    Labels,
+    Layer,
+    Lines,
+    Pies,
+    RadialLines,
+    Ticks,
+    Title,
+    Transform
 } from './index';
 import * as index from './index';
 
 describe('Main index file', () => {
-
     it('should export all the components in default object', () => {
         expect(index.Animate).toBeDefined();
         expect(index.Bars).toBeDefined();
@@ -44,5 +56,4 @@ describe('Main index file', () => {
         expect(index.Title).toEqual(Title);
         expect(index.Transform).toEqual(Transform);
     });
-
 });

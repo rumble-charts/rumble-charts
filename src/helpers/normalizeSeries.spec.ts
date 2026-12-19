@@ -8,15 +8,12 @@ const seriesArray = generateRandomSeries(3, 5, {type: 'array'});
 type ArrayPoint = [number, number];
 
 describe('Helper normalizeSeries', () => {
-
     it('should be a function', () => {
         expect(normalizeSeries).toEqual(expect.any(Function));
     });
 
     it('should normalize number-based series data', () => {
-        const {
-            series, minX, minY, maxX, maxY, seriesNormalized
-        } = normalizeSeries({series: seriesNumber});
+        const {series, minX, minY, maxX, maxY, seriesNormalized} = normalizeSeries({series: seriesNumber});
         expect(series.length).toEqual(3);
         expect(series[0].data.length).toEqual(5);
         expect(series[1].data[2].x).toEqual(2);
@@ -31,9 +28,7 @@ describe('Helper normalizeSeries', () => {
     });
 
     it('should normalize array-based series data', () => {
-        const {
-            series, minX, minY, maxX, maxY, seriesNormalized
-        } = normalizeSeries({series: seriesArray});
+        const {series, minX, minY, maxX, maxY, seriesNormalized} = normalizeSeries({series: seriesArray});
         expect(series.length).toEqual(3);
         expect(series[0].data.length).toEqual(5);
         expect(series[1].data[2].x).toEqual((seriesArray[1].data[2] as ArrayPoint)[0]);
@@ -48,9 +43,7 @@ describe('Helper normalizeSeries', () => {
     });
 
     it('should normalize object-based series data', () => {
-        const {
-            series, minX, minY, maxX, maxY, seriesNormalized
-        } = normalizeSeries({series: seriesObject});
+        const {series, minX, minY, maxX, maxY, seriesNormalized} = normalizeSeries({series: seriesObject});
         expect(series.length).toEqual(3);
         expect(series[0].data.length).toEqual(5);
         expect(series[1].data[2]).toEqual(seriesObject[1].data[2]);
@@ -63,13 +56,13 @@ describe('Helper normalizeSeries', () => {
     });
 
     it('should detect axis limits', () => {
-        const {
-            series, minX, minY, maxX, maxY, seriesNormalized
-        } =
-            normalizeSeries({
-                series: seriesObject,
-                minX: 1, maxX: 3, minY: 5, maxY: 50
-            });
+        const {series, minX, minY, maxX, maxY, seriesNormalized} = normalizeSeries({
+            series: seriesObject,
+            minX: 1,
+            maxX: 3,
+            minY: 5,
+            maxY: 50
+        });
         expect(series.length).toEqual(3);
         expect(series[0].data.length).toEqual(5);
         expect(minX).toEqual(1);
@@ -112,5 +105,4 @@ describe('Helper normalizeSeries', () => {
         expect(maxY).not.toBeGreaterThan(100);
         expect(seriesNormalized).toEqual(true);
     });
-
 });

@@ -28,9 +28,9 @@ export type TicksConfig = number | TicksDefinition | Array<number | Tick>;
 export type TickParams = {
     index: number;
     ticksLength: number;
-    tick: Tick,
+    tick: Tick;
     props: TicksProps;
-}
+};
 
 export type TicksProps = {
     axis?: 'x' | 'y';
@@ -46,7 +46,7 @@ export type TicksProps = {
     labelVisible?: boolean | ((params: TickParams) => boolean);
     labelAttributes?: Record<string, any> | ((params: TickParams) => Record<string, any>);
     labelStyle?: Style | ((params: TickParams) => Style);
-    labelFormat?: (label: string) => ReactNode,
+    labelFormat?: (label: string) => ReactNode;
 
     lineVisible?: boolean | ((params: TickParams) => boolean);
     lineAttributes?: Record<string, any> | ((params: TickParams) => Record<string, any>);
@@ -63,25 +63,29 @@ export function Ticks(props: TicksProps): ReactElement {
 
     const x = scaleX.factory(props);
     const y = scaleY.factory(props);
-    const horizontal = (axis === 'y' && !scaleX.swap && !scaleY.swap) ||
-        (axis === 'x' && (scaleX.swap || scaleY.swap));
-    const position = props.position ||
-        (axis === 'x' ?
-            (scaleX.swap || scaleY.swap ? 'top' : 'bottom') :
-            'left');
+    const horizontal = (axis === 'y' && !scaleX.swap && !scaleY.swap) || (axis === 'x' && (scaleX.swap || scaleY.swap));
+    const position = props.position || (axis === 'x' ? (scaleX.swap || scaleY.swap ? 'top' : 'bottom') : 'left');
 
     const ticks1 = value([props.ticks], props);
-    const ticks2 = isNumber(ticks1) ? {maxTicks: ticks1} : (ticks1 || {});
+    const ticks2 = isNumber(ticks1) ? {maxTicks: ticks1} : ticks1 || {};
     const ticks = Array.isArray(ticks2) ? ticks2 : generateTicks(props, ticks2);
 
-    return <g className={className} style={style} opacity={props.opacity}>
-        {ticks.map((tick, index) => renderTick({
-            ticksLength: ticks.length,
-            tick, index,
-            x, y, horizontal, position, props
-        }))}
-    </g>;
-
+    return (
+        <g className={className} style={style} opacity={props.opacity}>
+            {ticks.map((tick, index) =>
+                renderTick({
+                    ticksLength: ticks.length,
+                    tick,
+                    index,
+                    x,
+                    y,
+                    horizontal,
+                    position,
+                    props
+                })
+            )}
+        </g>
+    );
 }
 
 function generateTicks(props, {maxTicks, minDistance, distance}: TicksDefinition): number[] {
@@ -122,14 +126,7 @@ type RenderTickParams = {
     props: TicksProps;
 };
 
-function renderTick(
-    {
-        ticksLength,
-        tick: _tick,
-        index,
-        x, y, horizontal, position, props,
-    }: RenderTickParams
-) {
+function renderTick({ticksLength, tick: _tick, index, x, y, horizontal, position, props}: RenderTickParams) {
     const {axis, className, layerWidth, layerHeight, scaleX, scaleY} = props;
 
     const tick = isNumber(_tick) ? {[axis]: _tick} : _tick;
@@ -147,18 +144,21 @@ function renderTick(
     const pX = axis === 'x' ? x(tick.x) : normalizeNumber(position, layerWidth);
     const pY = axis === 'y' ? y(tick.y) : normalizeNumber(position, layerHeight);
 
-    const transform = (scaleX.swap || scaleY.swap) ?
-        ('translate(' + pY + ' ' + pX + ')') :
-        ('translate(' + pX + ' ' + pY + ')');
+    const transform =
+        scaleX.swap || scaleY.swap ? 'translate(' + pY + ' ' + pX + ')' : 'translate(' + pX + ' ' + pY + ')';
 
-    return <g
-        key={index} style={tickStyle}
-        transform={transform}
-        className={className && (className + '-tick ' + className + '-tick-' + index)}
-        {...tickAttributes}>
-        {renderLabel({ticksLength, tick, index, props})}
-        {renderLine({ticksLength, tick, index, horizontal, props})}
-    </g>;
+    return (
+        <g
+            key={index}
+            style={tickStyle}
+            transform={transform}
+            className={className && className + '-tick ' + className + '-tick-' + index}
+            {...tickAttributes}
+        >
+            {renderLabel({ticksLength, tick, index, props})}
+            {renderLine({ticksLength, tick, index, horizontal, props})}
+        </g>
+    );
 }
 
 type RenderLabelParams = {
@@ -184,12 +184,15 @@ function renderLabel({ticksLength, tick, index, props}: RenderLabelParams) {
     const label = value([tick.label, props.label, tick[axis]], {index, ticksLength, tick, props});
 
     if (isString(label) || isNumber(label)) {
-        return <text
-            style={labelStyle}
-            className={className && (`${className}-label ${className}-label-${index}`)}
-            {...labelAttributes}>
-            {value(props.labelFormat, label + '') || label}
-        </text>;
+        return (
+            <text
+                style={labelStyle}
+                className={className && `${className}-label ${className}-label-${index}`}
+                {...labelAttributes}
+            >
+                {value(props.labelFormat, label + '') || label}
+            </text>
+        );
     } else {
         return label;
     }
@@ -225,14 +228,14 @@ function renderLine({ticksLength, tick, index, horizontal, props}: RenderLinePar
         horizontal ? layerWidth : layerHeight
     );
 
-    const d = horizontal ?
-        ('M' + _lineOffset + ',0 h' + _lineLength) :
-        ('M0,' + _lineOffset + ' v' + _lineLength);
+    const d = horizontal ? 'M' + _lineOffset + ',0 h' + _lineLength : 'M0,' + _lineOffset + ' v' + _lineLength;
 
-    return <path
-        style={lineStyle}
-        className={className && (`${className}-line ${className}-line-${index}`)}
-        d={d}
-        {...lineAttributes}
-    />;
+    return (
+        <path
+            style={lineStyle}
+            className={className && `${className}-line ${className}-line-${index}`}
+            d={d}
+            {...lineAttributes}
+        />
+    );
 }

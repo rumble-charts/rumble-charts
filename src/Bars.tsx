@@ -11,13 +11,13 @@ export type BarParams = {
     point: Point;
     series: Series;
     props: BarsProps;
-}
+};
 
 export type BarSeriesParams = {
     seriesIndex: number;
     series: Series;
     props: BarsProps;
-}
+};
 
 export type BarsProps = {
     combined?: boolean;
@@ -61,10 +61,7 @@ export function Bars(props: BarsProps): ReactElement {
     const _y0 = y(0);
     const color = colorFunc(colors);
 
-    const {
-        innerPadding,
-        groupPadding
-    } = useMemo(() => {
+    const {innerPadding, groupPadding} = useMemo(() => {
         const {innerPadding = 0, groupPadding = 0} = props;
         return {
             innerPadding: normalizeNumber(value(innerPadding, props), props.layerWidth),
@@ -73,7 +70,6 @@ export function Bars(props: BarsProps): ReactElement {
     }, [props.innerPadding, props.groupPadding, props.layerWidth]);
 
     const barWidth = useMemo(() => {
-
         if (props.barWidth) {
             return normalizeNumber(value(props.barWidth, props), props.layerWidth);
         } else {
@@ -83,10 +79,14 @@ export function Bars(props: BarsProps): ReactElement {
                 return (baseWidth - groupPadding) / (props.series || []).length - innerPadding;
             }
         }
-
     }, [
-        props.barWidth, props.layerWidth, innerPadding, groupPadding,
-        props.combined, (props.series || []).length, baseWidth
+        props.barWidth,
+        props.layerWidth,
+        innerPadding,
+        groupPadding,
+        props.combined,
+        (props.series || []).length,
+        baseWidth
     ]);
 
     const renderBar = (x, y, width, height, seriesIndex, pointIndex, point) => {
@@ -101,31 +101,39 @@ export function Bars(props: BarsProps): ReactElement {
 
         const groupStyle = value(props.groupStyle, {seriesIndex, pointIndex, point, series, props});
 
-        const d = (props.scaleX.swap || props.scaleY.swap) ?
-            ('M0,' + (-height / 2) + ' h' + (width) + ' v' + height + ' h' + (-width) + ' Z') :
-            ('M' + (-width / 2) + ',0 v' + height + ' h' + width + ' v' + (-height) + ' Z');
+        const d =
+            props.scaleX.swap || props.scaleY.swap
+                ? 'M0,' + -height / 2 + ' h' + width + ' v' + height + ' h' + -width + ' Z'
+                : 'M' + -width / 2 + ',0 v' + height + ' h' + width + ' v' + -height + ' Z';
 
         const barAttributes = value(props.barAttributes, {seriesIndex, pointIndex, point, series, props});
         const barStyle = value([point.style, series.style, props.barStyle], {
-            seriesIndex, pointIndex, point, series, props
+            seriesIndex,
+            pointIndex,
+            point,
+            series,
+            props
         });
 
-        return <g
-            key={pointIndex}
-            className={className && (className + '-bar ' + className + '-bar-' + pointIndex)}
-            transform={'translate(' + x + ' ' + y + ')'}
-            style={groupStyle}>
-            <path
-                style={barStyle}
-                fill={point.color || series.color || color(seriesIndex)}
-                fillOpacity={point.opacity}
-                d={d}
-                {...barAttributes} />
-        </g>;
+        return (
+            <g
+                key={pointIndex}
+                className={className && className + '-bar ' + className + '-bar-' + pointIndex}
+                transform={'translate(' + x + ' ' + y + ')'}
+                style={groupStyle}
+            >
+                <path
+                    style={barStyle}
+                    fill={point.color || series.color || color(seriesIndex)}
+                    fillOpacity={point.opacity}
+                    d={d}
+                    {...barAttributes}
+                />
+            </g>
+        );
     };
 
     const renderSeries = (series, index) => {
-
         if ('seriesVisible' in props) {
             const seriesVisible = value(props.seriesVisible, {seriesIndex: index, series, props});
             if (!seriesVisible) {
@@ -138,39 +146,38 @@ export function Bars(props: BarsProps): ReactElement {
 
         let deltaX = 0;
         if (!props.combined) {
-            deltaX = barWidth * index -
+            deltaX =
+                barWidth * index -
                 (props.series.length - 1) * 0.5 * barWidth +
                 (index - (props.series.length - 1) / 2) * innerPadding;
         }
 
+        return (
+            <g
+                key={index}
+                className={className && className + '-series ' + className + '-series-' + index}
+                opacity={series.opacity}
+                style={seriesStyle}
+                {...seriesAttributes}
+            >
+                {series &&
+                    series.data.map((point, pointIndex) => {
+                        const y0 = point.y0 ? y(point.y0) : _y0;
+                        const y1 = y(point.y);
+                        const x1 = x(point.x) + deltaX * (props.scaleX.direction || 1);
 
-        return <g
-            key={index}
-            className={className && (className + '-series ' + className + '-series-' + index)}
-            opacity={series.opacity}
-            style={seriesStyle}
-            {...seriesAttributes}>
-
-            {series && series.data.map((point, pointIndex) => {
-                const y0 = point.y0 ? y(point.y0) : _y0;
-                const y1 = y(point.y);
-                const x1 = x(point.x) + deltaX * (props.scaleX.direction || 1);
-
-                if (props.scaleX.swap || props.scaleY.swap) {
-                    return renderBar(y1, x1, y0 - y1, barWidth, index, pointIndex, point);
-                } else {
-                    return renderBar(x1, y1, barWidth, y0 - y1, index, pointIndex, point);
-                }
-            })}
-
-        </g>;
+                        if (props.scaleX.swap || props.scaleY.swap) {
+                            return renderBar(y1, x1, y0 - y1, barWidth, index, pointIndex, point);
+                        } else {
+                            return renderBar(x1, y1, barWidth, y0 - y1, index, pointIndex, point);
+                        }
+                    })}
+            </g>
+        );
     };
 
     return (
-        <g
-            className={className}
-            style={style}
-            opacity={opacity}>
+        <g className={className} style={style} opacity={opacity}>
             {props.series?.map(renderSeries)}
         </g>
     );

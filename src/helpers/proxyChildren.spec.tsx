@@ -21,7 +21,6 @@ const Graphics = (props: any) => <g {...props} />;
 Graphics.displayName = 'Graphics';
 
 describe('Helper proxyChildren', () => {
-
     it('should apply special props from the parent to children', () => {
         const [component] = proxyChildren(<Graphics />, parentProps, extraProps);
         const {series, minX, minY, maxX, maxY} = component.props;
@@ -33,7 +32,7 @@ describe('Helper proxyChildren', () => {
     });
 
     it('should support seriesIndex as a number', () => {
-        const consoleWrap = jest.spyOn(console, 'warn').mockReturnValue();
+        const consoleWrap = vi.spyOn(console, 'warn').mockReturnValue();
         const [component] = proxyChildren(<Graphics seriesIndex={1} />, parentProps, extraProps);
         const {series} = component.props;
         expect(series?.length).toEqual(1);
@@ -48,10 +47,9 @@ describe('Helper proxyChildren', () => {
 
     it('should support seriesIndex as a function', () => {
         const [component] = proxyChildren(
-            <Graphics
-                seriesIndex={(series, index) => index < 2}
-            />,
-            parentProps, extraProps
+            <Graphics seriesIndex={(series, index) => index < 2} />,
+            parentProps,
+            extraProps
         );
         const {series} = component.props;
         expect(series?.length).toEqual(2);
@@ -66,7 +64,8 @@ describe('Helper proxyChildren', () => {
     it('should not override series prop for children', () => {
         const [component] = proxyChildren(
             <Graphics series={seriesObject} classname='chart' />,
-            parentProps, extraProps
+            parentProps,
+            extraProps
         );
         const {series} = component.props;
         expect(series?.length).toEqual(3);
@@ -76,5 +75,4 @@ describe('Helper proxyChildren', () => {
         const [component] = proxyChildren(<Graphics />, parentProps, () => extraProps);
         expect(component.props.layerWidth).toEqual(100);
     });
-
 });

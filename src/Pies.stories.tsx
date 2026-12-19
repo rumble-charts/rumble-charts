@@ -1,4 +1,4 @@
-import type {ComponentStory, ComponentMeta} from '@storybook/react';
+import type {StoryFn, Meta} from '@storybook/react';
 import type {PiesProps} from './Pies';
 
 import React from 'react';
@@ -10,21 +10,27 @@ import {Pies} from './Pies';
 export default {
     title: 'Components/Graphics/Pies',
     component: Pies
-} as ComponentMeta<typeof Pies>;
+} as Meta<typeof Pies>;
 
-const series1 = [{
-    data: [1, 2, 4]
-}];
+const series1 = [
+    {
+        data: [1, 2, 4]
+    }
+];
 
-const series2 = [{
-    data: [1, 2, 3]
-}, {
-    data: [5, 7, 11]
-}, {
-    data: [13, 17, 19]
-}];
+const series2 = [
+    {
+        data: [1, 2, 3]
+    },
+    {
+        data: [5, 7, 11]
+    },
+    {
+        data: [13, 17, 19]
+    }
+];
 
-const Template: ComponentStory<typeof Pies> = ({series, minY, transformMethod, ...args}: PiesProps) => (
+const Template: StoryFn<typeof Pies> = ({series, minY, transformMethod, ...args}: PiesProps) => (
     <Chart width={600} height={400} series={series} minY={minY}>
         <Transform method={transformMethod}>
             <Pies {...args} />
@@ -38,7 +44,7 @@ Story1.args = {
     series: series1,
     className: 'pie',
     transformMethod: ['transpose', 'stack'],
-    combined: true,
+    combined: true
 };
 
 export const Story2 = Template.bind({});
@@ -49,7 +55,7 @@ Story2.args = {
     transformMethod: ['transpose', 'stack'],
     combined: true,
     innerPadding: '3%',
-    innerRadius: '20%',
+    innerRadius: '20%'
 };
 
 export const Story3 = Template.bind({});
@@ -59,7 +65,7 @@ Story3.args = {
     transformMethod: ['transpose', 'stack'],
     combined: true,
     barWidth: '50%',
-    colors: ['red', ['green', 'blue'], 'blue'],
+    colors: ['red', ['green', 'blue'], 'blue']
 };
 
 export const Story4 = Template.bind({});
@@ -74,8 +80,8 @@ Story4.args = {
     cornerRadius: 5,
     innerPadding: 2,
     pieAttributes: {
-        onMouseMove: (e) => e.target.style.opacity = 1,
-        onMouseLeave: (e) => e.target.style.opacity = 0.5
+        onMouseMove: e => (e.target.style.opacity = 1),
+        onMouseLeave: e => (e.target.style.opacity = 0.5)
     },
     pieStyle: {opacity: 0.5}
 };

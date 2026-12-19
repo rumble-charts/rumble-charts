@@ -1,7 +1,7 @@
 import type {ScaleContinuousNumeric} from 'd3-scale';
 
-import * as transforms from './helpers/transforms';
-import {schemeMap} from './helpers';
+import type * as transforms from './helpers/transforms';
+import type {schemeMap} from './helpers';
 
 export type Coords = {
     x: number;
@@ -27,7 +27,7 @@ export type Series = {
 };
 
 export type NormalizedSeries = Omit<Series, 'data'> & {
-    data: Point[]
+    data: Point[];
 };
 
 export type ScaleX = {
@@ -111,8 +111,8 @@ export type SeriesProps = {
 
 export type NormalizedSeriesProps = Omit<SeriesProps, 'series' & 'seriesNormalized'> & {
     series?: NormalizedSeries[];
-    seriesNormalized?: true
-}
+    seriesNormalized?: true;
+};
 
 export type CommonProps = SeriesProps & {
     seriesIndex?: number | number[] | ((series: Series, index: number) => boolean);
@@ -126,7 +126,7 @@ export type CommonProps = SeriesProps & {
      * Y-scale (vertical) attributes. For better understanding see examples below.
      */
     scaleY?: ScaleY;
-}
+};
 
 export type GraphicProps = {
     className?: string;
@@ -142,13 +142,14 @@ export type Size = number | string;
 
 export type Style = Record<string, any>;
 
-type BaseMethod = keyof typeof transforms
-    | ((props: NormalizedSeriesProps, options?: any) => NormalizedSeriesProps);
+type BaseMethod = keyof typeof transforms | ((props: NormalizedSeriesProps, options?: any) => NormalizedSeriesProps);
 
-export type TransformMethod = BaseMethod | {
-    method: BaseMethod,
-    options: any
-};
+export type TransformMethod =
+    | BaseMethod
+    | {
+          method: BaseMethod;
+          options: any;
+      };
 
 export type Colors = keyof typeof schemeMap | string[] | Array<string[]> | ColorScale;
 

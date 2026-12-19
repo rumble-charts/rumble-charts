@@ -22,7 +22,7 @@ export type PieParams = {
     pointIndex: number;
     point: Point;
     series: Series;
-    props: PiesProps
+    props: PiesProps;
 };
 
 export type PiesProps = {
@@ -56,9 +56,20 @@ export type PiesProps = {
  */
 export function Pies(props: PiesProps): ReactElement {
     const {
-        className, style, minX, maxX, minY, maxY,
-        position = 'center middle', layerWidth, layerHeight, colors = defaultSchemeName, opacity,
-        startAngle = 0, endAngle = maxAngle, padAngle = 0
+        className,
+        style,
+        minX,
+        maxX,
+        minY,
+        maxY,
+        position = 'center middle',
+        layerWidth,
+        layerHeight,
+        colors = defaultSchemeName,
+        opacity,
+        startAngle = 0,
+        endAngle = maxAngle,
+        padAngle = 0
     } = props;
 
     const outerRadius = Math.min(props.layerWidth, props.layerHeight) / 2;
@@ -96,57 +107,62 @@ export function Pies(props: PiesProps): ReactElement {
 
     const halfPadAngle = padAngle / 2 || 0;
 
-    return <g
-        className={className}
-        style={style}
-        transform={`translate(${(coords.x + outerRadius)} ${(coords.y + outerRadius)})`}
-        opacity={opacity}>
-        {props.series?.map((series, index) => {
-
-            if ('seriesVisible' in props) {
-                const seriesVisible = value(props.seriesVisible, {seriesIndex: index, series, props});
-                if (!seriesVisible) {
-                    return;
+    return (
+        <g
+            className={className}
+            style={style}
+            transform={`translate(${coords.x + outerRadius} ${coords.y + outerRadius})`}
+            opacity={opacity}
+        >
+            {props.series?.map((series, index) => {
+                if ('seriesVisible' in props) {
+                    const seriesVisible = value(props.seriesVisible, {seriesIndex: index, series, props});
+                    if (!seriesVisible) {
+                        return;
+                    }
                 }
-            }
 
-            const seriesAttributes = value(props.seriesAttributes, {seriesIndex: index, series, props});
-            const seriesStyle = value(props.seriesStyle, {seriesIndex: index, series, props});
+                const seriesAttributes = value(props.seriesAttributes, {seriesIndex: index, series, props});
+                const seriesStyle = value(props.seriesStyle, {seriesIndex: index, series, props});
 
-            let deltaRadial = 0;
-            if (!props.combined) {
-                deltaRadial = pieWidth * index - (props.series.length - 1) * 0.5 * pieWidth +
-                    (index - (props.series.length - 1) / 2) * innerPadding;
-            }
+                let deltaRadial = 0;
+                if (!props.combined) {
+                    deltaRadial =
+                        pieWidth * index -
+                        (props.series.length - 1) * 0.5 * pieWidth +
+                        (index - (props.series.length - 1) / 2) * innerPadding;
+                }
 
-            return <g
-                key={index}
-                className={className && (className + '-series ' + className + '-series-' + index)}
-                style={seriesStyle}
-                opacity={series.opacity}
-                {...seriesAttributes}>
+                return (
+                    <g
+                        key={index}
+                        className={className && className + '-series ' + className + '-series-' + index}
+                        style={seriesStyle}
+                        opacity={series.opacity}
+                        {...seriesAttributes}
+                    >
+                        {series.data?.map((point: Point, pointIndex) => {
+                            const startAngle = (point.y0 ? circularScale(point.y0) : _startAngle) + halfPadAngle;
+                            const endAngle = circularScale(point.y) - halfPadAngle;
+                            const radius = radialScale(point.x) - deltaRadial * (props.scaleX.direction || 1);
 
-                {series.data?.map((point: Point, pointIndex) => {
-                    const startAngle = (point.y0 ? circularScale(point.y0) : _startAngle) + halfPadAngle;
-                    const endAngle = circularScale(point.y) - halfPadAngle;
-                    const radius = radialScale(point.x) - deltaRadial * (props.scaleX.direction || 1);
-
-                    return renderArc({
-                        startAngle,
-                        endAngle,
-                        radius,
-                        pieWidth,
-                        seriesIndex: index,
-                        pointIndex,
-                        point,
-                        props,
-                        color
-                    });
-                })}
-            </g>;
-        })}
-    </g>;
-
+                            return renderArc({
+                                startAngle,
+                                endAngle,
+                                radius,
+                                pieWidth,
+                                seriesIndex: index,
+                                pointIndex,
+                                point,
+                                props,
+                                color
+                            });
+                        })}
+                    </g>
+                );
+            })}
+        </g>
+    );
 }
 
 type RenderArcParams = {
@@ -159,11 +175,19 @@ type RenderArcParams = {
     point: Point;
     props: PiesProps;
     color: ColorScale;
-}
+};
 
-function renderArc(
-    {startAngle, endAngle, radius, pieWidth, seriesIndex, pointIndex, point, props, color}: RenderArcParams
-): ReactNode {
+function renderArc({
+    startAngle,
+    endAngle,
+    radius,
+    pieWidth,
+    seriesIndex,
+    pointIndex,
+    point,
+    props,
+    color
+}: RenderArcParams): ReactNode {
     const {className, gradientStep = 0.01} = props;
     const series = props.series[seriesIndex];
 
@@ -208,10 +232,8 @@ function renderArc(
     let pathList = [];
     // fill color interpolation
     if (Array.isArray(fillColor)) {
-
         const interpolateAngle = interpolate(startAngle, endAngle);
         fillColor.forEach((color, index) => {
-
             if (index === fillColor.length - 1) {
                 return;
             }
@@ -220,24 +242,21 @@ function renderArc(
             const step = 1 / ((endAngle - startAngle) / gradientStep);
 
             for (let i = 0; i < 1; i += step) {
-
                 pathProps.fill = interpolateFillColor(i);
                 const angleIndex = (index + i) / (fillColor.length - 1);
-                pathList = pathList.concat(renderArcPart({
-                    startAngle: interpolateAngle(angleIndex),
-                    endAngle: interpolateAngle(angleIndex + step),
-                    maxAngle,
-                    pathProps,
-                    arc,
-                    key: i
-                }));
-
+                pathList = pathList.concat(
+                    renderArcPart({
+                        startAngle: interpolateAngle(angleIndex),
+                        endAngle: interpolateAngle(angleIndex + step),
+                        maxAngle,
+                        pathProps,
+                        arc,
+                        key: i
+                    })
+                );
             }
-
         });
-
     } else {
-
         pathList = renderArcPart({
             startAngle,
             endAngle,
@@ -246,17 +265,19 @@ function renderArc(
             arc,
             key: pointIndex
         });
-
     }
 
     const groupStyle = value(props.groupStyle, {seriesIndex, pointIndex, point, series, props});
 
-    return <g
-        key={pointIndex}
-        className={className && (className + '-pie ' + className + '-pie-' + pointIndex)}
-        style={groupStyle}>
-        {pathList}
-    </g>;
+    return (
+        <g
+            key={pointIndex}
+            className={className && className + '-pie ' + className + '-pie-' + pointIndex}
+            style={groupStyle}
+        >
+            {pathList}
+        </g>
+    );
 }
 
 type RenderArcPartParams = {
@@ -266,7 +287,7 @@ type RenderArcPartParams = {
     pathProps: Record<string, any>;
     arc: Arc<any, any>;
     key: number;
-}
+};
 
 function renderArcPart({startAngle, endAngle, maxAngle, pathProps, arc, key}: RenderArcPartParams): ReactNode[] {
     const pathList = [];
@@ -280,18 +301,13 @@ function renderArcPart({startAngle, endAngle, maxAngle, pathProps, arc, key}: Re
 
     let lapIndex = 0;
     while (lapIndex < lapsCount) {
-
         const d = arc({
             startAngle: startAngle,
             endAngle: Math.min(startAngle + maxAngle, endAngle)
         });
         startAngle += maxAngle;
 
-        pathList.push(<path
-            key={'' + key + lapIndex}
-            {...pathProps}
-            d={d}
-        />);
+        pathList.push(<path key={'' + key + lapIndex} {...pathProps} d={d} />);
 
         lapIndex++;
     }

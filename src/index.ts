@@ -1,5 +1,8 @@
 export * from './types';
 
+// Documented in the README as `import {helpers} from 'rumble-charts'`.
+export * as helpers from './helpers';
+
 export * from './Animate';
 export * from './Bars';
 export * from './Chart';

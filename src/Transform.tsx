@@ -12,7 +12,7 @@ export type TransformProps = {
      * receives props as an object, transforms it somehow and returns changes props as an object.
      */
     method: TransformMethod | TransformMethod[];
-    children: ReactNode
+    children: ReactNode;
 } & CommonProps;
 
 /**
@@ -25,20 +25,12 @@ export function Transform(props: TransformProps): ReactElement {
 
     const transformedProps = transform(props as NormalizedSeriesProps, props.method);
 
-    const children = proxyChildren(
-        props.children,
-        transformedProps,
-        {
-            layerWidth: isUndefined(transformedProps.layerWidth) ? layerWidth : transformedProps.layerWidth,
-            layerHeight: isUndefined(transformedProps.layerHeight) ? layerHeight : transformedProps.layerHeight,
-            scaleX: isUndefined(transformedProps.scaleX) ? scaleX : transformedProps.scaleX,
-            scaleY: isUndefined(transformedProps.scaleY) ? scaleY : transformedProps.scaleY
-        }
-    );
+    const children = proxyChildren(props.children, transformedProps, {
+        layerWidth: isUndefined(transformedProps.layerWidth) ? layerWidth : transformedProps.layerWidth,
+        layerHeight: isUndefined(transformedProps.layerHeight) ? layerHeight : transformedProps.layerHeight,
+        scaleX: isUndefined(transformedProps.scaleX) ? scaleX : transformedProps.scaleX,
+        scaleY: isUndefined(transformedProps.scaleY) ? scaleY : transformedProps.scaleY
+    });
 
-    return (
-        <g className={className}>
-            {children}
-        </g>
-    );
+    return <g className={className}>{children}</g>;
 }

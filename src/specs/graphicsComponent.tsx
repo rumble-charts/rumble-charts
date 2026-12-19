@@ -3,7 +3,7 @@ import type {GraphicProps, Series} from '../types';
 import React from 'react';
 import {scaleOrdinal} from 'd3-scale';
 import {schemeCategory10} from 'd3-scale-chromatic';
-import {create, act} from 'react-test-renderer';
+import {create, act} from './renderer';
 
 import {Chart} from '../Chart';
 import {generateRandomSeries, random, range} from '../helpers';
@@ -53,7 +53,7 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
 
     const delay = () => {
         act(() => {
-            jest.advanceTimersByTime(options.delay || 0);
+            vi.advanceTimersByTime(options.delay || 0);
         });
     };
 
@@ -62,51 +62,55 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
         chartHeight,
         seriesNumbers3x5 = generateRandomSeries(3, 5, {type: 'number'}),
         seriesArrays3x5 = generateRandomSeries(3, 5, {type: 'array'}),
-        seriesObjects3x5 = generateRandomSeries(3, 5, {type: 'object'}),
+        seriesObjects3x5 = generateRandomSeries(3, 5, {type: 'object'})
     } = options;
 
     const chartSeriesSelector = testSelector('g.chart-series');
     const deepestTagSelector = testSelector(options.deepestTag);
 
     describe('Graphics renderer component', () => {
-
         describe('should support series property', () => {
-
             describe('data', () => {
-
                 it('as an array of numbers', () => {
-                    const renderer = create(<Chart width={chartWidth} height={chartHeight} series={seriesNumbers3x5}>
-                        <Component />
-                    </Chart>);
+                    const renderer = create(
+                        <Chart width={chartWidth} height={chartHeight} series={seriesNumbers3x5}>
+                            <Component />
+                        </Chart>
+                    );
                     delay();
                     expect(checkNormalizedSeries(renderer.root.findByType(Component).props.series, 3, 5)).toBe(true);
                 });
 
                 it('as an array of [x,y] pairs', () => {
-                    const renderer = create(<Chart width={chartWidth} height={chartHeight} series={seriesArrays3x5}>
-                        <Component />
-                    </Chart>);
+                    const renderer = create(
+                        <Chart width={chartWidth} height={chartHeight} series={seriesArrays3x5}>
+                            <Component />
+                        </Chart>
+                    );
                     delay();
                     expect(checkNormalizedSeries(renderer.root.findByType(Component).props.series, 3, 5)).toBe(true);
                 });
 
                 it('as an array of {x,y} objects', () => {
-                    const renderer = create(<Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
-                        <Component />
-                    </Chart>);
+                    const renderer = create(
+                        <Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
+                            <Component />
+                        </Chart>
+                    );
                     delay();
                     expect(checkNormalizedSeries(renderer.root.findByType(Component).props.series, 3, 5)).toBe(true);
                 });
-
             });
 
             describe('color', () => {
                 it('as a string', () => {
                     const series = JSON.parse(JSON.stringify(seriesNumbers3x5));
                     series[0].color = 'violet';
-                    const renderer = create(<Chart width={chartWidth} height={chartHeight} series={series}>
-                        <Component />
-                    </Chart>);
+                    const renderer = create(
+                        <Chart width={chartWidth} height={chartHeight} series={series}>
+                            <Component />
+                        </Chart>
+                    );
                     delay();
                     const path = renderer.root.findAll(deepestTagSelector)[0];
                     expect(path.props[options.colorProperty]).toEqual('violet');
@@ -121,9 +125,11 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
                 it('as a number', () => {
                     const series = JSON.parse(JSON.stringify(seriesNumbers3x5));
                     series[0].opacity = 0.85;
-                    const renderer = create(<Chart width={chartWidth} height={chartHeight} series={series}>
-                        <Component className='chart' />
-                    </Chart>);
+                    const renderer = create(
+                        <Chart width={chartWidth} height={chartHeight} series={series}>
+                            <Component className='chart' />
+                        </Chart>
+                    );
                     delay();
                     const path = renderer.root.findAll(chartSeriesSelector)[0];
                     expect(path.props.opacity).toEqual(0.85);
@@ -137,29 +143,34 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
                         stroke: '#f0f',
                         fontSize: 24
                     };
-                    const renderer = create(<Chart width={chartWidth} height={chartHeight} series={series}>
-                        <Component />
-                    </Chart>);
+                    const renderer = create(
+                        <Chart width={chartWidth} height={chartHeight} series={series}>
+                            <Component />
+                        </Chart>
+                    );
                     delay();
                     const path = renderer.root.findAll(deepestTagSelector)[0];
-                    expect(path.props.style).toEqual(expect.objectContaining({
-                        fontSize: 24,
-                        stroke: '#f0f'
-                    }));
+                    expect(path.props.style).toEqual(
+                        expect.objectContaining({
+                            fontSize: 24,
+                            stroke: '#f0f'
+                        })
+                    );
                 });
             });
 
             if (options.pointStyling) {
                 describe('pointStyling', () => {
-
                     describe('color for specific point', () => {
                         it('as a string', () => {
                             const series = JSON.parse(JSON.stringify(seriesObjects3x5));
                             series[0].color = 'red';
                             series[0].data[0].color = 'violet';
-                            const renderer = create(<Chart width={chartWidth} height={chartHeight} series={series}>
-                                <Component />
-                            </Chart>);
+                            const renderer = create(
+                                <Chart width={chartWidth} height={chartHeight} series={series}>
+                                    <Component />
+                                </Chart>
+                            );
                             delay();
                             const path = renderer.root.findAll(deepestTagSelector)[0];
                             expect(path.props[options.colorProperty]).toEqual('violet');
@@ -175,9 +186,11 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
                             const series = JSON.parse(JSON.stringify(seriesObjects3x5));
                             series[0].opacity = 0.85;
                             series[0].data[0].opacity = 0.74;
-                            const renderer = create(<Chart width={chartWidth} height={chartHeight} series={series}>
-                                <Component className='chart' />
-                            </Chart>);
+                            const renderer = create(
+                                <Chart width={chartWidth} height={chartHeight} series={series}>
+                                    <Component className='chart' />
+                                </Chart>
+                            );
                             delay();
                             const path = renderer.root.findAll(deepestTagSelector)[0];
                             expect(path.props[options.colorProperty + 'Opacity']).toEqual(0.74);
@@ -192,23 +205,31 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
                                 stroke: '#f0f',
                                 fontSize: 24
                             };
-                            const renderer = create(<Chart width={chartWidth} height={chartHeight} series={series}>
-                                <Component />
-                            </Chart>);
+                            const renderer = create(
+                                <Chart width={chartWidth} height={chartHeight} series={series}>
+                                    <Component />
+                                </Chart>
+                            );
                             delay();
                             const path = renderer.root.findAll(deepestTagSelector)[0];
-                            expect(path.props['style']).toEqual(expect.objectContaining({
-                                fontSize: 24,
-                                stroke: '#f0f',
-                                fill: 'red'
-                            }));
+                            expect(path.props['style']).toEqual(
+                                expect.objectContaining({
+                                    fontSize: 24,
+                                    stroke: '#f0f',
+                                    fill: 'red'
+                                })
+                            );
                         });
                     });
                 });
             }
 
             it('should have no default value', () => {
-                const renderer = create(<Chart width={chartWidth} height={chartHeight}><Component /></Chart>);
+                const renderer = create(
+                    <Chart width={chartWidth} height={chartHeight}>
+                        <Component />
+                    </Chart>
+                );
                 expect(renderer.root.findByType(Component).props['series']).toBeUndefined();
             });
 
@@ -230,12 +251,13 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
         });
 
         describe('should support seriesIndex property', () => {
-
             it('as a number', () => {
-                const renderer = create(<Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
-                    <Component className='chart' seriesIndex={1} />
-                    <Component className='chart2' seriesIndex={2} />
-                </Chart>);
+                const renderer = create(
+                    <Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
+                        <Component className='chart' seriesIndex={1} />
+                        <Component className='chart2' seriesIndex={2} />
+                    </Chart>
+                );
                 delay();
                 const list = renderer.root.findAllByType(Component);
                 expect(renderer.root.findAll(chartSeriesSelector).length).toEqual(1);
@@ -245,9 +267,11 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
             });
 
             it('as an array of numbers', () => {
-                const renderer = create(<Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
-                    <Component className='chart' seriesIndex={[0, 2]} />
-                </Chart>);
+                const renderer = create(
+                    <Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
+                        <Component className='chart' seriesIndex={[0, 2]} />
+                    </Chart>
+                );
                 delay();
                 expect(renderer.root.findAll(chartSeriesSelector).length).toEqual(2);
                 const instance = renderer.root.findByType(Component);
@@ -256,28 +280,34 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
             });
 
             it('as a function that filters series property', () => {
-                const renderer = create(<Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
-                    <Component className='chart' seriesIndex={(series, seriesIndex) => seriesIndex > 1} />
-                </Chart>);
+                const renderer = create(
+                    <Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
+                        <Component className='chart' seriesIndex={(series, seriesIndex) => seriesIndex > 1} />
+                    </Chart>
+                );
                 delay();
                 expect(renderer.root.findAll(chartSeriesSelector).length).toEqual(1);
                 expect(renderer.root.findByType(Component).props['series'][0].data).toEqual(seriesObjects3x5[2].data);
             });
 
             it('should have no default value', () => {
-                const renderer = create(<Chart width={chartWidth} height={chartHeight}><Component /></Chart>);
+                const renderer = create(
+                    <Chart width={chartWidth} height={chartHeight}>
+                        <Component />
+                    </Chart>
+                );
                 delay();
                 expect(renderer.root.findByType(Component).props['seriesIndex']).toBeUndefined();
             });
-
         });
 
         describe('should support className property', () => {
-
             it('should render proper class names', () => {
-                const renderer = create(<Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
-                    <Component className='chart' />
-                </Chart>);
+                const renderer = create(
+                    <Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
+                        <Component className='chart' />
+                    </Chart>
+                );
                 delay();
                 const chart = renderer.root.findAll(testSelector('g.chart'));
                 expect(chart.length).toEqual(1);
@@ -298,36 +328,44 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
             });
 
             it('should have no default value', () => {
-                const renderer = create(<Chart width={chartWidth} height={chartHeight}><Component /></Chart>);
+                const renderer = create(
+                    <Chart width={chartWidth} height={chartHeight}>
+                        <Component />
+                    </Chart>
+                );
                 expect(renderer.root.findByType(Component).props['className']).toBeUndefined();
             });
-
         });
 
         describe('should support style property', () => {
-
             it('should render style in the root element', () => {
-                const renderer = create(<Chart width={chartWidth} height={chartHeight}>
-                    <Component className='chart' style={{fill: 'red'}} />
-                </Chart>);
+                const renderer = create(
+                    <Chart width={chartWidth} height={chartHeight}>
+                        <Component className='chart' style={{fill: 'red'}} />
+                    </Chart>
+                );
                 delay();
                 const root = renderer.root.find(testSelector('g.chart'));
                 expect(root.props['style'].fill).toEqual('red');
             });
 
             it('should have no default value', () => {
-                const renderer = create(<Chart width={chartWidth} height={chartHeight}><Component /></Chart>);
+                const renderer = create(
+                    <Chart width={chartWidth} height={chartHeight}>
+                        <Component />
+                    </Chart>
+                );
                 expect(renderer.root.findByType(Component).props['style']).toBeUndefined();
             });
-
         });
 
         describe('should support colors property', () => {
-
             it('can be name of predefined color schema', () => {
-                const renderer = create(<Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
-                    <Component className='chart' colors='category10' />
-                </Chart>);
+                const renderer = create(
+                    <Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
+                        <Component className='chart' colors='category10' />
+                    </Chart>
+                );
                 delay();
                 const paths = renderer.root.findAll(deepestTagSelector);
                 const colors = scaleOrdinal(schemeCategory10).domain(range(3).map(String));
@@ -336,9 +374,11 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
             });
 
             it('can be array', () => {
-                const renderer = create(<Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
-                    <Component className='chart' colors={['red', 'green', 'blue']} />
-                </Chart>);
+                const renderer = create(
+                    <Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
+                        <Component className='chart' colors={['red', 'green', 'blue']} />
+                    </Chart>
+                );
                 delay();
                 const paths = renderer.root.findAll(deepestTagSelector);
                 const colors = scaleOrdinal(['red', 'green', 'blue']).domain(range(3).map(String));
@@ -347,33 +387,38 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
             });
 
             it('can be function or d3 scale', () => {
-                const renderer = create(<Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
-                    <Component className='chart' colors={seriesIndex => '#fff00' + seriesIndex} />
-                </Chart>);
+                const renderer = create(
+                    <Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
+                        <Component className='chart' colors={seriesIndex => '#fff00' + seriesIndex} />
+                    </Chart>
+                );
                 delay();
                 const paths = renderer.root.findAll(deepestTagSelector);
                 expect(paths[0].props[options.colorProperty]).toEqual('#fff000');
                 expect(paths[paths.length - 1].props[options.colorProperty]).toEqual('#fff002');
             });
-
         });
 
         describe('should support opacity property', () => {
-
             it('should apply opacity attribute to the root element', () => {
-                const renderer = create(<Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
-                    <Component className='chart' opacity={0.9} />
-                </Chart>);
+                const renderer = create(
+                    <Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
+                        <Component className='chart' opacity={0.9} />
+                    </Chart>
+                );
                 delay();
                 const root = renderer.root.find(testSelector('g.chart'));
                 expect(root.props['opacity']).toEqual(0.9);
             });
 
             it('should have no default value', () => {
-                const renderer = create(<Chart width={chartWidth} height={chartHeight}><Component /></Chart>);
+                const renderer = create(
+                    <Chart width={chartWidth} height={chartHeight}>
+                        <Component />
+                    </Chart>
+                );
                 expect(renderer.root.findByType(Component).props['opacity']).toBeUndefined();
             });
-
         });
 
         visibleProps(Component, {
@@ -401,11 +446,12 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
         });
 
         describe('should receive some properties from the parent', () => {
-
             it('layerWidth and layerHeight', () => {
-                const renderer = create(<Chart width={chartWidth + 23} height={chartHeight * 3}>
-                    <Component />
-                </Chart>);
+                const renderer = create(
+                    <Chart width={chartWidth + 23} height={chartHeight * 3}>
+                        <Component />
+                    </Chart>
+                );
                 const chart = renderer.root.findByType(Component);
                 expect(chart.props['layerWidth']).toEqual(chartWidth + 23);
                 expect(chart.props['layerHeight']).toEqual(chartHeight * 3);
@@ -415,9 +461,11 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
                 const minY = Math.min(...seriesNumbers3x5.map(series => Math.min.apply(null, series.data)));
                 const maxY = Math.max(...seriesNumbers3x5.map(series => Math.max.apply(null, series.data)));
 
-                const renderer = create(<Chart width={chartWidth} height={chartHeight} series={seriesNumbers3x5}>
-                    <Component />
-                </Chart>);
+                const renderer = create(
+                    <Chart width={chartWidth} height={chartHeight} series={seriesNumbers3x5}>
+                        <Component />
+                    </Chart>
+                );
                 const chart = renderer.root.findByType(Component);
                 expect(chart.props['minX']).toEqual(0);
                 expect(chart.props['maxX']).toEqual(4);
@@ -426,33 +474,37 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
             });
 
             it('scaleX and scaleY', () => {
-                const renderer = create(<Chart width={chartWidth} height={chartHeight}>
-                    <Component />
-                </Chart>);
+                const renderer = create(
+                    <Chart width={chartWidth} height={chartHeight}>
+                        <Component />
+                    </Chart>
+                );
                 const chart = renderer.root.findByType(Component);
                 expect(chart.props['scaleX'].direction).toEqual(expect.any(Number));
                 expect(chart.props['scaleX'].factory).toEqual(expect.any(Function));
                 expect(chart.props['scaleY'].direction).toEqual(expect.any(Number));
                 expect(chart.props['scaleY'].factory).toEqual(expect.any(Function));
             });
-
         });
 
         it('should have no children', () => {
-            const renderer1 = create(<Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
-                <Component />
-            </Chart>);
-            const renderer2 = create(<Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
-                <Component>
-                    <g>
-                        <text />
-                    </g>
-                </Component>
-            </Chart>);
+            const renderer1 = create(
+                <Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
+                    <Component />
+                </Chart>
+            );
+            const renderer2 = create(
+                <Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
+                    <Component>
+                        <g>
+                            <text />
+                        </g>
+                    </Component>
+                </Chart>
+            );
             delay();
             expect(renderer1.toJSON()).toEqual(renderer2.toJSON());
         });
-
     });
 
     function checkNormalizedSeries(series, seriesCount, pointsCount): boolean {
@@ -467,5 +519,4 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
         });
         return true;
     }
-
 }

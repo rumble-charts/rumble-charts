@@ -20,6 +20,11 @@ React components for building composable and flexible charts to visualize your d
 
 It's based on D3.js under the hood, but most of the time you will not feel that.
 
+## Requirements
+
+- **React** 18 or 19 (`react` and `react-dom` are peer dependencies)
+- **Node.js** 22+ — only to build the project itself; the published package has no Node requirement
+
 ## Real-world examples
 
 ![Pie Charts](./docs/images/05.png)
@@ -48,10 +53,14 @@ npm install --save rumble-charts
 
 ### CDN
 
-```html
+The UMD bundle is self-contained apart from React, which must be loaded first:
 
+```html
+<script src='https://unpkg.com/react@19/umd/react.production.min.js'></script>
 <script src='https://unpkg.com/rumble-charts/umd/rumble-charts.min.js'></script>
 ```
+
+Everything is exposed on the `RumbleCharts` global.
 
 ## Usage
 
@@ -68,6 +77,13 @@ import {
   // helpers
   helpers, DropShadow, Gradient
 } from 'rumble-charts';
+```
+
+The package ships ES modules, CommonJS and TypeScript types, so named imports
+tree-shake. Helpers can also be deep-imported on their own:
+
+```javascript
+import {normalizeSeries, transform} from 'rumble-charts/helpers';
 ```
 
 And use:
@@ -91,6 +107,17 @@ const series = [{
 Result:
 
 ![Combined Chart](./docs/images/08.png)
+
+## Development
+
+```bash
+npm ci          # install
+npm test        # vitest + coverage
+npm run lint    # biome (lint + format check)
+npm run typecheck
+npm run build   # es/ cjs/ umd/ types/
+npm start       # storybook + playroom
+```
 
 ## [Changelog](CHANGELOG.md)
 

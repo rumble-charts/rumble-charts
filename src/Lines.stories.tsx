@@ -1,4 +1,4 @@
-import type {ComponentStory, ComponentMeta} from '@storybook/react';
+import type {StoryFn, Meta} from '@storybook/react';
 import type {LinesProps} from './Lines';
 
 import React from 'react';
@@ -12,17 +12,21 @@ import {Lines} from './Lines';
 export default {
     title: 'Components/Graphics/Lines',
     component: Lines
-} as ComponentMeta<typeof Lines>;
+} as Meta<typeof Lines>;
 
-const series = [{
-    data: [1, 2, 3]
-}, {
-    data: [5, 7, 11]
-}, {
-    data: [13, 17, 19]
-}];
+const series = [
+    {
+        data: [1, 2, 3]
+    },
+    {
+        data: [5, 7, 11]
+    },
+    {
+        data: [13, 17, 19]
+    }
+];
 
-const Template: ComponentStory<typeof Lines> = ({series, minY, scaleX, scaleY, ...args}: LinesProps) => (
+const Template: StoryFn<typeof Lines> = ({series, minY, scaleX, scaleY, ...args}: LinesProps) => (
     <Chart width={600} height={300} series={series} minY={minY} scaleX={scaleX} scaleY={scaleY}>
         <Lines {...args} />
     </Chart>
@@ -35,17 +39,16 @@ Story1.args = {
     minY: 0
 };
 
-
 export const Story2 = Template.bind({});
 Story2.storyName = 'using scaleX and scaleY';
 Story2.args = {
     series: series,
     minY: 0,
     scaleX: {paddingStart: 0, paddingEnd: 0},
-    scaleY: {paddingTop: 10},
+    scaleY: {paddingTop: 10}
 };
 
-export const Story3: ComponentStory<typeof Lines> = ({series, minY, scaleX, scaleY, ...args}: LinesProps) => (
+export const Story3: StoryFn<typeof Lines> = ({series, minY, scaleX, scaleY, ...args}: LinesProps) => (
     <Chart width={600} height={300} series={series} minY={minY} scaleX={scaleX} scaleY={scaleY}>
         <Transform method='stack'>
             <Lines {...args} />
@@ -58,10 +61,10 @@ Story3.args = {
     minY: 0,
     scaleX: {paddingStart: 0, paddingEnd: 0},
     scaleY: {paddingTop: 10},
-    asAreas: true,
+    asAreas: true
 };
 
-export const Story4: ComponentStory<typeof Lines> = ({series, minY, scaleX, scaleY, ...args}: LinesProps) => (
+export const Story4: StoryFn<typeof Lines> = ({series, minY, scaleX, scaleY, ...args}: LinesProps) => (
     <Chart width={600} height={300} series={series} minY={minY} scaleX={scaleX} scaleY={scaleY}>
         <Layer height='80%' width='90%' seriesIndex={[2, 1, 0]}>
             <Lines {...args} />
@@ -82,5 +85,5 @@ Story4.args = {
     minY: 0,
     scaleX: {paddingStart: 0, paddingEnd: 0},
     scaleY: {paddingTop: 10},
-    asAreas: true,
+    asAreas: true
 };

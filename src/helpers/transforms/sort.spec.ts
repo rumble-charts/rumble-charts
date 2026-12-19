@@ -2,13 +2,33 @@ import {normalizeSeries} from '../normalizeSeries';
 import {sort} from './sort';
 
 const initSeries = [
-    {data: [{x: 0, y: 1}, {x: 1, y: 2}, {x: 2, y: 3}, {x: 3, y: 4}]},
-    {data: [{x: 0, y: 2}, {x: 1, y: 3}, {x: 2, y: 4}, {x: 3, y: 1}]},
-    {data: [{x: 0, y: 4}, {x: 1, y: 3}, {x: 2, y: 2}, {x: 3, y: 1}]}
+    {
+        data: [
+            {x: 0, y: 1},
+            {x: 1, y: 2},
+            {x: 2, y: 3},
+            {x: 3, y: 4}
+        ]
+    },
+    {
+        data: [
+            {x: 0, y: 2},
+            {x: 1, y: 3},
+            {x: 2, y: 4},
+            {x: 3, y: 1}
+        ]
+    },
+    {
+        data: [
+            {x: 0, y: 4},
+            {x: 1, y: 3},
+            {x: 2, y: 2},
+            {x: 3, y: 1}
+        ]
+    }
 ];
 
 describe('Transform sort', () => {
-
     it('should sort by y values', () => {
         const {series} = sort(normalizeSeries({series: initSeries}));
         expect(series?.[1].data).toEqual([
@@ -42,5 +62,4 @@ describe('Transform sort', () => {
             {realX: 3, y: 1, x: 0}
         ]);
     });
-
 });

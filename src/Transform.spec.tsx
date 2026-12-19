@@ -1,7 +1,7 @@
 import type {NormalizedSeriesProps, TransformMethod} from './types';
 
 import React from 'react';
-import {create} from 'react-test-renderer';
+import {create} from './specs/renderer';
 
 import {Chart} from './Chart';
 import {Transform} from './Transform';
@@ -16,13 +16,14 @@ const Container = ({children}: NormalizedSeriesProps) => <g>{children}</g>;
 const Graphics = () => <span />;
 
 describe('Transform', () => {
-
     it('should render g element with className', () => {
-        const renderer = create(<Chart width={chartWidth} height={chartHeight} series={series}>
-            <Transform className='transform' method='reverse'>
-                <Graphics />
-            </Transform>
-        </Chart>);
+        const renderer = create(
+            <Chart width={chartWidth} height={chartHeight} series={series}>
+                <Transform className='transform' method='reverse'>
+                    <Graphics />
+                </Transform>
+            </Chart>
+        );
 
         const elements = renderer.root.findAllByType('g');
         expect(elements.length).toEqual(1);
@@ -38,13 +39,13 @@ describe('Transform', () => {
             })
         ];
 
-        const renderer = create(<Chart
-            width={chartWidth} height={chartHeight}
-            series={series}>
-            <Transform width='50%' height='50%' method={transformations}>
-                <Graphics />
-            </Transform>
-        </Chart>);
+        const renderer = create(
+            <Chart width={chartWidth} height={chartHeight} series={series}>
+                <Transform width='50%' height='50%' method={transformations}>
+                    <Graphics />
+                </Transform>
+            </Chart>
+        );
 
         const graphics = renderer.root.findByType(Graphics);
         const resultedSeries = graphics.props.series;
@@ -54,17 +55,18 @@ describe('Transform', () => {
     });
 
     it('should work with a tag between', () => {
-        const renderer = create(<Chart width={chartWidth} height={chartHeight}>
-            <Container>
-                <Transform width='50%' height='50%' method={[({series}) => ({series})]} series={series}>
-                    <Graphics />
-                </Transform>
-            </Container>
-        </Chart>);
+        const renderer = create(
+            <Chart width={chartWidth} height={chartHeight}>
+                <Container>
+                    <Transform width='50%' height='50%' method={[({series}) => ({series})]} series={series}>
+                        <Graphics />
+                    </Transform>
+                </Container>
+            </Chart>
+        );
 
         const graphics = renderer.root.findByType(Graphics);
         const resultedSeries = graphics.props.series;
         expect(resultedSeries).toEqual(series);
     });
-
 });

@@ -1,4 +1,4 @@
-import type {ComponentMeta, ComponentStory} from '@storybook/react';
+import type {Meta, StoryFn} from '@storybook/react';
 import type {AnimateProps} from './Animate';
 
 import React, {useState} from 'react';
@@ -14,22 +14,17 @@ export default {
             options: Object.keys(eases)
         }
     }
-} as ComponentMeta<typeof Animate>;
+} as Meta<typeof Animate>;
 
 const generateSeries = () => generateRandomSeries(3, 7, {type: 'number', max: 100, float: true});
 
-export const Story1: ComponentStory<typeof Animate> = ({...args}: AnimateProps) => {
+export const Story1: StoryFn<typeof Animate> = ({...args}: AnimateProps) => {
     const [series, setSeries] = useState(generateSeries);
     return (
-        <Chart
-            onClick={() => setSeries(generateSeries())}
-            width={600} height={400} series={series} minY={0} maxY={100}>
+        <Chart onClick={() => setSeries(generateSeries())} width={600} height={400} series={series} minY={0} maxY={100}>
             <Layer width='90%' height='90%' position='middle center'>
                 <Animate {...args}>
-                    <Bars
-                        groupPadding='2.5%'
-                        innerPadding='0.25%'
-                    />
+                    <Bars groupPadding='2.5%' innerPadding='0.25%' />
                 </Animate>
             </Layer>
         </Chart>
@@ -39,16 +34,22 @@ Story1.storyName = 'default';
 Story1.args = {
     duration: 250,
     logFPS: true,
-    interpolateProps: ['series'],
+    interpolateProps: ['series']
 };
 
-export const Story2: ComponentStory<typeof Animate> = ({...args}: AnimateProps) => {
+export const Story2: StoryFn<typeof Animate> = ({...args}: AnimateProps) => {
     const [series, setSeries] = useState(generateSeries);
     return (
         <Chart
             onClick={() => setSeries(generateSeries())}
-            width='100%' height='100%'
-            layerWidth={600} layerHeight={400} series={series} minY={0} maxY={100}>
+            width='100%'
+            height='100%'
+            layerWidth={600}
+            layerHeight={400}
+            series={series}
+            minY={0}
+            maxY={100}
+        >
             <Layer width='90%' height='90%' position='middle center'>
                 <Animate {...args}>
                     <Ticks
@@ -78,10 +79,7 @@ export const Story2: ComponentStory<typeof Animate> = ({...args}: AnimateProps) 
                         }}
                         labelAttributes={{y: 3}}
                     />
-                    <Bars
-                        groupPadding='2%'
-                        innerPadding='0.5%'
-                    />
+                    <Bars groupPadding='2%' innerPadding='0.5%' />
                     <Lines />
                     <Dots />
                     <Labels
@@ -101,5 +99,5 @@ Story2.args = {
     duration: 1000,
     ease: 'elastic',
     logFPS: true,
-    interpolateProps: ['series', 'maxY'],
+    interpolateProps: ['series', 'maxY']
 };
