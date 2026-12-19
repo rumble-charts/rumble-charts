@@ -1,6 +1,6 @@
 import type {Point} from './types';
 
-import React from 'react';
+import React, {StrictMode} from 'react';
 import {create, act} from './specs/renderer';
 
 import {Animate} from './Animate';
@@ -160,6 +160,36 @@ describe('Animate', () => {
         expect(onStart).toHaveBeenCalledTimes(1);
         expect(onEnd).not.toHaveBeenCalledTimes(1);
         expect(onCancel).toHaveBeenCalledTimes(1);
+    });
+
+    it('should start a single animation under StrictMode', () => {
+        const onStart = vi.fn();
+        const onEnd = vi.fn();
+        const onCancel = vi.fn();
+
+        const element = (series: typeof series1) => (
+            <StrictMode>
+                <Animate series={series} onStart={onStart} onEnd={onEnd} onCancel={onCancel} duration={200}>
+                    <Graphics />
+                </Animate>
+            </StrictMode>
+        );
+
+        const renderer = create(element(series1));
+
+        expect(onStart).not.toHaveBeenCalled();
+        expect(renderer.root.findByType(Graphics).props.series).toEqual(series1);
+
+        renderer.update(element(series2));
+
+        act(() => {
+            vi.advanceTimersByTime(250);
+        });
+
+        expect(renderer.root.findByType(Graphics).props.series).toEqual(series2);
+        expect(onStart).toHaveBeenCalledTimes(1);
+        expect(onEnd).toHaveBeenCalledTimes(1);
+        expect(onCancel).not.toHaveBeenCalled();
     });
 
     it('should interpolate series points from numbers to objects', () => {

@@ -48,20 +48,20 @@
     "deploy:docs": "npm run build && npm run docs && gh-pages -d storybook -r git@github.com:rumble-charts/rumble-charts.github.io.git -b master",
     "docs": "npm run docs:clear && npm run docs:storybook && npm run docs:playroom && npm run docs:types",
     "docs:clear": "rimraf ./storybook",
-    "docs:playroom": "node scripts/playroom.mjs build",
+    "docs:playroom": "node scripts/run-with-legacy-typescript.mjs playroom build",
     "docs:storybook": "storybook build -o storybook",
-    "docs:types": "npx -y -p typescript@6.0.3 -p typedoc@0.28.20 typedoc",
-    "lint": "biome check",
+    "docs:types": "node scripts/run-with-legacy-typescript.mjs typedoc",
+    "lint": "biome check && eslint --max-warnings 0",
     "prepare": "husky",
     "release:major": "npm run all && npm version major && npm publish",
     "release:minor": "npm run all && npm version minor && npm publish",
     "release:patch": "npm run all && npm version patch && npm publish",
     "start": "concurrently \"npm run start:storybook\" \"npm run start:playroom\"",
-    "start:playroom": "node scripts/playroom.mjs start",
+    "start:playroom": "node scripts/run-with-legacy-typescript.mjs playroom start",
     "start:storybook": "storybook dev -p 6006",
     "test": "vitest run",
     "version": "conventional-changelog -p angular -i CHANGELOG.md -s && git add CHANGELOG.md",
-    "lint:fix": "biome check --write",
+    "lint:fix": "biome check --write && eslint --max-warnings 0 --fix",
     "test:watch": "vitest",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
@@ -98,6 +98,10 @@
   },
   "homepage": "https://rumble-charts.github.io/",
   "devDependencies": {
+    "@babel/core": "^7.29.21",
+    "@babel/eslint-parser": "^7.29.20",
+    "@babel/plugin-syntax-jsx": "^7.29.17",
+    "@babel/preset-typescript": "^7.29.17",
     "@biomejs/biome": "^2.6.11",
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
@@ -119,6 +123,8 @@
     "@vitest/coverage-istanbul": "^5.1.2",
     "concurrently": "^10.1.0",
     "conventional-changelog-cli": "^5.0.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "gh-pages": "^6.3.0",
     "happy-dom": "^21.0.4",
     "husky": "^9.1.7",
@@ -129,7 +135,9 @@
     "storybook": "^11.0.7",
     "storybook-addon-playroom": "^9.0.0",
     "tslib": "^2.9.1",
+    "typedoc": "^0.28.20",
     "typescript": "~7.1.2",
+    "typescript-6": "npm:typescript@^6.0.3",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"
   },
@@ -152,5 +160,13 @@
     "@parcel/watcher@2.6.0": true,
     "fsevents@2.3.3": true,
     "@biomejs/biome@2.6.11": true
+  },
+  "overrides": {
+    "typedoc": {
+      "typescript": "$typescript"
+    },
+    "react-docgen-typescript": {
+      "typescript": "$typescript"
+    }
   }
 }

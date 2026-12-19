@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useRef} from 'react';
 import type {Meta, StoryFn} from '@storybook/react';
 import Filters from '../docs/examples/filters';
 
@@ -23,6 +23,13 @@ const series3 = [
         data: [10, 11, 12, 13, 12, 12, 15, 16, 15, 17, 18, 20]
     }
 ];
+
+type Hovered = {
+    circle: SVGCircleElement;
+    label: SVGTextElement | null;
+    radius: string | null;
+    opacity: string;
+};
 
 export default {
     title: 'Components/Chart',
@@ -67,9 +74,12 @@ Story2.args = {
 };
 
 export const Story3: StoryFn<ChartProps> = args => {
-    let hovered = null;
+    // A ref, not a local: the handlers below run after the render that created them, and a local
+    // would be gone by then (`react-hooks/immutability`).
+    const hoveredRef = useRef<Hovered>(null);
 
     function hideHovered() {
+        const hovered = hoveredRef.current;
         if (hovered?.circle) {
             hovered.circle.setAttribute('r', hovered.radius);
             hovered.circle.style.fillOpacity = hovered.opacity;
@@ -91,7 +101,7 @@ export const Story3: StoryFn<ChartProps> = args => {
         }
         hideHovered();
         const label = document.querySelector(`.labels-label-${seriesIndex}-${pointIndex}`) as SVGTextElement;
-        hovered = {circle, label, radius: circle.getAttribute('r'), opacity: circle.style.fillOpacity};
+        hoveredRef.current = {circle, label, radius: circle.getAttribute('r'), opacity: circle.style.fillOpacity};
         circle.setAttribute('r', '5');
         circle.style.fillOpacity = '1';
         if (label) {

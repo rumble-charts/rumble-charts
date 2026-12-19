@@ -4,8 +4,9 @@ module.exports = {
 
     // Static prop hints are derived from the library sources only - the default glob
     // would also pick up the spec and story files and offer their local stubs as
-    // components. `npm run docs:playroom` goes through `scripts/playroom.mjs`, which is
-    // what makes the docgen work at all under TypeScript 7.
+    // components. `npm run docs:playroom` goes through
+    // `scripts/run-with-legacy-typescript.mjs`, which is what makes the docgen work at all
+    // under TypeScript 7.
     typeScriptFiles: ['src/**/*.{ts,tsx}', '!src/**/*.spec.{ts,tsx}', '!src/**/*.stories.tsx', '!src/specs/**'],
 
     title: 'Rumble Charts Playroom',

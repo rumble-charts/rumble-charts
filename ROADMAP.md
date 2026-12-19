@@ -1,5 +1,31 @@
 # Road map
 
+What we want `rumble-charts` to be able to draw, and how we want it to feel to use. Engineering
+chores and known technical debt live in [TODO.md](TODO.md).
+
+## Now
+
+- **Finish the documentation.** Storybook covers the components; the guides, examples and recipes
+  are still thin. See "Docs still to write" in [TODO.md](TODO.md).
+- **Improve the components we already have.** `Animate` needs an initial state and a start delay,
+  `Pies` and `Ticks` need more control over labels and layout.
+
+## Next
+
+- **Ready-to-use charts.** A `<LineChart>` / `<BarChart>` / `<PieChart>` layer for people who want
+  a chart rather than a chart toolkit, plus the usual composites: histogram, scatter plot, stock
+  chart.
+- **Interactive components.** `Tooltip`, `Legend`, `Locator`, `Zoom` and `Navigator`, built on the
+  same declarative wrapper model as `Handlers`.
+- **More graphics.** `Candlesticks`, `Geo`, and a `RadarAxis` to go with the existing radial
+  components.
+
+## Later
+
+- **Morphing between graphics types**, so a `<Pies>` can become `<Bars>` and back without the chart
+  being torn down and rebuilt.
+- **React ART support**, as an alternative to the SVG renderer.
+
 ## Done
 
 - [x] Write unit tests for graphics components
@@ -13,27 +39,4 @@
 - [x] Refactor, move to Typescript and functional components
 - [x] Update to React 19 and modernise the toolchain (Vite, Vitest, Biome, TypeScript 7, Storybook 11)
 - [x] Replace the deprecated `react-test-renderer` with `@testing-library/react`
-
-## Known issues / deferred
-
-- [ ] **TypeScript 7 broke every tool that uses the legacy compiler API.** The `typescript` package
-  now exports only `{version, versionMajorMinor}`; `ts.SyntaxKind`, `ts.createProgram` and friends
-  moved to a new `typescript/ast` surface. Consequences:
-  - `npm run docs:types` runs TypeDoc through `npx` against a pinned TypeScript 6.
-  - Playroom's `react-docgen-typescript` runs against the copy of TypeScript 6 that npm keeps
-    under `node_modules/playroom`, through the resolve hook in `scripts/playroom.mjs`.
-
-    Both can be reverted once TypeDoc and `react-docgen-typescript` support TypeScript 7.
-- [ ] **Adopt the React Compiler lint rules.** `eslint-plugin-react-hooks` v7 ships them and the
-  codebase does not satisfy them yet — chiefly `Animate.tsx`, which writes refs during render.
-- [ ] **`Animate.tsx` is not safe under concurrent rendering.** It assigns `prevPropsRef.current`
-  during render and keys `useMemo`/`useEffect` on mutable refs. It works today, but it relies on
-  render timing that StrictMode double-invocation and concurrent rendering do not guarantee.
-- [ ] **`d3-cloud` is pinned to 1.x.** 2.x is ESM-only (`"type": "module"`, no `require` condition),
-  which would break CommonJS consumers of the `cjs/` build.
-- [ ] Support React ART
-- [ ] Support morphing between graphics types (Pies <=> Bars)
-- [ ] New graphic components (e.g. Geo, Candlesticks, RadarAxis (for radar charts))
-- [ ] New interactive components (e.g. Tooltip, Legend, Locator, Zoom, Navigator)
-- [ ] Number of ready-to-use charts (Line/Bar/PieChart, Histogram/ScatterPlot/etc, stock charts)
-- [ ] Improve current components (Animate (initial state, delay), Pies, Ticks etc)
+- [x] Adopt the React Compiler lint rules and make `Animate` safe under concurrent rendering

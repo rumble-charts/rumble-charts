@@ -61,38 +61,40 @@ export function Bars(props: BarsProps): ReactElement {
     const _y0 = y(0);
     const color = colorFunc(colors);
 
-    // `value()` hands the whole `props` to user callbacks, so Biome asks for `props` itself. But
-    // `props` gets a fresh identity on every render, which would turn these memos into plain calls.
-    // Only the listed props change the result.
+    const seriesCount = (props.series || []).length;
+
+    // `value()` hands the whole `props` to user callbacks, so both linters ask for `props` itself.
+    // But `props` gets a fresh identity on every render, which would turn these memos into plain
+    // calls. Only the listed props change the result.
     // biome-ignore lint/correctness/useExhaustiveDependencies: `props` identity changes every render
-    const {innerPadding, groupPadding} = useMemo(() => {
-        const {innerPadding = 0, groupPadding = 0} = props;
-        return {
-            innerPadding: normalizeNumber(value(innerPadding, props), props.layerWidth),
-            groupPadding: normalizeNumber(value(groupPadding, props), props.layerWidth)
-        };
-    }, [props.innerPadding, props.groupPadding, props.layerWidth]);
+    const {innerPadding, groupPadding} = useMemo(
+        () => {
+            const {innerPadding = 0, groupPadding = 0} = props;
+            return {
+                innerPadding: normalizeNumber(value(innerPadding, props), props.layerWidth),
+                groupPadding: normalizeNumber(value(groupPadding, props), props.layerWidth)
+            };
+        },
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- see above
+        [props.innerPadding, props.groupPadding, props.layerWidth]
+    );
 
     // biome-ignore lint/correctness/useExhaustiveDependencies: `props` identity changes every render
-    const barWidth = useMemo(() => {
-        if (props.barWidth) {
-            return normalizeNumber(value(props.barWidth, props), props.layerWidth);
-        } else {
-            if (props.combined) {
-                return baseWidth - innerPadding;
+    const barWidth = useMemo(
+        () => {
+            if (props.barWidth) {
+                return normalizeNumber(value(props.barWidth, props), props.layerWidth);
             } else {
-                return (baseWidth - groupPadding) / (props.series || []).length - innerPadding;
+                if (props.combined) {
+                    return baseWidth - innerPadding;
+                } else {
+                    return (baseWidth - groupPadding) / seriesCount - innerPadding;
+                }
             }
-        }
-    }, [
-        props.barWidth,
-        props.layerWidth,
-        innerPadding,
-        groupPadding,
-        props.combined,
-        (props.series || []).length,
-        baseWidth
-    ]);
+        },
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- see above
+        [props.barWidth, props.layerWidth, innerPadding, groupPadding, props.combined, seriesCount, baseWidth]
+    );
 
     const renderBar = (x, y, width, height, seriesIndex, pointIndex, point) => {
         const series = props.series[seriesIndex];

@@ -1,11 +1,12 @@
 import type {ReactElement, ReactNode} from 'react';
+import type {Timer} from 'd3-timer';
 import type {CommonProps} from './types';
 
-import React, {useEffect, useMemo, useRef, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {timer} from 'd3-timer';
 import {interpolate as d3Interpolate} from 'd3-interpolate';
 
-import {eases, isFunction, isString, isUndefined, normalizeSeries, omitBy, pick, proxyChildren} from './helpers';
+import {eases, isFunction, isString, isUndefined, normalizeSeries, omit, omitBy, pick, proxyChildren} from './helpers';
 
 export type AnimateProps = {
     interpolateProps?: Array<keyof CommonProps>;
@@ -21,6 +22,52 @@ export type AnimateProps = {
 } & CommonProps;
 
 /**
+ * The props that drive the animation itself, as opposed to the data props handed down to the
+ * children. Everything else is diffed on every update to decide whether to (re)start a transition.
+ */
+const animationProps: Array<keyof AnimateProps> = [
+    'interpolateProps',
+    'duration',
+    'logFPS',
+    'ease',
+    'tag',
+    'onStart',
+    'onEnd',
+    'onCancel'
+];
+
+/**
+ * Module scope on purpose: used as a `useEffect` dependency, so it has to keep its identity
+ * between renders.
+ */
+const defaultInterpolateProps: Array<keyof CommonProps> = [
+    'series',
+    'maxX',
+    'maxY',
+    'minX',
+    'minY',
+    'layerWidth',
+    'layerHeight'
+];
+
+type DataProps = Record<string, any>;
+
+/**
+ * Shallow diff of the data props, or `null` when none of them changed.
+ */
+function changedProps(prevProps: DataProps, nextProps: DataProps): DataProps | null {
+    const changed: DataProps = {};
+    let hasChanges = false;
+    for (const propName of Object.keys(nextProps)) {
+        if (nextProps[propName] !== prevProps[propName]) {
+            changed[propName] = nextProps[propName];
+            hasChanges = true;
+        }
+    }
+    return hasChanges ? changed : null;
+}
+
+/**
  * Animates (actually interpolates) your `series` data. Very useful when you want to have
  * simple and nice transitions between data state.
  *
@@ -34,7 +81,7 @@ export type AnimateProps = {
  */
 export function Animate(props: AnimateProps): ReactElement {
     const {
-        interpolateProps = ['series', 'maxX', 'maxY', 'minX', 'minY', 'layerWidth', 'layerHeight'],
+        interpolateProps = defaultInterpolateProps,
         duration = 500,
         ease = 'linear',
         tag = 'g',
@@ -45,45 +92,44 @@ export function Animate(props: AnimateProps): ReactElement {
         ...pickProps
     } = props;
 
-    const [state, setState] = useState(() => ({
+    const [initialState] = useState<DataProps>(() => ({
         ...pickProps,
         ...normalizeSeries(pickProps)
     }));
+    const [state, setState] = useState(initialState);
 
-    const prevPropsRef = useRef<AnimateProps>(props);
+    // The state is only ever written by the timer below, so a ref can mirror it exactly. The
+    // transition needs the values it starts from, and reading `state` inside the effect would
+    // make it a dependency - which would restart the animation on every frame.
+    const animatedRef = useRef(initialState);
 
-    // The two hooks below are deliberately keyed on mutable refs rather than on their captures:
-    // the memo is a latch that recomputes only when `props` is a new object, and the effect must
-    // fire once per batch of changed props, not whenever any of them changes. Satisfying Biome
-    // here would either freeze the latch or restart the animation on every render.
-    // See ROADMAP.md, "Animate.tsx is not safe under concurrent rendering".
-    const newPropsRef = useRef<CommonProps | undefined>(undefined);
-    newPropsRef.current =
-        // biome-ignore lint/correctness/useExhaustiveDependencies: latch keyed on a mutable ref
-        useMemo(() => {
-            const newProps = Object.keys(pickProps).reduce(
-                (newProps, propName) => {
-                    if (pickProps[propName] !== prevPropsRef.current?.[propName]) {
-                        newProps[propName] = pickProps[propName];
-                    }
-                    return newProps;
-                },
-                {} as Record<string, any>
-            );
-            return Object.keys(newProps).length > 0 ? newProps : null;
-        }, [props !== prevPropsRef.current]) || newPropsRef.current;
+    // The props the last transition animated towards. Written inside the effect, never during
+    // render, so that it survives a double-invoked or discarded render.
+    const appliedPropsRef = useRef<DataProps>(omit(props, animationProps));
 
-    prevPropsRef.current = props;
+    // A transition cannot be torn down by the effect's own cleanup: the effect re-runs on every
+    // new `props` object, including the ones that change nothing, and that would cancel a
+    // transition still in flight. So the timer lives in a ref, and whoever supersedes it - the
+    // next transition or the unmount below - stops it.
+    const timerRef = useRef<Timer | null>(null);
+    const cancelRef = useRef<(() => void) | undefined>(undefined);
 
-    // biome-ignore lint/correctness/useExhaustiveDependencies: fires once per batch of changed props
     useEffect(() => {
-        const newProps = newPropsRef.current;
+        const nextProps = omit(props, animationProps);
+        const newProps = changedProps(appliedPropsRef.current, nextProps);
+        appliedPropsRef.current = nextProps;
         if (!newProps) {
             return;
         }
 
+        if (timerRef.current) {
+            timerRef.current.stop();
+            timerRef.current = null;
+            cancelRef.current?.();
+        }
+
         const interpolate = d3Interpolate(
-            pick(state, interpolateProps),
+            pick(animatedRef.current, interpolateProps),
             pick(
                 {
                     ...newProps,
@@ -95,36 +141,39 @@ export function Animate(props: AnimateProps): ReactElement {
 
         const easeFunc = isString(ease) ? eases[ease] : isFunction(ease) ? ease : eases.linear;
 
+        cancelRef.current = onCancel;
         onStart?.();
 
         let i = 0;
-        const _timer = timer(p => {
+        const _timer = timer(elapsed => {
             i++;
-            if (p >= duration) {
-                p = duration;
-                setState(state => ({
-                    ...state,
-                    ...interpolate(easeFunc(p / duration))
-                }));
+            const p = Math.min(elapsed, duration);
+            const nextState = {...animatedRef.current, ...interpolate(easeFunc(p / duration))};
+            animatedRef.current = nextState;
+            setState(nextState);
 
+            if (elapsed >= duration) {
+                _timer.stop();
+                timerRef.current = null;
                 onEnd?.();
                 if (logFPS) {
                     console.warn(`${i * (1000 / duration)}fps; ${i} frames in ${duration}ms`);
                 }
-                _timer.stop();
-            } else {
-                setState(state => ({
-                    ...state,
-                    ...interpolate(easeFunc(p / duration))
-                }));
             }
         });
+        timerRef.current = _timer;
+    }, [props, interpolateProps, duration, ease, logFPS, onStart, onEnd, onCancel]);
 
-        return () => {
-            onCancel?.();
-            _timer.stop();
-        };
-    }, [newPropsRef.current]);
+    useEffect(
+        () => () => {
+            if (timerRef.current) {
+                timerRef.current.stop();
+                timerRef.current = null;
+                cancelRef.current?.();
+            }
+        },
+        []
+    );
 
     return React.createElement(
         tag,

@@ -124,8 +124,8 @@ export function Handlers(props: HandlersProps): ReactElement {
     return (
         <g
             className={className}
-            onClick={onClick && handleMouseEvent.bind(null, onClick)}
-            onMouseMove={onMouseMove && handleMouseEvent.bind(null, onMouseMove)}
+            onClick={onClick && (event => handleMouseEvent(onClick, event))}
+            onMouseMove={onMouseMove && (event => handleMouseEvent(onMouseMove, event))}
             onMouseLeave={onMouseLeave}
         >
             <rect
