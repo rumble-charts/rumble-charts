@@ -113,7 +113,7 @@ Result:
 ```bash
 npm ci          # install
 npm test        # vitest + coverage
-npm run lint    # biome (lint + format check) + eslint (React Compiler rules)
+npm run lint    # biome (lint + format check + React Compiler rules)
 npm run typecheck
 npm run build   # es/ cjs/ umd/ types/
 npm start       # storybook + playroom

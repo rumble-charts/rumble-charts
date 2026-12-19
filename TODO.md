@@ -30,17 +30,15 @@
 - **`d3-cloud` is pinned to 1.x.** 2.x is ESM-only (`"type": "module"`, no `require` condition),
   which would break CommonJS consumers of the `cjs/` build.
 
-- **ESLint runs alongside Biome just for the React Compiler rules,** which Biome has no equivalent
-  of. `eslint.config.mjs` adds `eslint-plugin-react-hooks` v7 and nothing else. Two version
-  ceilings come with it, and both lift the day Biome ships those rules:
+- **The React Compiler rules come from a Biome nursery rule.** `useReactCompiler` runs the compiler
+  over `src/`, which is what `eslint-plugin-react-hooks` v7 used to do here - it replaced that
+  plugin, ESLint and the four `@babel/*` packages that only existed to parse for it. Nursery rules
+  are not stable, so a Biome bump can change its diagnostics; the two suppressions in `Bars.tsx`
+  are the only places that would notice.
 
-  - The parser is `@babel/eslint-parser`, not `typescript-eslint`, which peers on
-    `typescript <6.1.0` and would drag a second legacy compiler into the lint step. The rules need
-    a syntax tree, not type information, and Babel is what the plugin parses with internally.
-  - That caps ESLint at 9: `@babel/eslint-parser@7` hands ESLint 10 a scope manager it rejects
-    (`scopeManager.addGlobals is not a function`), and `@babel/eslint-parser@8` wants
-    `@babel/core@8` at the root, where it shadows the `@babel/core@7` that Playroom's `babel-loader`
-    shares with Playroom's own Babel 7 presets - which breaks `npm run docs:playroom`.
+  It anchors a diagnostic on the offending expression rather than on the `useMemo` call, so a memo
+  that needs silencing takes two comments - one for `useExhaustiveDependencies` above the hook, one
+  for `useReactCompiler` above the reference inside it.
 
 # Docs still to write
 

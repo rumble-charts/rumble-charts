@@ -52,6 +52,9 @@
       "correctness": {
         "useExhaustiveDependencies": "warn"
       },
+      "nursery": {
+        "useReactCompiler": "error"
+      },
       "a11y": {
         "noSvgWithoutTitle": "off",
         "noStaticElementInteractions": "off"
