@@ -61,7 +61,7 @@ export function styleProps(Component: React.FC<CommonProps>, options: Options = 
                                 className='chart'
                                 {...{
                                     [styleProperty]: ({series}) => ({
-                                        display: '1' + series.data[0].y + 'ms'
+                                        display: `1${series.data[0].y}ms`
                                     })
                                 }}
                             />
@@ -71,7 +71,7 @@ export function styleProps(Component: React.FC<CommonProps>, options: Options = 
                     const list = renderer.root.findAll(selector);
                     expect(list.length).toBeGreaterThan(0);
                     const {style} = list[list.length - 1].props;
-                    expect(style.display).toEqual('1' + (seriesObjects3x5[2].data[0] as Point).y + 'ms');
+                    expect(style.display).toEqual(`1${(seriesObjects3x5[2].data[0] as Point).y}ms`);
                 });
             });
         });

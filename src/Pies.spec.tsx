@@ -60,7 +60,7 @@ describe('Pies', () => {
             .find(testSelector('g.pies-pie-0'))
             .findAll(testSelector('path'))[0]
             .props.d.split(',');
-        expect(d[d.length - 1]).toEqual('-' + (size / 4 + innerRadius / 2) + 'Z');
+        expect(d[d.length - 1]).toEqual(`-${size / 4 + innerRadius / 2}Z`);
     });
 
     it('should support an inner radius prop in percents', () => {
@@ -76,7 +76,7 @@ describe('Pies', () => {
             .find(testSelector('g.pies-pie-0'))
             .findAll(testSelector('path'))[0]
             .props.d.split(',');
-        expect(d[d.length - 1]).toEqual('-' + (size / 4 + ((size / 2) * 0.25) / 2) + 'Z');
+        expect(d[d.length - 1]).toEqual(`-${size / 4 + ((size / 2) * 0.25) / 2}Z`);
     });
 
     it('should support a pie width prop in pixels', () => {
@@ -93,7 +93,7 @@ describe('Pies', () => {
             .findAll(testSelector('path'))[0]
             .props.d.split(',');
         const width = size / 4 + pieWidth;
-        expect(d[1]).toEqual('-' + width + 'A' + width);
+        expect(d[1]).toEqual(`-${width}A${width}`);
     });
 
     it('should support a pie width prop in percents', () => {
@@ -110,7 +110,7 @@ describe('Pies', () => {
             .findAll(testSelector('path'))[0]
             .props.d.split(',');
         const width = size / 4 + ((size / 2) * parseFloat(pieWidth)) / 100;
-        expect(d[1]).toEqual('-' + width + 'A' + width);
+        expect(d[1]).toEqual(`-${width}A${width}`);
     });
 
     it('should support a corner radius prop in pixels', () => {
@@ -128,7 +128,7 @@ describe('Pies', () => {
             .find(testSelector('g.pies-pie-0'))
             .findAll(testSelector('path'))[0]
             .props.d.split(',');
-        expect(d[2]).toEqual(cornerRadius + '');
+        expect(d[2]).toEqual(`${cornerRadius}`);
     });
 
     it('should support a corner radius prop in percents', () => {
@@ -146,7 +146,7 @@ describe('Pies', () => {
             .find(testSelector('g.pies-pie-0'))
             .findAll(testSelector('path'))[0]
             .props.d.split(',');
-        expect(d[2]).toEqual(((parseFloat(cornerRadius) / 100) * size) / 2 + '');
+        expect(d[2]).toEqual(`${((parseFloat(cornerRadius) / 100) * size) / 2}`);
     });
 
     it('should support a corner radius prop as function', () => {
@@ -164,7 +164,7 @@ describe('Pies', () => {
             .find(testSelector('g.pies-pie-0'))
             .findAll(testSelector('path'))[0]
             .props.d.split(',');
-        expect(d[2]).toEqual((0.35 * size) / 2 + '');
+        expect(d[2]).toEqual(`${(0.35 * size) / 2}`);
     });
 
     it('should render proper svg shape', () => {

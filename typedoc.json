@@ -3,7 +3,18 @@
   "entryPoints": ["src/index.ts"],
   "out": "storybook/typedoc",
   "skipErrorChecking": true,
-  "highlightLanguages": ["javascript", "jsx", "tsx", "typescript", "json", "bash"],
+  "highlightLanguages": ["javascript", "jsx", "tsx", "typescript", "json", "bash", "html"],
   "excludeExternals": true,
-  "name": "rumble-charts"
+  "name": "rumble-charts",
+  "intentionallyNotExported": [
+    "src/types.ts:BaseMethod",
+    "src/Dots.tsx:DotType",
+    "src/Dots.tsx:DotSymbolType",
+    "src/RadialLines.tsx:RadialLineParams",
+    "src/helpers/eases.ts:Functor",
+    "src/helpers/value.ts:Attr",
+    "src/helpers/generateRandomSeries.ts:Options",
+    "src/helpers/transforms/sort.ts:Options",
+    "src/helpers/transforms/stack.ts:Options"
+  ]
 }

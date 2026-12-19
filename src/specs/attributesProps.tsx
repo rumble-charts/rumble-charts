@@ -62,7 +62,7 @@ export function attributesProps(Component: React.FC<CommonProps>, options: Optio
                                 className='chart'
                                 {...{
                                     [attrProperty]: ({series}) => ({
-                                        transform: 'translateX(1' + series.data[0].y + 'px)'
+                                        transform: `translateX(1${series.data[0].y}px)`
                                     })
                                 }}
                             />
@@ -71,7 +71,7 @@ export function attributesProps(Component: React.FC<CommonProps>, options: Optio
                     delay();
                     const list = renderer.root.findAll(selector);
                     expect(list[list.length - 1].props.transform).toEqual(
-                        'translateX(1' + (seriesObjects3x5[2].data[0] as Point).y + 'px)'
+                        `translateX(1${(seriesObjects3x5[2].data[0] as Point).y}px)`
                     );
                 });
 

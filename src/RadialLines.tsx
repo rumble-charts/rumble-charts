@@ -79,7 +79,7 @@ export function RadialLines(props: RadialLinesProps): ReactElement {
         <g
             className={className}
             style={style}
-            transform={'translate(' + (coords.x + _outerRadius) + ' ' + (coords.y + _outerRadius) + ')'}
+            transform={`translate(${coords.x + _outerRadius} ${coords.y + _outerRadius})`}
             opacity={opacity}
         >
             {series?.map((series, index) => {

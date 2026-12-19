@@ -193,7 +193,7 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
                             );
                             delay();
                             const path = renderer.root.findAll(deepestTagSelector)[0];
-                            expect(path.props[options.colorProperty + 'Opacity']).toEqual(0.74);
+                            expect(path.props[`${options.colorProperty}Opacity`]).toEqual(0.74);
                         });
                     });
 
@@ -212,7 +212,7 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
                             );
                             delay();
                             const path = renderer.root.findAll(deepestTagSelector)[0];
-                            expect(path.props['style']).toEqual(
+                            expect(path.props.style).toEqual(
                                 expect.objectContaining({
                                     fontSize: 24,
                                     stroke: '#f0f',
@@ -230,7 +230,7 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
                         <Component />
                     </Chart>
                 );
-                expect(renderer.root.findByType(Component).props['series']).toBeUndefined();
+                expect(renderer.root.findByType(Component).props.series).toBeUndefined();
             });
 
             // ('should not normalize series itself', () => {
@@ -261,9 +261,9 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
                 delay();
                 const list = renderer.root.findAllByType(Component);
                 expect(renderer.root.findAll(chartSeriesSelector).length).toEqual(1);
-                expect(list[0].props['series'][0].data).toEqual(seriesObjects3x5[1].data);
+                expect(list[0].props.series[0].data).toEqual(seriesObjects3x5[1].data);
                 expect(renderer.root.findAll(testSelector('g.chart2-series')).length).toEqual(1);
-                expect(list[list.length - 1].props['series'][0].data).toEqual(seriesObjects3x5[2].data);
+                expect(list[list.length - 1].props.series[0].data).toEqual(seriesObjects3x5[2].data);
             });
 
             it('as an array of numbers', () => {
@@ -275,19 +275,19 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
                 delay();
                 expect(renderer.root.findAll(chartSeriesSelector).length).toEqual(2);
                 const instance = renderer.root.findByType(Component);
-                expect(instance.props['series'][0].data).toEqual(seriesObjects3x5[0].data);
-                expect(instance.props['series'][1].data).toEqual(seriesObjects3x5[2].data);
+                expect(instance.props.series[0].data).toEqual(seriesObjects3x5[0].data);
+                expect(instance.props.series[1].data).toEqual(seriesObjects3x5[2].data);
             });
 
             it('as a function that filters series property', () => {
                 const renderer = create(
                     <Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
-                        <Component className='chart' seriesIndex={(series, seriesIndex) => seriesIndex > 1} />
+                        <Component className='chart' seriesIndex={(_series, seriesIndex) => seriesIndex > 1} />
                     </Chart>
                 );
                 delay();
                 expect(renderer.root.findAll(chartSeriesSelector).length).toEqual(1);
-                expect(renderer.root.findByType(Component).props['series'][0].data).toEqual(seriesObjects3x5[2].data);
+                expect(renderer.root.findByType(Component).props.series[0].data).toEqual(seriesObjects3x5[2].data);
             });
 
             it('should have no default value', () => {
@@ -297,7 +297,7 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
                     </Chart>
                 );
                 delay();
-                expect(renderer.root.findByType(Component).props['seriesIndex']).toBeUndefined();
+                expect(renderer.root.findByType(Component).props.seriesIndex).toBeUndefined();
             });
         });
 
@@ -333,7 +333,7 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
                         <Component />
                     </Chart>
                 );
-                expect(renderer.root.findByType(Component).props['className']).toBeUndefined();
+                expect(renderer.root.findByType(Component).props.className).toBeUndefined();
             });
         });
 
@@ -346,7 +346,7 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
                 );
                 delay();
                 const root = renderer.root.find(testSelector('g.chart'));
-                expect(root.props['style'].fill).toEqual('red');
+                expect(root.props.style.fill).toEqual('red');
             });
 
             it('should have no default value', () => {
@@ -355,7 +355,7 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
                         <Component />
                     </Chart>
                 );
-                expect(renderer.root.findByType(Component).props['style']).toBeUndefined();
+                expect(renderer.root.findByType(Component).props.style).toBeUndefined();
             });
         });
 
@@ -389,7 +389,7 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
             it('can be function or d3 scale', () => {
                 const renderer = create(
                     <Chart width={chartWidth} height={chartHeight} series={seriesObjects3x5}>
-                        <Component className='chart' colors={seriesIndex => '#fff00' + seriesIndex} />
+                        <Component className='chart' colors={seriesIndex => `#fff00${seriesIndex}`} />
                     </Chart>
                 );
                 delay();
@@ -408,7 +408,7 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
                 );
                 delay();
                 const root = renderer.root.find(testSelector('g.chart'));
-                expect(root.props['opacity']).toEqual(0.9);
+                expect(root.props.opacity).toEqual(0.9);
             });
 
             it('should have no default value', () => {
@@ -417,7 +417,7 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
                         <Component />
                     </Chart>
                 );
-                expect(renderer.root.findByType(Component).props['opacity']).toBeUndefined();
+                expect(renderer.root.findByType(Component).props.opacity).toBeUndefined();
             });
         });
 
@@ -453,8 +453,8 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
                     </Chart>
                 );
                 const chart = renderer.root.findByType(Component);
-                expect(chart.props['layerWidth']).toEqual(chartWidth + 23);
-                expect(chart.props['layerHeight']).toEqual(chartHeight * 3);
+                expect(chart.props.layerWidth).toEqual(chartWidth + 23);
+                expect(chart.props.layerHeight).toEqual(chartHeight * 3);
             });
 
             it('minimums and maximums for each axis', () => {
@@ -467,10 +467,10 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
                     </Chart>
                 );
                 const chart = renderer.root.findByType(Component);
-                expect(chart.props['minX']).toEqual(0);
-                expect(chart.props['maxX']).toEqual(4);
-                expect(chart.props['minY']).toEqual(minY);
-                expect(chart.props['maxY']).toEqual(maxY);
+                expect(chart.props.minX).toEqual(0);
+                expect(chart.props.maxX).toEqual(4);
+                expect(chart.props.minY).toEqual(minY);
+                expect(chart.props.maxY).toEqual(maxY);
             });
 
             it('scaleX and scaleY', () => {
@@ -480,10 +480,10 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
                     </Chart>
                 );
                 const chart = renderer.root.findByType(Component);
-                expect(chart.props['scaleX'].direction).toEqual(expect.any(Number));
-                expect(chart.props['scaleX'].factory).toEqual(expect.any(Function));
-                expect(chart.props['scaleY'].direction).toEqual(expect.any(Number));
-                expect(chart.props['scaleY'].factory).toEqual(expect.any(Function));
+                expect(chart.props.scaleX.direction).toEqual(expect.any(Number));
+                expect(chart.props.scaleX.factory).toEqual(expect.any(Function));
+                expect(chart.props.scaleY.direction).toEqual(expect.any(Number));
+                expect(chart.props.scaleY.factory).toEqual(expect.any(Function));
             });
         });
 

@@ -136,7 +136,7 @@ export function Pies(props: PiesProps): ReactElement {
                 return (
                     <g
                         key={index}
-                        className={className && className + '-series ' + className + '-series-' + index}
+                        className={className && `${className}-series ${className}-series-${index}`}
                         style={seriesStyle}
                         opacity={series.opacity}
                         {...seriesAttributes}
@@ -272,7 +272,7 @@ function renderArc({
     return (
         <g
             key={pointIndex}
-            className={className && className + '-pie ' + className + '-pie-' + pointIndex}
+            className={className && `${className}-pie ${className}-pie-${pointIndex}`}
             style={groupStyle}
         >
             {pathList}
@@ -307,7 +307,7 @@ function renderArcPart({startAngle, endAngle, maxAngle, pathProps, arc, key}: Re
         });
         startAngle += maxAngle;
 
-        pathList.push(<path key={'' + key + lapIndex} {...pathProps} d={d} />);
+        pathList.push(<path key={`${key}${lapIndex}`} {...pathProps} d={d} />);
 
         lapIndex++;
     }

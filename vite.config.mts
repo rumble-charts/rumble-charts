@@ -12,14 +12,10 @@ export default defineConfig(({mode}) => {
     const umd = mode === 'umd';
 
     return {
-        // The sources all import React explicitly and tsconfig sets `jsx: "react"`,
-        // so the classic transform is used: it compiles to `React.createElement` and
+        // The sources all import React explicitly and tsconfig sets `jsx: "react"`, which
+        // Vite forwards to oxc: the classic transform compiles to `React.createElement` and
         // therefore needs only the `React` global in the UMD bundle (no jsx-runtime).
-        esbuild: {
-            jsx: 'transform',
-            jsxFactory: 'React.createElement',
-            jsxFragment: 'React.Fragment'
-        },
+        // (An explicit `esbuild` block here would be ignored - Vite 8 transforms with oxc.)
 
         test: {
             globals: true,
@@ -71,8 +67,7 @@ export default defineConfig(({mode}) => {
                               dir: 'umd',
                               name: 'RumbleCharts',
                               entryFileNames: 'rumble-charts.js',
-                              globals: {react: 'React'},
-                              inlineDynamicImports: true
+                              globals: {react: 'React'}
                           },
                           {
                               format: 'umd',
@@ -80,7 +75,6 @@ export default defineConfig(({mode}) => {
                               name: 'RumbleCharts',
                               entryFileNames: 'rumble-charts.min.js',
                               globals: {react: 'React'},
-                              inlineDynamicImports: true,
                               plugins: [terser()]
                           }
                       ]

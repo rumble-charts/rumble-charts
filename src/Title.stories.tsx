@@ -44,7 +44,7 @@ export const Secondary: StoryFn<typeof Title> = Template.bind({});
 Secondary.storyName = 'callback title';
 Secondary.args = {
     children(props: TitleProps) {
-        return <text style={{textAnchor: props.textAnchor}}>{props.layerWidth + 'x' + props.layerHeight}</text>;
+        return <text style={{textAnchor: props.textAnchor}}>{`${props.layerWidth}x${props.layerHeight}`}</text>;
     },
     position: 'center middle',
     textAnchor: 'middle'

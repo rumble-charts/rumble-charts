@@ -68,10 +68,10 @@ export function Gradient({
     if (type === 'radial') {
         const {focalPoint, radius, gradientTransform, cx, cy, fx, fy, r} = props;
 
-        const _cx = isUndefined(cx) ? center && center[0] : cx;
-        const _cy = isUndefined(cy) ? center && center[1] : cy;
-        const _fx = isUndefined(fx) ? focalPoint && focalPoint[0] : fx;
-        const _fy = isUndefined(fy) ? focalPoint && focalPoint[1] : fy;
+        const _cx = isUndefined(cx) ? center?.[0] : cx;
+        const _cy = isUndefined(cy) ? center?.[1] : cy;
+        const _fx = isUndefined(fx) ? focalPoint?.[0] : fx;
+        const _fy = isUndefined(fy) ? focalPoint?.[1] : fy;
         const _r = isUndefined(r) ? radius : r;
 
         return (
@@ -92,10 +92,10 @@ export function Gradient({
     } else {
         const {gradientTransform, x1, y1, x2, y2} = props;
 
-        const _x1 = isUndefined(x1) ? from && from[0] : x1;
-        const _y1 = isUndefined(y1) ? from && from[1] : y1;
-        const _x2 = isUndefined(x2) ? to && to[0] : x2;
-        const _y2 = isUndefined(y2) ? to && to[1] : y2;
+        const _x1 = isUndefined(x1) ? from?.[0] : x1;
+        const _y1 = isUndefined(y1) ? from?.[1] : y1;
+        const _x2 = isUndefined(x2) ? to?.[0] : x2;
+        const _y2 = isUndefined(y2) ? to?.[1] : y2;
 
         return (
             <linearGradient

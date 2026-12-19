@@ -138,7 +138,7 @@ export function Dots(props: DotsProps): ReactElement {
                 return (
                     <g
                         key={index}
-                        className={className && className + '-series ' + className + '-series-' + index}
+                        className={className && `${className}-series ${className}-series-${index}`}
                         style={seriesStyle}
                         opacity={series.opacity}
                         {...seriesAttributes}
@@ -208,17 +208,15 @@ function renderDot(
         dot = props.dotRender({seriesIndex, pointIndex, point, dotStyle, dotAttributes, props, color});
     } else {
         if (isString(_dotType)) {
-            dot =
-                methods[_dotType] &&
-                methods[_dotType]({
-                    seriesIndex,
-                    pointIndex,
-                    point,
-                    dotStyle,
-                    dotAttributes,
-                    props,
-                    color
-                });
+            dot = methods[_dotType]?.({
+                seriesIndex,
+                pointIndex,
+                point,
+                dotStyle,
+                dotAttributes,
+                props,
+                color
+            });
         } else if (Array.isArray(_dotType)) {
             dot = _dotType.map((_dotType, key) => {
                 return methods[_dotType]({
@@ -287,7 +285,7 @@ function renderEllipse({key, seriesIndex, pointIndex, point, dotStyle, dotAttrib
     return (
         <ellipse
             key={key}
-            className={className && className + '-ellipse ' + className + '-ellipse-' + seriesIndex + '-' + pointIndex}
+            className={className && `${className}-ellipse ${className}-ellipse-${seriesIndex}-${pointIndex}`}
             cx={0}
             cy={0}
             rx={_ellipseRadiusX}
@@ -311,7 +309,7 @@ function renderPath({key, seriesIndex, pointIndex, point, dotStyle, dotAttribute
     return (
         <path
             key={key}
-            className={className && className + '-path ' + className + '-path-' + seriesIndex + '-' + pointIndex}
+            className={className && `${className}-path ${className}-path-${seriesIndex}-${pointIndex}`}
             d={path}
             style={dotStyle}
             fill={point.color || series.color || color(seriesIndex)}
@@ -334,7 +332,7 @@ function renderSymbol({key, seriesIndex, pointIndex, point, dotStyle, dotAttribu
     return (
         <path
             key={key}
-            className={className && className + '-symbol ' + className + '-symbol-' + seriesIndex + '-' + pointIndex}
+            className={className && `${className}-symbol ${className}-symbol-${seriesIndex}-${pointIndex}`}
             d={symbol().type(type)(point, pointIndex)}
             style={dotStyle}
             fill={point.color || series.color || color(seriesIndex)}
@@ -355,7 +353,7 @@ function renderLabel({key, seriesIndex, pointIndex, point, dotStyle, dotAttribut
     return (
         <text
             key={key}
-            className={className && className + '-label ' + className + '-label-' + seriesIndex + '-' + pointIndex}
+            className={className && `${className}-label ${className}-label-${seriesIndex}-${pointIndex}`}
             style={dotStyle}
             fill={point.color || series.color || color(seriesIndex)}
             fillOpacity={point.opacity}

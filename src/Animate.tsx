@@ -52,8 +52,14 @@ export function Animate(props: AnimateProps): ReactElement {
 
     const prevPropsRef = useRef<AnimateProps>(props);
 
+    // The two hooks below are deliberately keyed on mutable refs rather than on their captures:
+    // the memo is a latch that recomputes only when `props` is a new object, and the effect must
+    // fire once per batch of changed props, not whenever any of them changes. Satisfying Biome
+    // here would either freeze the latch or restart the animation on every render.
+    // See ROADMAP.md, "Animate.tsx is not safe under concurrent rendering".
     const newPropsRef = useRef<CommonProps | undefined>(undefined);
     newPropsRef.current =
+        // biome-ignore lint/correctness/useExhaustiveDependencies: latch keyed on a mutable ref
         useMemo(() => {
             const newProps = Object.keys(pickProps).reduce(
                 (newProps, propName) => {
@@ -69,6 +75,7 @@ export function Animate(props: AnimateProps): ReactElement {
 
     prevPropsRef.current = props;
 
+    // biome-ignore lint/correctness/useExhaustiveDependencies: fires once per batch of changed props
     useEffect(() => {
         const newProps = newPropsRef.current;
         if (!newProps) {
@@ -86,9 +93,9 @@ export function Animate(props: AnimateProps): ReactElement {
             )
         );
 
-        const easeFunc = isString(ease) ? eases[ease] : isFunction(ease) ? ease : eases['linear'];
+        const easeFunc = isString(ease) ? eases[ease] : isFunction(ease) ? ease : eases.linear;
 
-        onStart && onStart();
+        onStart?.();
 
         let i = 0;
         const _timer = timer(p => {
@@ -100,9 +107,9 @@ export function Animate(props: AnimateProps): ReactElement {
                     ...interpolate(easeFunc(p / duration))
                 }));
 
-                onEnd && onEnd();
+                onEnd?.();
                 if (logFPS) {
-                    console.warn(i * (1000 / duration) + 'fps; ' + i + ' frames in ' + duration + 'ms');
+                    console.warn(`${i * (1000 / duration)}fps; ${i} frames in ${duration}ms`);
                 }
                 _timer.stop();
             } else {
@@ -114,7 +121,7 @@ export function Animate(props: AnimateProps): ReactElement {
         });
 
         return () => {
-            onCancel && onCancel();
+            onCancel?.();
             _timer.stop();
         };
     }, [newPropsRef.current]);

@@ -26,7 +26,7 @@ export const Story1: StoryFn<typeof Handlers> = ({...args}: HandlersProps) => {
     let hovered = null;
 
     function hideHovered() {
-        if (hovered && hovered.circle) {
+        if (hovered?.circle) {
             hovered.circle.setAttribute('r', hovered.radius);
             hovered.circle.style.fillOpacity = hovered.opacity;
             if (hovered.label) {

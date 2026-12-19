@@ -72,7 +72,26 @@ export type CloudProps = {
  * Please notice, `series` data points should have `label` attribute. See example below.
  */
 export function Cloud(props: CloudProps): ReactElement {
-    const {className, layerWidth, layerHeight, colors = defaultSchemeName} = props;
+    const {
+        className,
+        layerWidth,
+        layerHeight,
+        colors = defaultSchemeName,
+        series,
+        minY,
+        maxY,
+        canvas,
+        font = 'serif',
+        minFontSize = 10,
+        maxFontSize = 100,
+        timeInterval = 15,
+        fontStyle = 'normal',
+        fontWeight = 'normal',
+        rotate,
+        spiral = 'archimedean',
+        padding = 1,
+        random
+    } = props;
 
     const [state, setState] = useState<CloudState>({
         labels: [],
@@ -80,25 +99,6 @@ export function Cloud(props: CloudProps): ReactElement {
     });
 
     useEffect(() => {
-        const {
-            layerWidth,
-            layerHeight,
-            series,
-            minY,
-            maxY,
-            canvas,
-            font = 'serif',
-            minFontSize = 10,
-            maxFontSize = 100,
-            timeInterval = 15,
-            fontStyle = 'normal',
-            fontWeight = 'normal',
-            rotate,
-            spiral = 'archimedean',
-            padding = 1,
-            random
-        } = props;
-
         const scale = scaleLinear().range([minFontSize, maxFontSize]).domain([minY, maxY]);
 
         const words =
@@ -150,23 +150,22 @@ export function Cloud(props: CloudProps): ReactElement {
         });
         cl.start();
     }, [
-        setState,
         layerWidth,
         layerHeight,
-        props.series,
-        props.minY,
-        props.maxY,
-        props.canvas,
-        props.timeInterval,
-        props.font,
-        props.minFontSize,
-        props.maxFontSize,
-        props.fontStyle,
-        props.fontWeight,
-        props.rotate,
-        props.spiral,
-        props.padding,
-        props.random
+        series,
+        minY,
+        maxY,
+        canvas,
+        timeInterval,
+        font,
+        minFontSize,
+        maxFontSize,
+        fontStyle,
+        fontWeight,
+        rotate,
+        spiral,
+        padding,
+        random
     ]);
 
     const color = colorFunc(colors);
@@ -176,7 +175,7 @@ export function Cloud(props: CloudProps): ReactElement {
             className={className}
             style={props.style}
             opacity={props.opacity}
-            transform={'translate(' + layerWidth / 2 + ',' + layerHeight / 2 + ')'}
+            transform={`translate(${layerWidth / 2},${layerHeight / 2})`}
         >
             {state.series?.map((series, seriesIndex) => {
                 if ('seriesVisible' in props) {
@@ -196,7 +195,7 @@ export function Cloud(props: CloudProps): ReactElement {
                 return (
                     <g
                         key={seriesIndex}
-                        className={className && className + '-series ' + className + '-series-' + seriesIndex}
+                        className={className && `${className}-series ${className}-series-${seriesIndex}`}
                         style={seriesStyle}
                         opacity={series.opacity}
                         {...seriesAttributes}
@@ -241,16 +240,14 @@ export function Cloud(props: CloudProps): ReactElement {
                             return (
                                 <g
                                     key={pointIndex}
-                                    className={className && className + '-label ' + className + '-label-' + +pointIndex}
+                                    className={className && `${className}-label ${className}-label-${+pointIndex}`}
                                     style={{
-                                        fontSize: label.size + 'px',
+                                        fontSize: `${label.size}px`,
                                         fontFamily: label.font
                                     }}
                                 >
                                     <text
-                                        transform={
-                                            'translate(' + label.x + ',' + label.y + '),rotate(' + label.rotate + ')'
-                                        }
+                                        transform={`translate(${label.x},${label.y}),rotate(${label.rotate})`}
                                         fill={point.color || series.color || color(seriesIndex)}
                                         fillOpacity={point.opacity}
                                         textAnchor='middle'

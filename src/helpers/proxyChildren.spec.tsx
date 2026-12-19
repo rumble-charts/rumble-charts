@@ -47,7 +47,7 @@ describe('Helper proxyChildren', () => {
 
     it('should support seriesIndex as a function', () => {
         const [component] = proxyChildren(
-            <Graphics seriesIndex={(series, index) => index < 2} />,
+            <Graphics seriesIndex={(_series, index) => index < 2} />,
             parentProps,
             extraProps
         );

@@ -39,7 +39,7 @@ Story1.storyName = 'default';
 Story1.args = {
     series: series,
     minY: 0,
-    label: ({point}) => 'y=' + point.y,
+    label: ({point}) => `y=${point.y}`,
     dotStyle: {
         textAnchor: 'middle',
         dominantBaseline: 'text-after-edge',

@@ -238,7 +238,7 @@ describe('Bars', () => {
             </Chart>
         );
         let remain = height;
-        seriesObjects3x5.forEach((series, seriesIndex) => {
+        seriesObjects3x5.forEach((_series, seriesIndex) => {
             const g = renderer.root
                 .findAll(testSelector('g.bars-series'))
                 [seriesIndex].findAll(testSelector('g.bars-bar'))[0];

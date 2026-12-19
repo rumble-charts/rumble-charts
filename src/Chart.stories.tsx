@@ -70,7 +70,7 @@ export const Story3: StoryFn<ChartProps> = args => {
     let hovered = null;
 
     function hideHovered() {
-        if (hovered && hovered.circle) {
+        if (hovered?.circle) {
             hovered.circle.setAttribute('r', hovered.radius);
             hovered.circle.style.fillOpacity = hovered.opacity;
             if (hovered.label) {

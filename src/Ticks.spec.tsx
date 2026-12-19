@@ -64,7 +64,7 @@ function checkVASProperties(propertyName, tag, {chartWidth, chartHeight, series,
                     <Ticks className={className} {...{[`${propertyName}Style`]: ({index}) => ({fill: index})}} />
                 </Chart>
             );
-            expect(renderer.root.findAll(testSelector(selector))[2].props['style']).toEqual({fill: 2});
+            expect(renderer.root.findAll(testSelector(selector))[2].props.style).toEqual({fill: 2});
         });
     });
 }
@@ -100,7 +100,7 @@ describe('Ticks', () => {
                     <Ticks />
                 </Chart>
             );
-            expect(renderer.root.findByType(Ticks).props['className']).toBeUndefined();
+            expect(renderer.root.findByType(Ticks).props.className).toBeUndefined();
         });
     });
 
@@ -112,7 +112,7 @@ describe('Ticks', () => {
                 </Chart>
             );
             const root = renderer.root.findAll(testSelector('g.chart'));
-            expect(root[0].props['style'].transition).toEqual('100ms');
+            expect(root[0].props.style.transition).toEqual('100ms');
         });
 
         it('should have no default value', () => {
@@ -121,7 +121,7 @@ describe('Ticks', () => {
                     <Ticks />
                 </Chart>
             );
-            expect(renderer.root.findByType(Ticks).props['style']).toBeUndefined();
+            expect(renderer.root.findByType(Ticks).props.style).toBeUndefined();
         });
     });
 
@@ -133,7 +133,7 @@ describe('Ticks', () => {
                 </Chart>
             );
             const root = renderer.root.findAll(testSelector('g.ticks'));
-            expect(root[0].props['opacity']).toEqual(0.9);
+            expect(root[0].props.opacity).toEqual(0.9);
         });
 
         it('should have no default value', () => {
@@ -142,7 +142,7 @@ describe('Ticks', () => {
                     <Ticks />
                 </Chart>
             );
-            expect(renderer.root.findByType(Ticks).props['opacity']).toBeUndefined();
+            expect(renderer.root.findByType(Ticks).props.opacity).toBeUndefined();
         });
     });
 
@@ -172,7 +172,7 @@ describe('Ticks', () => {
         );
         const tick = renderer.root.findAll(testSelector('g.ticks-tick'))[0];
         expect(tick.children.length).toEqual(2);
-        expect(tick.props['transform'].substr(0, 10)).toEqual('translate(');
+        expect(tick.props.transform.substr(0, 10)).toEqual('translate(');
         expect((tick.children[0] as ReactTestInstance).type).toEqual('text');
         expect((tick.children[1] as ReactTestInstance).type).toEqual('path');
     });
@@ -359,7 +359,7 @@ describe('Ticks', () => {
                 <Ticks className='ticks' lineLength={lineLength} />
             </Chart>
         );
-        expect(renderer.root.findAll(testSelector('path.ticks-line'))[0].props['d']).toEqual(`M0,0 v${lineLength}`);
+        expect(renderer.root.findAll(testSelector('path.ticks-line'))[0].props.d).toEqual(`M0,0 v${lineLength}`);
     });
 
     it('should support lineLength property as percentage', () => {
@@ -369,9 +369,7 @@ describe('Ticks', () => {
                 <Ticks className='ticks' lineLength={lineLength} />
             </Chart>
         );
-        expect(renderer.root.findAll(testSelector('path.ticks-line'))[0].props['d']).toEqual(
-            `M0,0 v${chartHeight * 0.5}`
-        );
+        expect(renderer.root.findAll(testSelector('path.ticks-line'))[0].props.d).toEqual(`M0,0 v${chartHeight * 0.5}`);
     });
 
     it('should support lineLength property as function', () => {
@@ -380,7 +378,7 @@ describe('Ticks', () => {
                 <Ticks className='ticks' lineLength={({index}) => index * 10 + 5} />
             </Chart>
         );
-        expect(renderer.root.findAll(testSelector('path.ticks-line'))[2].props['d']).toEqual('M0,0 v25');
+        expect(renderer.root.findAll(testSelector('path.ticks-line'))[2].props.d).toEqual('M0,0 v25');
     });
 
     it('should support lineOffset property as number', () => {
@@ -390,7 +388,7 @@ describe('Ticks', () => {
                 <Ticks className='ticks' lineOffset={lineOffset} />
             </Chart>
         );
-        expect(renderer.root.findAll(testSelector('path.ticks-line'))[0].props['d']).toEqual(`M0,${lineOffset} v5`);
+        expect(renderer.root.findAll(testSelector('path.ticks-line'))[0].props.d).toEqual(`M0,${lineOffset} v5`);
     });
 
     it('should support lineOffset property as percentage', () => {
@@ -400,9 +398,7 @@ describe('Ticks', () => {
                 <Ticks className='ticks' lineOffset={lineOffset} />
             </Chart>
         );
-        expect(renderer.root.findAll(testSelector('path.ticks-line'))[0].props['d']).toEqual(
-            `M0,${chartHeight * 0.5} v5`
-        );
+        expect(renderer.root.findAll(testSelector('path.ticks-line'))[0].props.d).toEqual(`M0,${chartHeight * 0.5} v5`);
     });
 
     it('should support lineOffset property as function', () => {
@@ -411,7 +407,7 @@ describe('Ticks', () => {
                 <Ticks className='ticks' lineOffset={({index}) => index * 10 + 5} />
             </Chart>
         );
-        expect(renderer.root.findAll(testSelector('path.ticks-line'))[2].props['d']).toEqual('M0,25 v5');
+        expect(renderer.root.findAll(testSelector('path.ticks-line'))[2].props.d).toEqual('M0,25 v5');
     });
 
     // TODO: test props:

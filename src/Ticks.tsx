@@ -144,15 +144,14 @@ function renderTick({ticksLength, tick: _tick, index, x, y, horizontal, position
     const pX = axis === 'x' ? x(tick.x) : normalizeNumber(position, layerWidth);
     const pY = axis === 'y' ? y(tick.y) : normalizeNumber(position, layerHeight);
 
-    const transform =
-        scaleX.swap || scaleY.swap ? 'translate(' + pY + ' ' + pX + ')' : 'translate(' + pX + ' ' + pY + ')';
+    const transform = scaleX.swap || scaleY.swap ? `translate(${pY} ${pX})` : `translate(${pX} ${pY})`;
 
     return (
         <g
             key={index}
             style={tickStyle}
             transform={transform}
-            className={className && className + '-tick ' + className + '-tick-' + index}
+            className={className && `${className}-tick ${className}-tick-${index}`}
             {...tickAttributes}
         >
             {renderLabel({ticksLength, tick, index, props})}
@@ -190,7 +189,7 @@ function renderLabel({ticksLength, tick, index, props}: RenderLabelParams) {
                 className={className && `${className}-label ${className}-label-${index}`}
                 {...labelAttributes}
             >
-                {value(props.labelFormat, label + '') || label}
+                {value(props.labelFormat, `${label}`) || label}
             </text>
         );
     } else {
@@ -228,7 +227,7 @@ function renderLine({ticksLength, tick, index, horizontal, props}: RenderLinePar
         horizontal ? layerWidth : layerHeight
     );
 
-    const d = horizontal ? 'M' + _lineOffset + ',0 h' + _lineLength : 'M0,' + _lineOffset + ' v' + _lineLength;
+    const d = horizontal ? `M${_lineOffset},0 h${_lineLength}` : `M0,${_lineOffset} v${_lineLength}`;
 
     return (
         <path

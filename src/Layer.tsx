@@ -31,11 +31,11 @@ export function Layer({
 }: LayerProps): ReactElement {
     const _width = useMemo(() => {
         return normalizeNumber(width, layerWidth);
-    }, [width, props.layerWidth]);
+    }, [width, layerWidth]);
 
     const _height = useMemo(() => {
         return normalizeNumber(height, layerHeight);
-    }, [height, props.layerHeight]);
+    }, [height, layerHeight]);
 
     const {x, y} = useMemo(() => {
         return getCoords(position, layerWidth, layerHeight, _width, _height);

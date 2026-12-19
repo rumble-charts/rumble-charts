@@ -72,7 +72,7 @@ export function Chart(allProps: ChartProps): ReactElement {
     let _layerHeight = layerHeight;
 
     if (viewBox) {
-        const viewBoxTotal = viewBox.split(' ').map(value => parseInt(value));
+        const viewBoxTotal = viewBox.split(' ').map(value => parseInt(value, 10));
         _layerWidth = _layerWidth || Number(viewBoxTotal[2]);
         _layerHeight = _layerHeight || Number(viewBoxTotal[3]);
     }

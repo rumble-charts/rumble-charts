@@ -53,7 +53,7 @@ vi.mock('d3-cloud', () => {
                     convert();
                     return instance;
                 },
-                on: (name, callback) => {
+                on: (_name, callback) => {
                     callback(state.result || convert());
                 }
             };
