@@ -23,7 +23,7 @@ It's based on D3.js under the hood, but most of the time you will not feel that.
 ## Requirements
 
 - **React** 18 or 19 (`react` and `react-dom` are peer dependencies)
-- **Node.js** 22+ — only to build the project itself; the published package has no Node requirement
+- **Node.js** 24+ — only to build the project itself; the published package has no Node requirement
 
 ## Real-world examples
 
@@ -51,8 +51,8 @@ All examples are live editable on "Playroom" tab.
 npm install --save rumble-charts
 ```
 
-`rumble-charts` is an ESM-only package and needs Node 22 or newer. CommonJS consumers on
-Node 22.12+ can still `require()` it, and any bundler handles it directly.
+`rumble-charts` is an ESM-only package and needs Node 24 or newer. CommonJS consumers
+can still `require()` it, and any bundler handles it directly.
 
 ### CDN
 

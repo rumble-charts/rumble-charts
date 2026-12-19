@@ -18,7 +18,7 @@
     "./package.json": "./package.json"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "scripts": {
     "all": "npm run lint && npm run typecheck && npm test && npm run build && npm run check:exports && npm run docs",
