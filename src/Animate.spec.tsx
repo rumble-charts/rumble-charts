@@ -11,7 +11,7 @@ const series2 = generateRandomSeries(3, 5, {type: 'object'});
 const seriesNumber = generateRandomSeries(3, 5, {type: 'number'});
 const seriesArray = generateRandomSeries(3, 5, {type: 'array'});
 
-const Graphics = (props: any) => <span {...props} />;
+const Graphics = () => <span />;
 
 describe('Animate', () => {
     it('should render g element and takes a series object', () => {

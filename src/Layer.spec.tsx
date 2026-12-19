@@ -11,7 +11,7 @@ const series = generateRandomSeries(3, 5, {type: 'object'});
 const chartWidth = 1000;
 const chartHeight = 1000;
 
-const Graphics = (props: any) => <span {...props} />;
+const Graphics = () => <span />;
 
 describe('Layer', () => {
     it('should render g element', () => {

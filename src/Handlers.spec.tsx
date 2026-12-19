@@ -15,7 +15,7 @@ const seriesArray = generateRandomSeries(3, 5, {type: 'array'});
 const chartWidth = 500;
 const chartHeight = 1000;
 
-const Graphics = (props: any) => <span {...props} />;
+const Graphics = () => <span />;
 
 describe('Handlers', () => {
     it('should render g element and takes a series object', () => {

@@ -10,17 +10,23 @@ const externalUmd = [/^react($|\/)/];
 
 export default defineConfig(({mode}) => {
     const umd = mode === 'umd';
+    const test = mode === 'test';
 
     return {
         // The sources all import React explicitly and tsconfig sets `jsx: "react"`, which
         // Vite forwards to oxc: the classic transform compiles to `React.createElement` and
         // therefore needs only the `React` global in the UMD bundle (no jsx-runtime).
         // (An explicit `esbuild` block here would be ignored - Vite 8 transforms with oxc.)
+        //
+        // Under test, though, react-dom warns once per file that the app "is using an
+        // outdated JSX transform", so the specs are compiled with the automatic runtime.
+        // This affects only what vitest transforms; the published bundles stay classic.
+        oxc: test ? {jsx: {runtime: 'automatic'}} : undefined,
 
         test: {
             globals: true,
-            // react-test-renderer renders to plain objects, so no DOM is required.
-            environment: 'node',
+            // @testing-library/react renders through react-dom, which needs a DOM.
+            environment: 'happy-dom',
             setupFiles: ['./vitest.setup.ts'],
             include: ['src/**/*.spec.{ts,tsx}'],
             clearMocks: true,
@@ -30,7 +36,9 @@ export default defineConfig(({mode}) => {
                 enabled: true,
                 reportsDirectory: 'coverage',
                 include: ['src/**'],
-                exclude: ['src/**/*.spec.{ts,tsx}', 'src/**/*.stories.tsx'],
+                // `src/specs` holds the spec helpers and the test renderer, which
+                // `tsconfig.build.json` already excludes from the published package.
+                exclude: ['src/**/*.spec.{ts,tsx}', 'src/**/*.stories.tsx', 'src/specs/**'],
                 thresholds: {
                     branches: 90,
                     functions: 99,
