@@ -5,16 +5,10 @@
 [![CodeQL](https://github.com/rumble-charts/rumble-charts/actions/workflows/codeql-analysis.yml/badge.svg)](https://github.com/rumble-charts/rumble-charts/actions/workflows/codeql-analysis.yml)
 [![codecov](https://codecov.io/gh/rumble-charts/rumble-charts/branch/master/graph/badge.svg)](https://codecov.io/gh/rumble-charts/rumble-charts)
 
-[![Maintainability Rating](https://sonarcloud.io/api/project_badges/measure?project=rumble-charts_rumble-charts&metric=sqale_rating)](https://sonarcloud.io/dashboard?id=rumble-charts_rumble-charts)
-[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=rumble-charts_rumble-charts&metric=alert_status)](https://sonarcloud.io/dashboard?id=rumble-charts_rumble-charts)
-[![Reliability Rating](https://sonarcloud.io/api/project_badges/measure?project=rumble-charts_rumble-charts&metric=reliability_rating)](https://sonarcloud.io/dashboard?id=rumble-charts_rumble-charts)
-[![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=rumble-charts_rumble-charts&metric=security_rating)](https://sonarcloud.io/dashboard?id=rumble-charts_rumble-charts)
-[![Vulnerabilities](https://sonarcloud.io/api/project_badges/measure?project=rumble-charts_rumble-charts&metric=vulnerabilities)](https://sonarcloud.io/dashboard?id=rumble-charts_rumble-charts)
-
 [![npm](https://img.shields.io/npm/v/rumble-charts.svg)](https://www.npmjs.com/package/rumble-charts)
-[![npm](https://img.shields.io/npm/dm/rumble-charts.svg)](https://www.npmjs.com/package/rumble-charts)
-[![Bundle size](https://badgen.net/bundlephobia/minzip/rumble-charts)](https://bundlephobia.com/package/rumble-charts@latest)
-[![Tree shaking](https://badgen.net/bundlephobia/tree-shaking/rumble-charts)](https://bundlephobia.com/package/rumble-charts@latest)
+[![npm downloads](https://img.shields.io/npm/dm/rumble-charts.svg)](https://www.npmjs.com/package/rumble-charts)
+[![Types](https://img.shields.io/npm/types/rumble-charts.svg)](https://www.npmjs.com/package/rumble-charts)
+[![Bundle size](https://deno.bundlejs.com/?q=rumble-charts&badge)](https://bundlejs.com/?q=rumble-charts)
 
 React components for building composable and flexible charts to visualize your data.
 
@@ -23,7 +17,8 @@ It's based on D3.js under the hood, but most of the time you will not feel that.
 ## Requirements
 
 - **React** 18 or 19 (`react` and `react-dom` are peer dependencies)
-- **Node.js** 24+ — only to build the project itself; the published package has no Node requirement
+- **Node.js** 24+ (`engines.node`) — the package is ESM-only, so `require()`-ing it relies on
+  Node's `require(esm)` support. Bundlers and browsers are unaffected
 
 ## Real-world examples
 
@@ -35,9 +30,10 @@ It's based on D3.js under the hood, but most of the time you will not feel that.
 
 ## Documentation
 
-All examples are live editable on "Playroom" tab.
+Storybook covers every component, and each example is live editable on its "Playroom" tab.
 
-[https://rumble-charts.github.io](https://rumble-charts.github.io)
+- Guides and components — [https://rumble-charts.github.io](https://rumble-charts.github.io)
+- API reference (TypeDoc) — [https://rumble-charts.github.io/typedoc/](https://rumble-charts.github.io/typedoc/)
 
 ## Demo / live edit
 
@@ -96,8 +92,9 @@ import {
 } from 'rumble-charts';
 ```
 
-The package ships ES modules, CommonJS and TypeScript types, so named imports
-tree-shake. Helpers can also be deep-imported on their own:
+The package ships ES modules with TypeScript declarations. The source module graph is
+preserved and the package is marked `sideEffects: false`, so named imports tree-shake.
+Helpers can also be deep-imported on their own:
 
 ```javascript
 import {normalizeSeries, transform} from 'rumble-charts/helpers';
@@ -128,13 +125,17 @@ Result:
 ## Development
 
 ```bash
-npm ci          # install
-npm test        # vitest + coverage
-npm run lint    # biome (lint + format check + React Compiler rules)
+npm ci                 # install
+npm test               # vitest + coverage
+npm run lint           # biome (lint + format check + React Compiler rules)
 npm run typecheck
-npm run build   # dist/ (ESM + declarations)
-npm start       # storybook + playroom
+npm run build          # dist/ (ESM + declarations)
+npm run check:exports  # are-the-types-wrong, esm-only profile
+npm run docs           # storybook + playroom + typedoc -> storybook/
+npm start              # storybook + playroom, in watch mode
 ```
+
+`npm run all` chains all of the above and is what the `release:*` scripts run.
 
 ## [Changelog](CHANGELOG.md)
 
