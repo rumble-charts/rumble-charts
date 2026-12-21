@@ -4,6 +4,12 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Installation
 
+## Requirements
+
+- **React** 18 or 19 (`react` and `react-dom` are peer dependencies)
+- **Node.js** 24+ — `rumble-charts` is an ESM-only package, so `require()`-ing it relies on
+  Node's `require(esm)` support. Bundlers and browsers are unaffected
+
 Install via NPM
 
 ```
@@ -27,6 +33,12 @@ import {
   // wrappers
   Layer, Animate, Transform, Handlers,
   // helpers
-  DropShadow, Gradient
+  helpers, DropShadow, Gradient
 } from 'rumble-charts';
+```
+
+Helpers can also be deep-imported on their own:
+
+```typescript
+import {normalizeSeries, transform} from 'rumble-charts/helpers';
 ```
