@@ -1,9 +1,10 @@
 import type {ReactElement} from 'react';
+import type {StrategyFactory} from 'd3-cloud';
 import type {GraphicProps, Point, Series, Style} from './types.js';
 
 import React, {useEffect, useState} from 'react';
 import {scaleLinear} from 'd3-scale';
-import cloud from 'd3-cloud';
+import CloudLayout from 'd3-cloud';
 
 import {colorFunc, defaultSchemeName, isUndefined, value} from './helpers/index.js';
 
@@ -42,7 +43,6 @@ export type CloudProps = {
     font?: string | ((params: CloudLabel, index: number) => string);
     minFontSize?: number;
     maxFontSize?: number;
-    timeInterval?: number;
     fontStyle?: FontStyle | ((params: CloudLabel, index: number) => FontStyle);
     fontWeight?: FontWeight | ((params: CloudLabel, index: number) => FontWeight);
     /**
@@ -67,6 +67,27 @@ export type CloudProps = {
     seriesStyle?: Style | ((params: CloudSeriesParams) => Style);
 } & GraphicProps;
 
+function labelValue<T>(prop: T | ((label: CloudLabel, index: number) => T), label: CloudLabel, index: number): T {
+    return typeof prop === 'function' ? (prop as (label: CloudLabel, index: number) => T)(label, index) : prop;
+}
+
+/**
+ * A d3-cloud 1.x spiral returned an offset from the starting position for a given `t`, while a
+ * 2.x strategy returns a generator of absolute candidates. Keeps custom `spiral` props working.
+ */
+function adaptSpiral(spiral: (size: [number, number]) => (t: number) => [number, number]): StrategyFactory {
+    return (initial, context) => {
+        const offset = spiral(context.size);
+        const direction = context.random() < 0.5 ? 1 : -1;
+        let t = -direction;
+        return () => {
+            t += direction;
+            const point = offset(t);
+            return point ? {x: initial.x + Math.trunc(point[0]), y: initial.y + Math.trunc(point[1])} : null;
+        };
+    };
+}
+
 /**
  * Renders cloud of tags/keywords. Uses [d3-cloud](https://www.npmjs.com/package/d3-cloud) for calculations.
  * Please notice, `series` data points should have `label` attribute. See example below.
@@ -84,7 +105,6 @@ export function Cloud(props: CloudProps): ReactElement {
         font = 'serif',
         minFontSize = 10,
         maxFontSize = 100,
-        timeInterval = 15,
         fontStyle = 'normal',
         fontWeight = 'normal',
         rotate,
@@ -115,40 +135,63 @@ export function Cloud(props: CloudProps): ReactElement {
                 return words;
             }, [] as CloudLabel[]) || [];
 
-        const cl = cloud<CloudLabel>()
+        const layout = new CloudLayout()
             .size([layerWidth, layerHeight])
-            .words(words)
-            .font(font)
-            .fontStyle(fontStyle)
-            .fontWeight(fontWeight)
-            .spiral(spiral)
-            .padding(padding)
-            .timeInterval(timeInterval)
-            .fontSize(p => scale(p.size));
+            // `size()` was a hard boundary in d3-cloud 1.x
+            .overflow(false)
+            .strategy(typeof spiral === 'function' ? adaptSpiral(spiral) : spiral);
 
-        if (!isUndefined(rotate)) {
-            cl.rotate(rotate);
-        }
         if (random) {
-            cl.random(random);
+            layout.random(random);
         }
         if (canvas) {
-            cl.canvas(canvas);
+            layout.canvas(canvas);
         }
 
-        cl.on('end', (cloudLabels: CloudLabel[]) => {
-            const labels = cloudLabels.reduce(
-                (labels, label) => {
-                    labels[label.seriesIndex] = labels[label.seriesIndex] || [];
-                    labels[label.seriesIndex][label.pointIndex] = label;
-                    return labels;
-                },
-                [] as CloudState['labels']
-            );
+        // 1.x chose the default rotation itself, in 30 degree steps
+        const randomSource = random || Math.random;
 
-            setState({series, labels});
-        });
-        cl.start();
+        // 2.x places the words it is handed, one at a time, in the order they are handed
+        // over - so the per-word styling and the sort by descending size that 1.x did
+        // internally happen here instead.
+        const sources = words
+            .map((word, index) => ({
+                word,
+                font: labelValue(font, word, index),
+                style: labelValue(fontStyle, word, index),
+                weight: labelValue(fontWeight, word, index),
+                padding: labelValue(padding, word, index),
+                rotate: isUndefined(rotate)
+                    ? (Math.trunc(randomSource() * 6) - 3) * 30
+                    : labelValue(rotate, word, index),
+                size: Math.trunc(scale(word.size))
+            }))
+            .sort((a, b) => b.size - a.size);
+
+        const labels = [] as CloudState['labels'];
+        for (const {word, ...options} of sources) {
+            // `!(size > 0)` also drops a NaN: 2.x throws on one, where 1.x quietly replaced it
+            if (!word.text || !(options.size > 0)) {
+                continue;
+            }
+            const sprite = layout.getSprite(word.text, {...options, datum: word});
+            const placed = sprite && layout.place(sprite);
+            if (!placed) {
+                continue;
+            }
+            labels[word.seriesIndex] = labels[word.seriesIndex] || [];
+            labels[word.seriesIndex][word.pointIndex] = {
+                ...word,
+                x: placed.x,
+                y: placed.y,
+                rotate: placed.rotate,
+                size: placed.size,
+                font: placed.font
+            };
+        }
+
+        // biome-ignore lint/nursery/useReactCompiler: the layout rasterizes on a canvas, which a server render does not have
+        setState({series, labels});
     }, [
         layerWidth,
         layerHeight,
@@ -156,7 +199,6 @@ export function Cloud(props: CloudProps): ReactElement {
         minY,
         maxY,
         canvas,
-        timeInterval,
         font,
         minFontSize,
         maxFontSize,

@@ -104,7 +104,7 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
 
             describe('color', () => {
                 it('as a string', () => {
-                    const series = JSON.parse(JSON.stringify(seriesNumbers3x5));
+                    const series = JSON.parse(JSON.stringify(seriesObjects3x5));
                     series[0].color = 'violet';
                     const renderer = create(
                         <Chart width={chartWidth} height={chartHeight} series={series}>
@@ -123,7 +123,7 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
 
             describe('opacity', () => {
                 it('as a number', () => {
-                    const series = JSON.parse(JSON.stringify(seriesNumbers3x5));
+                    const series = JSON.parse(JSON.stringify(seriesObjects3x5));
                     series[0].opacity = 0.85;
                     const renderer = create(
                         <Chart width={chartWidth} height={chartHeight} series={series}>
@@ -138,7 +138,7 @@ export function graphicsComponent(Component: React.FC<GraphicProps>, options: Op
 
             describe('style', () => {
                 it('as an object', () => {
-                    const series = JSON.parse(JSON.stringify(seriesNumbers3x5));
+                    const series = JSON.parse(JSON.stringify(seriesObjects3x5));
                     series[0].style = {
                         stroke: '#f0f',
                         fontSize: 24

@@ -27,15 +27,11 @@
   and point `docs:types` / `docs:playroom` / `start:playroom` back at the `typedoc` and `playroom`
   binaries.
 
-- **`d3-cloud` is still on 1.x.** It was pinned because 2.x is ESM-only and that would have broken
-  CommonJS consumers of the old `cjs/` build. That build is gone, so the pin no longer has a reason -
-  the upgrade is just untried.
-
 - **The React Compiler rules come from a Biome nursery rule.** `useReactCompiler` runs the compiler
   over `src/`, which is what `eslint-plugin-react-hooks` v7 used to do here - it replaced that
   plugin, ESLint and the four `@babel/*` packages that only existed to parse for it. Nursery rules
   are not stable, so a Biome bump can change its diagnostics; the two suppressions in `Bars.tsx`
-  are the only places that would notice.
+  and the one in `Cloud.tsx` are the only places that would notice.
 
   It anchors a diagnostic on the offending expression rather than on the `useMemo` call, so a memo
   that needs silencing takes two comments - one for `useExhaustiveDependencies` above the hook, one

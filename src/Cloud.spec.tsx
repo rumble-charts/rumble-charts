@@ -4,60 +4,57 @@ import {create, act} from './specs/renderer.js';
 vi.mock('d3-cloud', () => {
     // Vitest needs the module shape; `Cloud.tsx` uses a default import.
     return {
-        default: () => {
-            const state: Record<string, any> = {};
+        default: class CloudLayout {
+            width = 1;
+            height = 1;
+            candidates: any = null;
 
-            function convert() {
-                state.result = state.words
-                    .map((word, i) => ({
-                        rotate: 0,
-                        x: 0,
-                        y: 0,
-                        ...word,
-                        size:
-                            (typeof state.fontSize === 'function' ? state.fontSize(word, i) : state.fontSize) ||
-                            state.size,
-                        font: state.font || 'serif'
-                    }))
-                    .filter(word => word.size < state.width && word.size < state.height);
-                return state.result;
+            size([width, height]: [number, number]) {
+                this.width = width;
+                this.height = height;
+                return this;
             }
 
-            const instance = {
-                size: ([width, height]) => {
-                    state.width = width;
-                    state.height = height;
-                    return instance;
-                },
-                words: words => {
-                    state.words = words;
-                    return instance;
-                },
-                font: font => {
-                    state.font = font;
-                    return instance;
-                },
-                fontStyle: () => instance,
-                fontWeight: () => instance,
-                spiral: () => instance,
-                padding: () => instance,
-                timeInterval: () => instance,
-                fontSize: fontSize => {
-                    state.fontSize = fontSize;
-                    return instance;
-                },
-                rotate: () => instance,
-                random: () => instance,
-                canvas: () => instance,
-                start: () => {
-                    convert();
-                    return instance;
-                },
-                on: (_name, callback) => {
-                    callback(state.result || convert());
+            overflow() {
+                return this;
+            }
+
+            strategy(strategy: any) {
+                this.candidates = typeof strategy === 'function' ? strategy : null;
+                return this;
+            }
+
+            random() {
+                return this;
+            }
+
+            canvas() {
+                return this;
+            }
+
+            getSprite(text: string, options: Record<string, any>) {
+                return {text, ...options, font: options.font || 'serif', rotate: options.rotate || 0};
+            }
+
+            place(sprite: Record<string, any>) {
+                // stands in for the real rasterizer: a word fits if it is smaller than the layer
+                if (!(sprite.size < this.width && sprite.size < this.height)) {
+                    return null;
                 }
-            };
-            return instance;
+                let position = {x: 0, y: 0};
+                if (this.candidates) {
+                    const next = this.candidates(position, {
+                        size: [this.width, this.height],
+                        aspectRatio: this.width / this.height,
+                        bounds: null,
+                        overflow: false,
+                        random: () => 0.2
+                    });
+                    // the real layout keeps asking until a candidate fits or the generator gives up
+                    position = next() || next() || next() || position;
+                }
+                return {...sprite, ...position};
+            }
         }
     };
 });
@@ -137,6 +134,22 @@ describe('Cloud', () => {
         );
 
         expect(renderer.root.findByType(Cloud).props.series).toEqual(series2);
+    });
+
+    it('should support a custom spiral', () => {
+        // a d3-cloud 1.x spiral: an offset from the starting position for a given `t`,
+        // which skips `t = 0` and then stops by returning nothing
+        const spiral = () => (t: number) => (t > 0 && t < 2 ? ([t * 2, t] as [number, number]) : null);
+
+        const renderer = create(
+            <Chart width={WIDTH} height={HEIGHT} series={series1}>
+                <TestCloud spiral={spiral} />
+            </Chart>
+        );
+
+        const texts = renderer.root.findAllByType('text');
+        expect(texts.length).toBeGreaterThan(0);
+        expect(texts[0].props.transform).toEqual('translate(2,1),rotate(0)');
     });
 
     it('should skip empty labels', () => {
