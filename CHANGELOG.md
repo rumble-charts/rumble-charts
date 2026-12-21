@@ -1,3 +1,31 @@
+## [6.0.1](https://github.com/rumble-charts/rumble-charts/compare/v6.0.0...v6.0.1) (2026-12-21)
+
+### Security
+
+Resolves 11 of the 13 advisories `npm audit` reported, including the only critical and the
+only high one. All of them sit in **devDependencies** - the Playroom/webpack toolchain used
+to build the docs - so no released version of `rumble-charts` ever exposed them to consumers;
+the runtime dependencies are `d3-*` only. The published code is unchanged from 6.0.0.
+
+The fixes are `overrides` on the vulnerable transitive packages, rather than
+`npm audit fix --force`, which would have downgraded `storybook-addon-playroom` to 2.1.2 and
+TypeDoc to 0.23.25:
+
+* `sockjs` → `websocket-driver` 0.7.5 → **0.8.3**, clearing the critical advisory (eight
+  denial-of-service and memory-exhaustion issues) and, with it, the `webpack-dev-server` chain
+* `sockjs` → `uuid` 8.3.2 → **11.1.1**, clearing the high advisory. `sockjs` calls
+  `require('uuid').v4()` without a `buf` argument, so it was never reachable in practice
+* `renderkid` → `css-select` 4.3.0 → **7.0.0** (bringing `css-what` 8.1.0 and `nth-check`
+  3.0.1), clearing the `pretty-error` → `html-webpack-plugin` chain
+
+### Known remaining advisories
+
+Two moderate `minimatch` advisories remain, through TypeDoc's nested `minimatch` 10.2.6.
+They cannot be fixed yet: the vulnerable range is `7.0.0 - 11.0.7`, so every 10.x release is
+affected, and TypeDoc 0.28.20 crashes on `minimatch` 11 with
+`mini.matchOne is not a function`. Both are reachable only through attacker-controlled glob
+patterns, and TypeDoc only globs this repo's own sources at docs-build time.
+
 # [6.0.0](https://github.com/rumble-charts/rumble-charts/compare/v5.0.0...v6.0.0) (2026-12-21)
 
 ### Features and highlights

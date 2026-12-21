@@ -1,6 +1,6 @@
 {
   "name": "rumble-charts",
-  "version": "6.0.0",
+  "version": "6.0.1",
   "description": "Truly declarative React charts components",
   "type": "module",
   "main": "./dist/index.js",
@@ -145,6 +145,13 @@
     },
     "react-docgen-typescript": {
       "typescript": "$typescript"
+    },
+    "sockjs": {
+      "uuid": "^11.1.1",
+      "websocket-driver": "^0.8.3"
+    },
+    "renderkid": {
+      "css-select": "^7.0.0"
     }
   }
 }
