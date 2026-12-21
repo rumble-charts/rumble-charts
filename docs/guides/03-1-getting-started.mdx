@@ -1,4 +1,4 @@
-import { Meta, Canvas, Story, ArgTypes, Description } from '@storybook/addon-docs/blocks';
+import { Meta, Canvas, Unstyled, ArgTypes, Description } from '@storybook/addon-docs/blocks';
 import * as ChartStories from '../../src/Chart.stories';
 import { Chart, Layer, Bars, Lines, Dots } from '../../src';
 
@@ -17,7 +17,7 @@ export const series = [{
   data: [13, 17, 19]
 }];
 
-<Canvas>
+<Unstyled>
 <Chart viewBox='0 0 1000 400' minY={0} series={series}>
   <Layer width='90%' height='90%'>
     <Bars opacity={0.5} />
@@ -25,7 +25,7 @@ export const series = [{
     <Dots />
   </Layer>
 </Chart>
-</Canvas>
+</Unstyled>
 
 ## Important concepts
 
@@ -46,6 +46,4 @@ export const series = [{
 
 ## Chart example
 
-<Canvas>
-<Story of={ChartStories.General} />
-</Canvas>
+<Canvas of={ChartStories.General} meta={ChartStories} />

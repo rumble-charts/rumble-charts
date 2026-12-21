@@ -1,3 +1,5 @@
+import docs from '@storybook/addon-docs';
+import links from '@storybook/addon-links';
 import {definePreview} from '@storybook/react-vite';
 import playroom from 'storybook-addon-playroom';
 
@@ -6,7 +8,7 @@ import playroom from 'storybook-addon-playroom';
 const PLAYROOM_URL = import.meta.env.PROD ? '/playroom/' : 'http://localhost:9000';
 
 export default definePreview({
-    addons: [playroom()],
+    addons: [docs(), links(), playroom()],
 
     parameters: {
         actions: {argTypesRegex: '^on[A-Z].*'},
