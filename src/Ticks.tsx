@@ -96,7 +96,8 @@ function generateTicks(props, {maxTicks, minDistance, distance}: TicksDefinition
     const length = max - min;
 
     if (isUndefined(minDistance)) {
-        minDistance = Math.min(1, length);
+        // all points share one value: length is 0, so fall back to 1 to still get a single tick
+        minDistance = length > 0 ? Math.min(1, length) : 1;
     }
 
     if (isUndefined(maxTicks)) {

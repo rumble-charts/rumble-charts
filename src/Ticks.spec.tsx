@@ -239,6 +239,22 @@ describe('Ticks', () => {
             });
         });
 
+        it('should render a tick when all points have the same value', () => {
+            const sameSeries = [{data: [3]}, {data: [3]}];
+            const renderer = create(
+                <Chart width={chartWidth} height={chartHeight} series={sameSeries}>
+                    <Ticks className='ticks' axis='x' />
+                    <Ticks className='ticks-y' axis='y' />
+                </Chart>
+            );
+            const x = renderer.root.findAll(testSelector('g.ticks-tick'));
+            expect(x.length).toEqual(1);
+            expect(x[0].findAll(testSelector('text'))[0].children[0]).toEqual('0');
+            const y = renderer.root.findAll(testSelector('g.ticks-y-tick'));
+            expect(y.length).toEqual(1);
+            expect(y[0].findAll(testSelector('text'))[0].children[0]).toEqual('3');
+        });
+
         it('could be an array of actual ticks', () => {
             const ticks = [
                 9.5,
